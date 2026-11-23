@@ -5,9 +5,17 @@
 // with the page that serves them; scripts/check-route-inventory.ts refuses a build that has one without
 // the other. Dynamic segments are expanded to an exact, closed URL list (never a prefix), so an unknown
 // world slug is denied by the proxy before any render.
+import { WORLD_SLUGS } from '../face/registry/catalogue.ts'
 
 /** Route patterns as they appear in app/ (route groups stripped). */
-export const CONSUMER_ROUTES: readonly string[] = []
+export const CONSUMER_ROUTES: readonly string[] = Object.freeze([
+  // C02-4: directory + World Detail
+  '/worlds',
+  '/worlds/[slug]',
+])
 
 /** Every exact consumer URL the proxy may allow in consumer-v2 scope. */
-export const CONSUMER_URLS: readonly string[] = []
+export const CONSUMER_URLS: readonly string[] = Object.freeze([
+  '/worlds',
+  ...WORLD_SLUGS.map((s) => `/worlds/${s}`),
+])

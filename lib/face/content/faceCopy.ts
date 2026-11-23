@@ -1,0 +1,36 @@
+// AVK-FACE-V2-C02: Face V2 copy register (DRAFT, pending owner copy review -- C02-I).
+//
+// Every factual or status statement Face V2 authors lives here, so the owner can review the complete set
+// in one place. Rules applied (owner OD-05, C01-C X-9/X-10):
+//   - no invented films, games, publications, premises, regions or availability;
+//   - no internal process or vendor language (G05, Gemini, Claude, Central Command, "simulated", ...);
+//   - protected V1-I copy is never restated here: it is referenced by id from lib/content/*.
+import type { AvailabilityTone } from '../registry/availability.ts'
+
+export const FACE_COPY_STATUS = 'DRAFT_PENDING_OWNER_COPY_REVIEW' as const
+
+export const AVAILABILITY_EXPLANATION: Readonly<Record<AvailabilityTone, string>> = Object.freeze({
+  open: 'Open to visitors now.',
+  preview: 'Open as an early preview.',
+  development: 'Being built now. Not open to visitors yet.',
+  planned: 'Planned. Not open to visitors yet.',
+})
+
+export const faceCopy = Object.freeze({
+  pendingDescription: (name: string) =>
+    `More about ${name} will appear here once it is approved for publication.`,
+  placesEmpty: (name: string) =>
+    `Places in ${name} will appear here when the world opens and its places are published.`,
+  storiesEmpty: (name: string) =>
+    `Stories and films from ${name} will appear in Watch when they are published.`,
+  memoriesUnavailable:
+    'Saving memories from a world is not available yet. When it is, the memories you choose to keep will appear here and in My Journey.',
+  memoriesSignedOut: 'Sign in to keep your journey in one place.',
+  notOpenAction: 'Not open to visitors yet',
+  watchEmpty:
+    'No films or stories are published yet. When AvatarK publishes stories from the Living Worlds, you will be able to watch them here.',
+  playEmpty:
+    'No playable experiences are open yet. When a Living World or game opens to visitors, you will find it here.',
+  discoverIntro:
+    'Find your way into AvatarK: explore worlds by interest, read the ideas behind them, and see what is being built.',
+})
