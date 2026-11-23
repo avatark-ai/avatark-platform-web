@@ -1,0 +1,111 @@
+{
+  "$comment": "WORLDK-CC-04: the ratified world registry (WORLDK-CC-03), as a shared test fixture. lib/worldk/portal/portal.test.ts pins it to PORTAL_WORLDS; the Portal browser harness reads it.",
+  "ratifiedBy": "WORLDK-CC-03",
+  "worlds": [
+    {
+      "code": "W01",
+      "slug": "living-forest",
+      "name": "Living Forest",
+      "gateway": "/living-worlds/living-forest",
+      "home": "/worlds/living-forest"
+    },
+    {
+      "code": "W02",
+      "slug": "living-vrindavan",
+      "name": "Living Vrindavan",
+      "gateway": "/living-worlds/living-vrindavan",
+      "home": "/living-worlds/living-vrindavan"
+    },
+    {
+      "code": "W03",
+      "slug": "living-sea",
+      "name": "Living Sea",
+      "gateway": "/living-worlds/living-sea",
+      "home": "/living-worlds/living-sea"
+    },
+    {
+      "code": "W04",
+      "slug": "living-stillness",
+      "name": "Living Stillness",
+      "gateway": "/living-worlds/living-stillness",
+      "home": "/living-worlds/living-stillness"
+    },
+    {
+      "code": "W05",
+      "slug": "living-symphony",
+      "name": "Living Symphony",
+      "gateway": "/living-worlds/living-symphony",
+      "home": "/living-worlds/living-symphony"
+    },
+    {
+      "code": "W06",
+      "slug": "living-stage",
+      "name": "Living Stage",
+      "gateway": "/living-worlds/living-stage",
+      "home": "/living-worlds/living-stage"
+    },
+    {
+      "code": "W07",
+      "slug": "living-forge",
+      "name": "Living Forge",
+      "gateway": "/living-worlds/living-forge",
+      "home": "/living-worlds/living-forge"
+    },
+    {
+      "code": "W08",
+      "slug": "living-frontier",
+      "name": "Living Frontier",
+      "gateway": "/living-worlds/living-frontier",
+      "home": "/living-worlds/living-frontier"
+    },
+    {
+      "code": "W09",
+      "slug": "living-orchestra",
+      "name": "Living Orchestra",
+      "gateway": "/living-worlds/living-orchestra",
+      "home": "/living-worlds/living-orchestra"
+    },
+    {
+      "code": "W10",
+      "slug": "living-oasis",
+      "name": "Living Oasis",
+      "gateway": "/living-worlds/living-oasis",
+      "home": "/living-worlds/living-oasis"
+    },
+    {
+      "code": "W11",
+      "slug": "living-civilization",
+      "name": "Living Civilization",
+      "gateway": "/living-worlds/living-civilization",
+      "home": "/living-worlds/living-civilization"
+    },
+    {
+      "code": "W12",
+      "slug": "living-kinship",
+      "name": "Living Kinship",
+      "gateway": "/living-worlds/living-kinship",
+      "home": "/living-worlds/living-kinship"
+    },
+    {
+      "code": "W13",
+      "slug": "living-engine",
+      "name": "Living Engine",
+      "gateway": "/living-worlds/living-engine",
+      "home": "/living-worlds/living-engine"
+    },
+    {
+      "code": "W14",
+      "slug": "living-way",
+      "name": "Living Way",
+      "gateway": "/living-worlds/living-way",
+      "home": "/living-worlds/living-way"
+    },
+    {
+      "code": "W15",
+      "slug": "living-sun",
+      "name": "Living Sun",
+      "gateway": "/living-worlds/living-sun",
+      "home": "/living-worlds/living-sun"
+    }
+  ]
+}
