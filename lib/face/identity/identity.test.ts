@@ -41,6 +41,9 @@ function tx(over: Partial<FaceTransaction> = {}): { tx: FaceTransaction; cookie:
 function tamper(state: string): string {
   return (state[0] === 'A' ? 'B' : 'A') + state.slice(1)
 }
+function tamperLast(v: string): string {
+  return v.slice(0, -1) + (v.endsWith('A') ? 'B' : 'A')
+}
 
 function deps(sub = 'user-1', userId = 'user-1') {
   const calls = { redeem: 0, verify: 0, signOut: 0 }
@@ -146,7 +149,7 @@ test('I-2: absent, tampered, expired and foreign-product transactions are reject
   const { calls, d } = deps()
   const { tx: t, cookie } = tx()
   const q = { code: 'c'.repeat(32), state: t.state, iss: CFG.identityOrigin }
-  for (const bad of [undefined, cookie.slice(0, -2) + 'xx', cookie.replace('.', '.x'), 'not-a-cookie']) {
+  for (const bad of [undefined, tamperLast(cookie), cookie.replace('.', '.x'), 'not-a-cookie']) {
     assert.equal((await completeCallback(cb(q), bad, CFG, d, NOW)).outcome, 'NO_TRANSACTION')
   }
   assert.equal((await completeCallback(cb(q), cookie, CFG, d, NOW + 11 * 60_000)).outcome, 'NO_TRANSACTION', 'expired')
