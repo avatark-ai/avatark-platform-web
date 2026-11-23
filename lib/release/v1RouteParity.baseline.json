@@ -1,0 +1,131 @@
+{
+  "$comment": "AVK-FACE-V2-C02-0: normalised V1-I HTML hashes recorded from an institutional-scope `next start` build of 8d61a85. Regenerate ONLY with an owner-approved V1 copy amendment.",
+  "sourceCommit": "8d61a85a6dcef161c0e29329cf452bee0af41253",
+  "routes": {
+    "/": {
+      "status": 200,
+      "sha256": "41853342ac8e69059166e216afe6d0b09a6bb58bf479d6d33db66389f518d4f6",
+      "bytes": 24177
+    },
+    "/living-worlds": {
+      "status": 200,
+      "sha256": "8caef1bccdd3249d34ad2ec9e9465b4e9631dd751bb42f4018012aa9d9794f8d",
+      "bytes": 23956
+    },
+    "/foundation": {
+      "status": 200,
+      "sha256": "4f0e30850e622a82d5fc40c53388554bf95118d42c1dd05d99c72f4ce793e222",
+      "bytes": 32264
+    },
+    "/ecosystem": {
+      "status": 200,
+      "sha256": "9e61ced1f42fe486f533256f11ff7c55b95dc268ffbc4f30875e813c214a2c7c",
+      "bytes": 53757
+    },
+    "/canon": {
+      "status": 200,
+      "sha256": "8bfaf8f1c1ed385de78bba368ed95dc87585040eeb10036abd111a6a30734ef0",
+      "bytes": 35884
+    },
+    "/canon/alignment": {
+      "status": 200,
+      "sha256": "49e6c4e343a3e704794ab08ede19a050a504b32e94724d38527d51ab7ca74c85",
+      "bytes": 22099
+    },
+    "/canon/dynamics": {
+      "status": 200,
+      "sha256": "588e3d23aa314f1887e94f3ede9e77eac9696f43c44a39d67542e89673ab8a94",
+      "bytes": 24152
+    },
+    "/canon/operators": {
+      "status": 200,
+      "sha256": "cd20e5e0648109194ae442c20d42d0fb3b40363a817b8e56c01ede075ebc0a12",
+      "bytes": 19641
+    },
+    "/canon/sacred-geometry": {
+      "status": 200,
+      "sha256": "35ed1b655e7475d5c00a766ca4b8a28e52a250ee3862291dc7bfaf5a4b0ca9c6",
+      "bytes": 30455
+    },
+    "/founder": {
+      "status": 200,
+      "sha256": "e360f75275ad81859a738146fae32501f9f3ef2a7ce40d793c4696a8e5202b2c",
+      "bytes": 15372
+    },
+    "/founder/question": {
+      "status": 200,
+      "sha256": "4d452101ab252cb7c2826ee486de5213a2643505667b347eabda936fba326c8b",
+      "bytes": 14493
+    },
+    "/founder/synthesis": {
+      "status": 200,
+      "sha256": "0fde242535d69438f45f39238bb0efc41f8544cb9a23c57d976ce83bc2b2628e",
+      "bytes": 20215
+    },
+    "/founder/future": {
+      "status": 200,
+      "sha256": "b80a3945a13ce1393b6104a0c561e1ec1dc1d6d2c24939e84832b514596d66fd",
+      "bytes": 23476
+    },
+    "/canon/sacred-geometry/orientation": {
+      "status": 200,
+      "sha256": "18f3aa6f48d37704cf32fd0b5f96ead739d3863e41a675be544baae39eef6e29",
+      "bytes": 18723
+    },
+    "/canon/sacred-geometry/symmetry": {
+      "status": 200,
+      "sha256": "0317b10de8f19a6ad2acf8d96027c4237ea898db959b9aa4eebca868353dc519",
+      "bytes": 17909
+    },
+    "/canon/sacred-geometry/repetition": {
+      "status": 200,
+      "sha256": "cb2b122e091144fda7c8aa1fd04a610f41d0e81c5d43be9b2ebd94f277fc903a",
+      "bytes": 17920
+    },
+    "/canon/sacred-geometry/verticality": {
+      "status": 200,
+      "sha256": "c79cccc974989725c3bab310b7fec4611fe8b4ef2f01264e58fe9800b41fc679",
+      "bytes": 17916
+    },
+    "/canon/sacred-geometry/threshold": {
+      "status": 200,
+      "sha256": "b721dc447429276276b5ad5c89e7c73c3447ce3673d00755ac112d1310bac3e0",
+      "bytes": 17905
+    },
+    "/canon/sacred-geometry/precision": {
+      "status": 200,
+      "sha256": "b5bee4372a8e791f80081da8062b95b13e10179e5ecf135a4f3e490e7c519066",
+      "bytes": 17920
+    },
+    "/canon/sacred-geometry/circumambulation": {
+      "status": 200,
+      "sha256": "4c0519074a3839eaf833c635eb93dec33c6ebac2a17996f6061ce74da449c1ed",
+      "bytes": 17955
+    },
+    "/canon/sacred-geometry/material-logic": {
+      "status": 200,
+      "sha256": "2bf543dce4cc55707980f77d55f8dc33b91d17ec05e70e10cf2e5707d01ded07",
+      "bytes": 17957
+    },
+    "/canon/sacred-geometry/fractals": {
+      "status": 200,
+      "sha256": "61508707e5e0655720c79233d207c4c7fc593a2f556de579bf1a08564297a9ef",
+      "bytes": 17906
+    },
+    "/canon/sacred-geometry/time": {
+      "status": 200,
+      "sha256": "4456930d5b47c734d5fcd62dd7d22c8861208628bc4d346bfe8aaac8a8293b6e",
+      "bytes": 17873
+    },
+    "/canon/sacred-geometry/erosion": {
+      "status": 200,
+      "sha256": "a609267e7094245b7de8dc28ffc5d31f921c8340295d1337dba5b561fdaee154",
+      "bytes": 17891
+    },
+    "/canon/sacred-geometry/synthesis": {
+      "status": 200,
+      "sha256": "2ffa88d9579a5a95f07ce9ce00adcc368a1612c118cf404e4c074a42978fb968",
+      "bytes": 17907
+    }
+  }
+}
