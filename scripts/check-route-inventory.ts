@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { createHash } from 'node:crypto'
-import { ALLOW_ROUTES, EXCLUDED_ROUTE_LIST, FRAMEWORK_ROUTES, LEGAL_ROUTES, classifyRoute } from '../lib/release/routeInventory.ts'
+import { ALLOW_ROUTES, CONSUMER_ROUTES, EXCLUDED_ROUTE_LIST, FRAMEWORK_ROUTES, LEGAL_ROUTES, classifyRoute } from '../lib/release/routeInventory.ts'
 import { LEGAL_DOCUMENTS, LEGAL_DOCUMENT_KEYS } from '../lib/content/legalCopy.ts'
 import { canonicalLegalBody } from '../lib/release/legalGate.ts'
 
@@ -36,7 +36,7 @@ export function checkInventory(routes: string[]): string[] {
   const problems: string[] = []
   const seen = new Set(routes)
   for (const r of routes) if (!classifyRoute(r)) problems.push(`UNCLASSIFIED route: ${r}`)
-  const expected = [...ALLOW_ROUTES, ...LEGAL_ROUTES, ...EXCLUDED_ROUTE_LIST, '/favicon.ico', '/robots.txt']
+  const expected = [...ALLOW_ROUTES, ...LEGAL_ROUTES, ...EXCLUDED_ROUTE_LIST, ...CONSUMER_ROUTES, '/favicon.ico', '/robots.txt']
   for (const r of expected) if (!seen.has(r)) problems.push(`classified route missing from source: ${r}`)
   return problems
 }
@@ -68,9 +68,9 @@ if (isMain) {
     else {
       const built = [...new Set(Object.values(JSON.parse(readFileSync(mf, 'utf8')) as Record<string, string>))].sort()
       for (const r of built) if (!classifyRoute(r)) problems.push(`UNCLASSIFIED built route: ${r}`)
-      const counts = { ALLOW: 0, LEGAL: 0, EXCLUDE: 0, FRAMEWORK: 0 } as Record<string, number>
+      const counts = { ALLOW: 0, LEGAL: 0, EXCLUDE: 0, FRAMEWORK: 0, CONSUMER: 0 } as Record<string, number>
       for (const r of built) { const c = classifyRoute(r); if (c) counts[c]++ }
-      console.log(`route inventory (built): ${built.length} routes = ${counts.ALLOW} allow + ${counts.LEGAL} legal + ${counts.EXCLUDE} exclude + ${counts.FRAMEWORK} framework`)
+      console.log(`route inventory (built): ${built.length} routes = ${counts.ALLOW} allow + ${counts.LEGAL} legal + ${counts.EXCLUDE} exclude + ${counts.FRAMEWORK} framework + ${counts.CONSUMER} consumer`)
     }
   }
   console.log(`route inventory (source): ${routes.length} route files classified; framework list ${FRAMEWORK_ROUTES.length}`)

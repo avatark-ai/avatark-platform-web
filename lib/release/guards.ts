@@ -14,3 +14,18 @@ export function guardExcludedSegment(): void {
 export function blockExcludedRoute(): Response | null {
   return excludedInScope(isInstitutionalScope())
 }
+
+// AVK-FACE-V2-C02-1 (L2 for consumer routes): every Face V2 page, layout and Route Handler fails closed
+// unless the build is the 'consumer-v2' scope -- independently of the proxy allowlist (L1).
+import { isConsumerV2Scope } from './scope.ts'
+import { denialResponse } from './denial.ts'
+
+/** First statement of every consumer page component, generateMetadata and consumer segment layout. */
+export function guardConsumerSegment(): void {
+  if (!isConsumerV2Scope()) notFound()
+}
+
+/** First statement of every consumer Route Handler: `const blocked = blockNonConsumerRoute(); if (blocked) return blocked`. */
+export function blockNonConsumerRoute(): Response | null {
+  return isConsumerV2Scope() ? null : denialResponse(404)
+}

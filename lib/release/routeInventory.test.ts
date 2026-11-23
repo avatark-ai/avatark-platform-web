@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { readdirSync, statSync } from 'node:fs'
-import { ALLOW_ROUTES, EXCLUDED_ROUTE_LIST, EXCLUDE_ROUTES, FRAMEWORK_ROUTES, classifyRoute } from './routeInventory.ts'
+import { ALLOW_ROUTES, CONSUMER_ROUTES, EXCLUDED_ROUTE_LIST, EXCLUDE_ROUTES, FRAMEWORK_ROUTES, classifyRoute } from './routeInventory.ts'
 import { INSTITUTIONAL_PAGES } from './scope.ts'
 import { checkInventory, routeFromFile } from '../../scripts/check-route-inventory.ts'
 
@@ -33,7 +33,8 @@ test('T2: class sizes are frozen at 14 allow / 59 exclude / 4 framework', () => 
 
 test('T2: every source route is classified and every classified route exists', () => {
   const r = routes()
-  assert.equal(r.length, 78) // 75 + /privacy, /terms, /contact (AVK-PROD-03C-02a, LEGAL class)
+  // 75 + /privacy, /terms, /contact (AVK-PROD-03C-02a, LEGAL class) + the Face V2 CONSUMER class (AVK-FACE-V2-C02).
+  assert.equal(r.length, 78 + CONSUMER_ROUTES.length)
   assert.deepEqual(checkInventory(r), [])
   assert.deepEqual(checkInventory([...r, '/new-unreviewed-route']), ['UNCLASSIFIED route: /new-unreviewed-route'])
 })

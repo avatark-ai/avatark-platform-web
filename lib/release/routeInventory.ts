@@ -6,6 +6,7 @@
 // AVK-PROD-03C-02a adds a fourth class, LEGAL. These routes exist in source but are served only when their
 // document passes lib/release/legalGate.ts. ALLOW stays the frozen 14.
 import { LEGAL_ROUTE_PATHS } from './legalGate.ts'
+import { CONSUMER_ROUTES as CONSUMER_ROUTE_PATTERNS } from './consumerRoutes.ts'
 
 export const ALLOW_ROUTES = [
   '/',
@@ -56,12 +57,20 @@ export const EXCLUDED_ROUTE_LIST: readonly string[] = Object.values(EXCLUDE_ROUT
 /** Approval-gated legal pages (AVK-PROD-03C-02a): 404 unless counsel-approved (see legalGate.ts). */
 export const LEGAL_ROUTES: readonly string[] = LEGAL_ROUTE_PATHS
 
-export type RouteClass = 'ALLOW' | 'LEGAL' | 'EXCLUDE' | 'FRAMEWORK'
+/**
+ * AVK-FACE-V2-C02-1: a fifth class, CONSUMER. Face V2 routes served only in the 'consumer-v2' scope
+ * (lib/release/consumerRoutes.ts); in the institutional scope they are denied by the proxy (404) and by
+ * their own guardConsumerSegment()/blockNonConsumerRoute() guards.
+ */
+export const CONSUMER_ROUTES: readonly string[] = CONSUMER_ROUTE_PATTERNS
+
+export type RouteClass = 'ALLOW' | 'LEGAL' | 'EXCLUDE' | 'FRAMEWORK' | 'CONSUMER'
 
 export function classifyRoute(route: string): RouteClass | null {
   if ((ALLOW_ROUTES as readonly string[]).includes(route)) return 'ALLOW'
   if (LEGAL_ROUTES.includes(route)) return 'LEGAL'
   if (EXCLUDED_ROUTE_LIST.includes(route)) return 'EXCLUDE'
   if ((FRAMEWORK_ROUTES as readonly string[]).includes(route)) return 'FRAMEWORK'
+  if (CONSUMER_ROUTES.includes(route)) return 'CONSUMER'
   return null
 }

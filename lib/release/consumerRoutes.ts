@@ -1,0 +1,13 @@
+// AVK-FACE-V2-C02-1: the Face V2 consumer route inventory (served ONLY in the 'consumer-v2' scope).
+//
+// Pure module (no next/* imports): loaded by lib/release/scope.ts inside proxy.ts and by node --test.
+// Each Face V2 phase (C02-2..C02-8) adds its route patterns and their exact concrete URLs here together
+// with the page that serves them; scripts/check-route-inventory.ts refuses a build that has one without
+// the other. Dynamic segments are expanded to an exact, closed URL list (never a prefix), so an unknown
+// world slug is denied by the proxy before any render.
+
+/** Route patterns as they appear in app/ (route groups stripped). */
+export const CONSUMER_ROUTES: readonly string[] = []
+
+/** Every exact consumer URL the proxy may allow in consumer-v2 scope. */
+export const CONSUMER_URLS: readonly string[] = []
