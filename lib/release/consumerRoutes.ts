@@ -23,6 +23,8 @@ export const CONSUMER_ROUTES: readonly string[] = Object.freeze([
   '/auth/broker/callback',
   // C02-7: My Journey (Living Passport)
   '/my-journey',
+  // C02-8: social referral entry
+  '/go/[slug]',
 ])
 
 /** Every exact consumer URL the proxy may allow in consumer-v2 scope. */
@@ -36,4 +38,5 @@ export const CONSUMER_URLS: readonly string[] = Object.freeze([
   '/auth/broker/start',
   '/auth/broker/callback',
   '/my-journey',
+  ...WORLD_SLUGS.map((s) => `/go/${s}`),
 ])

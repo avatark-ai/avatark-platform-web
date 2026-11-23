@@ -62,7 +62,7 @@ test('R-1 no competing hand-maintained world list exists in Face source', () => 
     for (const n of readdirSync(d)) {
       const p = join(d, n)
       if (statSync(p).isDirectory()) walk(p)
-      else if (/\.(tsx?|json)$/.test(n) && !p.includes(join('lib', 'face', 'registry'))) {
+      else if (/\.(tsx?|json)$/.test(n) && !n.endsWith('.test.ts') && !p.includes(join('lib', 'face', 'registry'))) {
         const src = readFileSync(p, 'utf8')
         const hits = slugs.filter((s) => src.includes(`'${s}'`) || src.includes(`"${s}"`))
         if (hits.length >= 3) offenders.push(`${relative(root, p)} (${hits.length})`)

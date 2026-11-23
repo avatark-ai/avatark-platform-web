@@ -8,9 +8,12 @@
 // /auth/*, identity-bearing keys, V1-I pages, unknown paths) collapses to the fallback.
 import { CONSUMER_URLS } from '../../release/consumerRoutes.ts'
 import { directoryHref, parseDirectoryQuery } from '../registry/view.ts'
+import { referralDestination } from '../referral.ts'
 
 export const RETURN_PATH_MAX = 256
 const ALLOWED_PATHS = new Set<string>(['/', ...CONSUMER_URLS.filter((u) => !u.startsWith('/auth/'))])
+// A referral landing returns to the world it points at (its threshold or detail), never to /go itself.
+const viaReferral = (path: string) => (path.startsWith('/go/') ? referralDestination(path.slice(4)) ?? path : path)
 const IDENTITY_KEYS = /(^|&)(sub|user|user_id|uid|email|token|token_hash|code|state|iss|avatarkid|anon|session|access_token|refresh_token)=/i
 
 export function faceReturnPath(raw: string | null | undefined, fallback = '/my-journey'): string {
@@ -24,8 +27,8 @@ export function faceReturnPath(raw: string | null | undefined, fallback = '/my-j
   const query = q === -1 ? '' : raw.slice(q + 1)
   if (raw.includes('#')) return fallback
   if (!ALLOWED_PATHS.has(path)) return fallback
-  if (!query) return path
+  if (!query) return viaReferral(path)
   if (IDENTITY_KEYS.test(query)) return fallback
-  if (path !== '/worlds') return path
+  if (path !== '/worlds') return viaReferral(path)
   return directoryHref(parseDirectoryQuery(Object.fromEntries(new URLSearchParams(query))))
 }
