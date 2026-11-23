@@ -10,9 +10,10 @@ export interface AccountLink {
 }
 
 export type ShellAccount =
-  | { readonly state: 'anonymous'; readonly signInHref: string | null }
+  /** signInBase: the same-origin start route (the client appends ?next=<current path>); null = not offered. */
+  | { readonly state: 'anonymous'; readonly signInBase: string | null }
   | { readonly state: 'authenticated'; readonly displayName: string | null; readonly accountLinks: readonly AccountLink[] }
-  | { readonly state: 'expired'; readonly signInHref: string | null }
+  | { readonly state: 'expired'; readonly signInBase: string | null }
 
 /** Planned Identity areas (owner brief): shown as "coming later" text only. */
 export const FUTURE_ACCOUNT_SECTIONS: readonly string[] = Object.freeze(['Avatar', 'Friends & Family', 'Devices & VR'])

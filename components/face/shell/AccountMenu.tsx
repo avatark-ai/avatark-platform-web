@@ -3,6 +3,7 @@
 // AVK-FACE-V2-C02-3: account entry point (disclosure pattern). Escape closes and returns focus to the
 // button; an outside click closes. No form, no credentials: sign-in is handed to AvatarK Identity.
 import { useEffect, useId, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { FUTURE_ACCOUNT_SECTIONS, type ShellAccount } from '@/lib/face/identity/shellAccount'
 import { IconExternal, IconUser } from '../icons'
 
@@ -11,6 +12,11 @@ export function AccountMenu({ account }: { account: ShellAccount }) {
   const panelId = useId()
   const buttonRef = useRef<HTMLButtonElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
+  const pathname = usePathname() ?? '/'
+  // The server re-validates `next` (lib/face/identity/returnPath.ts); an unknown path falls back to My Journey.
+  const signInHref = account.state !== 'authenticated' && account.signInBase
+    ? `${account.signInBase}?next=${encodeURIComponent(pathname)}`
+    : null
 
   useEffect(() => {
     if (!open) return
@@ -71,8 +77,8 @@ export function AccountMenu({ account }: { account: ShellAccount }) {
                 : 'One AvatarK account keeps your journey across worlds. Sign-in is handled by AvatarK Identity.'}
             </p>
             <div className="face-actions" style={{ marginTop: 12 }}>
-              {account.signInHref ? (
-                <a className="face-btn face-btn--primary" href={account.signInHref}>
+              {signInHref ? (
+                <a className="face-btn face-btn--primary" href={signInHref}>
                   Continue to AvatarK Identity
                 </a>
               ) : (
