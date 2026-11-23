@@ -21,6 +21,8 @@ export const CONSUMER_ROUTES: readonly string[] = Object.freeze([
   // C02-6: AvatarK Identity broker relying-party handlers (GET only; boundary closed in C02)
   '/auth/broker/start',
   '/auth/broker/callback',
+  // C02-7: My Journey (Living Passport)
+  '/my-journey',
 ])
 
 /** Every exact consumer URL the proxy may allow in consumer-v2 scope. */
@@ -33,4 +35,5 @@ export const CONSUMER_URLS: readonly string[] = Object.freeze([
   '/discover',
   '/auth/broker/start',
   '/auth/broker/callback',
+  '/my-journey',
 ])

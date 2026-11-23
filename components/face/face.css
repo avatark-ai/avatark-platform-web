@@ -323,7 +323,8 @@ ul.face-grid { padding: 0; }
 .face-referral { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--face-radius-md); background: rgba(127, 179, 168, 0.12); border: 1px solid rgba(127, 179, 168, 0.4); }
 
 /* ---------- Passport ---------- */
-.face-passport { display: grid; gap: 20px; }
+.face-passport { display: grid; gap: 20px; align-items: start; }
+.face-passport__area--wide { grid-column: 1 / -1; }
 @media (min-width: 1024px) { .face-passport { grid-template-columns: repeat(2, 1fr); } }
 .face-passport__area { display: grid; gap: 14px; align-content: start; padding: 24px; border: 1px solid var(--face-line); border-radius: var(--face-radius-lg); background: rgba(12, 21, 18, 0.7); }
 .face-passport__area > header { display: grid; gap: 6px; }
