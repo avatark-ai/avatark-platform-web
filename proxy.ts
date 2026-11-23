@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { updateSession } from '@/lib/supabase/proxy'
-import { decideRequest, isInstitutionalScope } from '@/lib/release/scope'
+import { decideRequest, isConsumerV2Scope, isInstitutionalScope } from '@/lib/release/scope'
+import { isConsumerCspPath } from '@/lib/release/consumerRoutes'
+import { CONSUMER_CSP } from '@/lib/release/securityHeaders'
 import { denialResponse } from '@/lib/release/denial'
 
 // AVK-PROD-03A (C2/C3, L1): deny-by-default allowlist, evaluated first on every request.
@@ -11,6 +13,13 @@ export async function proxy(request: NextRequest) {
   if (isInstitutionalScope()) {
     const decision = decideRequest(request.method, request.nextUrl.pathname)
     if (decision.kind === 'DENY') return denialResponse(decision.status)
+    // AVK-FACE-V2-C02-9: consumer-v2 only -- enforce the consumer CSP on Face V2 pages. The institutional
+    // scope (default) and every V1-I page keep exactly the existing report-only policy.
+    if (isConsumerV2Scope() && isConsumerCspPath(request.nextUrl.pathname)) {
+      const res = NextResponse.next()
+      res.headers.set('Content-Security-Policy', CONSUMER_CSP)
+      return res
+    }
     return NextResponse.next()
   }
   return updateSession(request)

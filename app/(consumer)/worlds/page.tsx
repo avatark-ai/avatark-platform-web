@@ -3,6 +3,7 @@ import { guardConsumerSegment } from '@/lib/release/guards'
 import { WORLD_VIEWS, parseDirectoryQuery } from '@/lib/face/registry/view'
 import { WorldDirectory } from '@/components/face/worlds/WorldDirectory'
 import { WorldSwitcher } from '@/components/face/worlds/WorldSwitcher'
+import { WorldCard } from '@/components/face/worlds/WorldCard'
 
 // AVK-FACE-V2-C02-4: the 15-world directory (G05 D-3). Names and status come from the WorldK catalogue
 // snapshot; descriptive copy only where owner-approved (OD-05).
@@ -31,7 +32,7 @@ export default async function WorldsPage({ searchParams }: { searchParams: Promi
       </section>
       <section className="face-container" style={{ display: 'grid', gap: 24, paddingBottom: 72 }} aria-label="World directory">
         <WorldSwitcher worlds={WORLD_VIEWS} currentCode={null} />
-        <WorldDirectory worlds={WORLD_VIEWS} initial={initial} />
+        <WorldDirectory worlds={WORLD_VIEWS} initial={initial} cards={Object.fromEntries(WORLD_VIEWS.map((w) => [w.code, <WorldCard key={w.code} world={w} headingLevel={2} />]))} />
       </section>
     </>
   )

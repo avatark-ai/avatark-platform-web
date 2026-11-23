@@ -24,15 +24,30 @@ export function ThresholdCanvas({ className }: { className?: string }) {
     let h = 0
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       w = canvas.clientWidth
       h = canvas.clientHeight
+      // Cap the backing store at ~4 MP (C02-9): an unusually tall viewport (e.g. a full-page capture)
+      // must not allocate a giant bitmap twice (visible + cached static layer).
+      const MAX_PIXELS = 4_000_000
+      const dpr = Math.max(0.25, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELS / Math.max(1, w * h))))
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
-    const draw = () => {
+    // Static layers (sky, glow, tree lines) are painted once per resize into an offscreen canvas; each
+    // frame only blits it and draws the moving river and motes (C02-9 performance pass).
+    let bg: HTMLCanvasElement | null = null
+    const paintStatic = () => {
+      bg = document.createElement('canvas')
+      bg.width = canvas.width
+      bg.height = canvas.height
+      const b = bg.getContext('2d')
+      if (!b) { bg = null; return }
+      b.setTransform(canvas.width / Math.max(w, 1), 0, 0, canvas.height / Math.max(h, 1), 0, 0)
+      paintBackground(b)
+    }
+    const paintBackground = (ctx: CanvasRenderingContext2D) => {
       const g = ctx.createLinearGradient(0, 0, 0, h)
       g.addColorStop(0, '#0f2420')
       g.addColorStop(0.55, '#0b1a16')
@@ -58,6 +73,17 @@ export function ThresholdCanvas({ className }: { className?: string }) {
         ctx.lineTo(w, h)
         ctx.closePath()
         ctx.fill()
+      }
+    }
+
+    const draw = () => {
+      if (bg) {
+        ctx.save()
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+        ctx.drawImage(bg, 0, 0)
+        ctx.restore()
+      } else {
+        paintBackground(ctx)
       }
       // River: flowing light lines
       ctx.lineWidth = 1.2
@@ -99,6 +125,7 @@ export function ThresholdCanvas({ className }: { className?: string }) {
     const refresh = () => {
       stop()
       resize()
+      paintStatic()
       draw()
       start()
     }

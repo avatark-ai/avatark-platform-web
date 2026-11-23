@@ -97,3 +97,23 @@ test('the consumer route group layout is a guarded server component', () => {
   assert.ok(!/^['"]use client['"]/m.test(src))
   assert.equal(guardTargets(src, layout).find((x) => x.name.startsWith('default'))?.firstStatement, 'guardConsumerSegment()')
 })
+
+// AVK-FACE-V2-C02-9: X-1 enforced consumer CSP, scoped to consumer pages in consumer-v2 only.
+import { isConsumerCspPath } from './consumerRoutes.ts'
+import { CONSUMER_CSP, CSP_REPORT_ONLY } from './securityHeaders.ts'
+
+test('X-1: the consumer CSP allows no third-party origin and blocks framing, plugins and foreign forms', () => {
+  assert.ok(!/https?:\/\//.test(CONSUMER_CSP), 'no remote host in any directive')
+  for (const d of ["default-src 'self'", "frame-ancestors 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "connect-src 'self'", "font-src 'self'"]) {
+    assert.ok(CONSUMER_CSP.includes(d), d)
+  }
+  assert.ok(CSP_REPORT_ONLY.includes('https://canon.avatark.ai'), 'V1-I report-only policy unchanged')
+})
+
+test('X-1: only `/` and exact consumer URLs get the enforced CSP; V1-I pages never do', () => {
+  assert.equal(isConsumerCspPath('/'), true)
+  for (const u of CONSUMER_URLS) assert.equal(isConsumerCspPath(u), true, u)
+  for (const u of INSTITUTIONAL_URLS.filter((x) => x !== '/')) assert.equal(isConsumerCspPath(u), false, u)
+  const proxy = readFileSync(join(process.cwd(), 'proxy.ts'), 'utf8')
+  assert.match(proxy, /if \(isConsumerV2Scope\(\) && isConsumerCspPath\(request\.nextUrl\.pathname\)\)/)
+})

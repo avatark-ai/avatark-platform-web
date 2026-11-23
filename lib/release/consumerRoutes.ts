@@ -40,3 +40,10 @@ export const CONSUMER_URLS: readonly string[] = Object.freeze([
   '/my-journey',
   ...WORLD_SLUGS.map((s) => `/go/${s}`),
 ])
+
+const CONSUMER_URL_SET = new Set<string>(CONSUMER_URLS)
+
+/** AVK-FACE-V2-C02-9: paths that receive the enforced consumer CSP in consumer-v2 scope (`/` is the consumer home there). */
+export function isConsumerCspPath(pathname: string): boolean {
+  return pathname === '/' || CONSUMER_URL_SET.has(pathname)
+}

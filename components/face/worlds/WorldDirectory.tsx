@@ -5,16 +5,17 @@
 // results (shared pure filter in lib/face/registry/view.ts). With JavaScript, results update as you type,
 // the URL is kept in sync (shareable, back-button safe), focus never moves, and the result count is
 // announced in a polite live region. User input is only ever rendered as React text (no innerHTML).
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { INTERESTS, type InterestId } from '@/lib/face/content/discovery'
 import {
   MAX_QUERY_LENGTH, directoryHref, filterWorlds, resultCountText,
   type DirectoryQuery, type DirectoryTier, type WorldView,
 } from '@/lib/face/registry/view'
-import { WorldCard } from './WorldCard'
 import { IconSearch } from '../icons'
 
-export function WorldDirectory({ worlds, initial }: { worlds: readonly WorldView[]; initial: DirectoryQuery }) {
+// Cards are server-rendered and passed in (keyed by world code): this island hydrates only the controls,
+// not fifteen card trees (C02-9 performance pass).
+export function WorldDirectory({ worlds, initial, cards }: { worlds: readonly WorldView[]; initial: DirectoryQuery; cards: Readonly<Record<string, ReactNode>> }) {
   const [q, setQ] = useState(initial.q)
   const [interest, setInterest] = useState<InterestId | null>(initial.interest)
   const [tier, setTier] = useState<DirectoryTier>(initial.tier)
@@ -106,7 +107,7 @@ export function WorldDirectory({ worlds, initial }: { worlds: readonly WorldView
       {results.length > 0 ? (
         <ul role="list" className="face-grid face-grid--3">
           {results.map((w) => (
-            <li key={w.code}><WorldCard world={w} /></li>
+            <li key={w.code}>{cards[w.code]}</li>
           ))}
         </ul>
       ) : (

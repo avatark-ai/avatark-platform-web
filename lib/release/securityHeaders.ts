@@ -31,3 +31,21 @@ export const SECURITY_HEADERS: readonly { key: string; value: string }[] = [
 // I-1: the interim host stays out of search indexes until the apex cut-over.
 export const NOINDEX_HOSTS = ['next.avatark.ai'] as const
 export const NOINDEX_HEADER = { key: 'X-Robots-Tag', value: 'noindex' } as const
+
+// AVK-FACE-V2-C02-9: ENFORCED CSP for the Face V2 consumer pages (consumer-v2 scope only; set by proxy.ts).
+// Same directives as the V1-I report-only policy minus the canon.avatark.ai image host (no consumer page
+// loads a remote image): no third-party script, style, font, image or connection origin is permitted.
+// 'unsafe-inline' scripts remain the approved App Router default without nonces (see above); moving to
+// nonces is a C03 hardening item (C02-J).
+export const CONSUMER_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ')
