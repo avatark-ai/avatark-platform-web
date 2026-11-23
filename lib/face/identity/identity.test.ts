@@ -36,6 +36,12 @@ function tx(over: Partial<FaceTransaction> = {}): { tx: FaceTransaction; cookie:
   return { tx: t, cookie: sealTransaction(t, CFG.txSecret) }
 }
 
+// Deterministically different state of the same length. (Replacing the LAST base64url char of a 32-byte
+// value is flaky: that char carries only 4 bits, so it equals the replacement 1 time in 16.)
+function tamper(state: string): string {
+  return (state[0] === 'A' ? 'B' : 'A') + state.slice(1)
+}
+
 function deps(sub = 'user-1', userId = 'user-1') {
   const calls = { redeem: 0, verify: 0, signOut: 0 }
   const session: SessionClient = {
@@ -155,10 +161,11 @@ test('I-2: wrong / missing / duplicated iss and state are rejected before redeem
   const cases: [Record<string, string> | URL, string][] = [
     [{ code: 'c'.repeat(32), state: t.state, iss: 'https://evil.example.test' }, 'ISS_MISMATCH'],
     [{ code: 'c'.repeat(32), state: t.state }, 'ISS_MISMATCH'],
-    [{ code: 'c'.repeat(32), state: t.state.slice(0, -1) + 'A', iss: CFG.identityOrigin }, 'STATE_MISMATCH'],
+    [{ code: 'c'.repeat(32), state: tamper(t.state), iss: CFG.identityOrigin }, 'STATE_MISMATCH'],
     [{ code: 'c'.repeat(32), iss: CFG.identityOrigin }, 'STATE_MISMATCH'],
     [new URL(`${cb({ code: 'c'.repeat(32), state: t.state, iss: CFG.identityOrigin })}&state=${t.state}`), 'STATE_MISMATCH'],
   ]
+  assert.notEqual(tamper(t.state), t.state)
   for (const [q, outcome] of cases) {
     const r = await completeCallback(q instanceof URL ? q : cb(q), cookie, CFG, d, NOW)
     assert.equal(r.outcome, outcome)
