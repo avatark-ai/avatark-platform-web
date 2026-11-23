@@ -20,6 +20,8 @@ import { EchoContextNav } from "./EchoContextNav";
 import { EchoFooter } from "./EchoFooter";
 import { EchoBottomNav } from "./EchoBottomNav";
 import { EchoMobileMenuProvider } from "./EchoShellState";
+// AVK-FACE-V2-C02-3: Face V2 consumer routes render their own ConsumerShell, never the Echo shell.
+import { isFaceConsumerPath } from "@/lib/face/navigation";
 
 function isInstitutionalOnlyPath(pathname: string): boolean {
   return (
@@ -46,6 +48,7 @@ export function EchoShell({ site, children }: { site: SiteId; children: React.Re
     !pathname.startsWith("/dev") &&
     !pathname.startsWith("/integration") &&
     !isInstitutionalOnlyPath(pathname) &&
+    !isFaceConsumerPath(pathname) &&
     !(pathname === "/" && site === "institutional");
 
   if (!isEchoRoute) return <>{children}</>;
