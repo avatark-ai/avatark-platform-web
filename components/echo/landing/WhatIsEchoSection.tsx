@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DISCOVER_HREF } from "@/lib/echo/links";
 
 const PROGRESSION = ["Experience", "Practice", "Reflection", "Evidence", "Lineage"];
 
@@ -31,7 +32,7 @@ export function WhatIsEchoSection({ headline, paragraphs }: { headline: string; 
         </ol>
 
         <Link
-          href="/discover"
+          href={DISCOVER_HREF}
           className="mt-10 inline-block text-sm font-semibold link-underline-draw focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{ color: "var(--gold)", outlineColor: "var(--gold)" }}
         >

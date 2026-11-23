@@ -50,7 +50,9 @@ test('every excluded Route Handler method returns the denial before its own logi
 
 test('every excluded top-level segment has a guarding server layout', () => {
   const segments = new Set(EXCLUDED_ROUTE_LIST.map((r) => r.split('/')[1]).filter((s) => s !== 'api'))
-  assert.equal(segments.size, 21) // 20 layout files: 'my' and 'today' share app/(echoJourney)/layout.tsx
+  // AVK-FACE-V2-C02-5 (OD-06): the Echo Discover page moved from /discover to /echo/discover, inside the
+  // already-guarded 'echo' segment, so 21 -> 20 segments. It keeps its own guard layout and page guard.
+  assert.equal(segments.size, 20) // 19 layout files: 'my' and 'today' share app/(echoJourney)/layout.tsx
   for (const seg of segments) {
     const layout = ['my', 'today'].includes(seg) ? join(app, '(echoJourney)', 'layout.tsx') : join(app, seg, 'layout.tsx')
     assert.ok(existsSync(layout), `${seg} layout`)

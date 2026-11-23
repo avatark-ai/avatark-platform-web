@@ -16,7 +16,9 @@ export const WATCH_FIRST_HREF = "/watch-first";
 export const CREATE_MY_ECHO_HREF = "/echo/create";
 
 // DISCOVER
-export const DISCOVER_HREF = "/discover";
+// AVK-FACE-V2-C02-5 (owner OD-06): /discover is the Face V2 consumer destination. The legacy Echo
+// Discover page is preserved unchanged at /echo/discover (still excluded in every public-face scope).
+export const DISCOVER_HREF = "/echo/discover";
 
 export function echoDetailHref(slug: string): string {
   return `/echo/${slug}`;

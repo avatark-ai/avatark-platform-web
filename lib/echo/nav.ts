@@ -59,7 +59,7 @@ export const PRIMARY_CATEGORIES: EchoPrimaryCategory[] = [
     id: "discover",
     label: "Discover",
     href: DISCOVER_HREF,
-    matchPrefixes: ["/discover", "/echo/"],
+    matchPrefixes: ["/echo/discover", "/echo/"],
     context: [
       { label: "Featured Echoes", href: `${DISCOVER_HREF}?view=echoes` },
       { label: "Featured Practices", href: `${DISCOVER_HREF}?view=practices` },

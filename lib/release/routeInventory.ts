@@ -40,7 +40,7 @@ export const EXCLUDE_ROUTES = {
   developer: ['/dev/integration', '/dev/integration/simulator'],
   integration: ['/integration/dashboard'],
   echoApplication: [
-    '/continue', '/discover', '/echo/[slug]', '/echo/create', '/enter', '/enter/[token]', '/guide/[slug]', '/journey',
+    '/continue', '/echo/discover', '/echo/[slug]', '/echo/create', '/enter', '/enter/[token]', '/guide/[slug]', '/journey',
     '/journey/history', '/journey/settings', '/journey/today', '/my/echo', '/my/echo/living-preview', '/my/journal',
     '/my/journey', '/practice/[id]', '/start', '/start/choose', '/stories', '/today', '/watch-first', '/what-is-an-echo',
     '/witness/[slug]',
