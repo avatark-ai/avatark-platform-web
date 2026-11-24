@@ -16,8 +16,6 @@ import { usePathname } from "next/navigation";
 import type { SiteId } from "@/lib/sites/registry";
 import { PageEnter } from "@avatark/motion";
 import dynamic from "next/dynamic";
-import { EchoContextNav } from "./EchoContextNav";
-import { EchoFooter } from "./EchoFooter";
 
 // AVK-FACE-V2-C03-0 PF-1: EchoHeader (with EchoAvatarMenu) and EchoBottomNav are the only shell parts that
 // resolve the signed-in principal, which pulls the Supabase browser client into the bundle. EchoShell is
@@ -27,6 +25,11 @@ import { EchoFooter } from "./EchoFooter";
 // only where an Echo route actually renders them. Behaviour on Echo routes is unchanged.
 const EchoHeader = dynamic(() => import("./EchoHeader").then((m) => m.EchoHeader));
 const EchoBottomNav = dynamic(() => import("./EchoBottomNav").then((m) => m.EchoBottomNav));
+// AVK-FACE-V2-C03-0 PF-1b: the remaining Echo-only shell parts (context nav, footer) carry the Echo link
+// table (lib/echo/links -> @avatark/product-registry), which shipped in the root chunk to every page.
+// Same mechanism and gate as PF-1; separate commit.
+const EchoContextNav = dynamic(() => import("./EchoContextNav").then((m) => m.EchoContextNav));
+const EchoFooter = dynamic(() => import("./EchoFooter").then((m) => m.EchoFooter));
 import { EchoMobileMenuProvider } from "./EchoShellState";
 // AVK-FACE-V2-C02-3: Face V2 consumer routes render their own ConsumerShell, never the Echo shell.
 import { isFaceConsumerPath } from "@/lib/face/navigation";
