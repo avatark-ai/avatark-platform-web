@@ -23,11 +23,13 @@ export const FACE_PREVIEW_BRANCH = 'preview/avk-face-v2-consumer-01'
 
 // Loopback only (local review and certification). Port optional.
 const LOOPBACK_HOST = /^(127\.0\.0\.1|localhost|\[::1\])(:\d{1,5})?$/
-// Vercel branch alias for FACE_PREVIEW_BRANCH in team scope 'avatark'. Vercel may shorten a long branch label
-// and add a hash, so only the stable prefix and the team suffix are pinned (one label: no dots in between).
-const FACE_BRANCH_ALIAS = /^avatark-platform-web-git-preview-avk-face-v2-[a-z0-9-]+-avatark\.vercel\.app$/
-// Vercel per-deployment URL (<project>-<9-char id>-<team>.vercel.app). The production aliases
-// avatark-platform-web.vercel.app and avatark-platform-web-avatark.vercel.app do not match.
+// Vercel branch alias for FACE_PREVIEW_BRANCH (<project>-git-<branch>-<team>.vercel.app). The full label is 64
+// characters and Vercel shortens labels to the 63-character DNS limit without documenting how, so only the
+// stable 45-character prefix is pinned (one label: no dots after it). Hosts are assigned by Vercel to this
+// project's deployments only; no Production alias or domain starts with this prefix.
+const FACE_BRANCH_ALIAS = /^avatark-platform-web-git-preview-avk-face-v2-[a-z0-9-]+\.vercel\.app$/
+// Vercel per-deployment URL (<project>-<9-character hash>-<team>.vercel.app). The production URL
+// avatark-platform-web-avatark.vercel.app and the alias avatark-platform-web.vercel.app do not match.
 const DEPLOYMENT_URL = /^avatark-platform-web-[a-z0-9]{9}-avatark\.vercel\.app$/
 
 export type ServingEnv = Readonly<Record<string, string | undefined>>

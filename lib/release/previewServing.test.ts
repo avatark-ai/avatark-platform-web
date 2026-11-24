@@ -17,6 +17,7 @@ const LOCAL = {}
 const PREVIEW = { VERCEL: '1', VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: FACE_PREVIEW_BRANCH }
 const BRANCH_ALIAS = 'avatark-platform-web-git-preview-avk-face-v2-consumer-01-avatark.vercel.app'
 const SHORTENED_ALIAS = 'avatark-platform-web-git-preview-avk-face-v2-con-a1b2c3-avatark.vercel.app'
+const TRUNCATED_ALIAS = 'avatark-platform-web-git-preview-avk-face-v2-consumer-01-avatar.vercel.app' // 63 chars
 const DEPLOYMENT = 'avatark-platform-web-k3j9x2m7q-avatark.vercel.app'
 const PRODUCTION_HOSTS = [
   'avatark.ai',
@@ -43,7 +44,7 @@ test('consumer-v2 serves loopback locally and the Face Preview hosts on a Face P
   for (const h of ['127.0.0.1:3491', 'localhost:3000', '[::1]:3000', '127.0.0.1', 'LOCALHOST:3000']) {
     assert.equal(consumerServingRefusal(CV2, LOCAL, [h]), null, h)
   }
-  for (const h of [BRANCH_ALIAS, SHORTENED_ALIAS, DEPLOYMENT]) {
+  for (const h of [BRANCH_ALIAS, SHORTENED_ALIAS, TRUNCATED_ALIAS, DEPLOYMENT]) {
     assert.equal(consumerServingRefusal(CV2, PREVIEW, [h]), null, h)
     assert.equal(consumerServingRefusal(CV2, PREVIEW, [h, h]), null, `${h} with matching X-Forwarded-Host`)
   }
@@ -85,7 +86,8 @@ test('fail closed on hosts: missing, spoofed, look-alike or mismatched forwarded
     '127.0.0.1.evil.example',
     'localhost.evil.example:3000',
     'avatark-platform-web-git-preview-avk-face-v2-consumer-01-avatark.vercel.app.evil.example',
-    'avatark-platform-web-git-preview-avk-face-v2-consumer-01-other.vercel.app',
+    'avatark-platform-web-git-preview-avk-face-v1-consumer-01-avatark.vercel.app',
+    'avatark-platform-web-git-preview-avk-face-v2-.vercel.app',
     'avatark-platform-web-git-preview-avk-face-v2--avatark.vercel.app.example',
     'x.avatark-platform-web-k3j9x2m7q-avatark.vercel.app',
     'avatark-platform-web-k3j9x2m7-avatark.vercel.app',
