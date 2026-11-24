@@ -1,8 +1,7 @@
 // AVK-FACE-V2-VP01-G/H: Face-side adapters for the governed Watch catalogues. PREPARATION ONLY.
 //
-// Nothing imports this module from a page or component, and no catalogue snapshot is vendored: VP01 is not
-// authorised to import StreamK or CinemaK data (VP01 brief §13/§14). The Watch page keeps its honest empty
-// state. These are pure, fail-closed functions plus tests, ready for an authorised import phase.
+// VP01: written as preparation. C03-0 (authorised): the certified exports are vendored under ./vendor
+// (scripts/face/vendor-watch-catalogues.mjs) and reach the Watch page only through snapshot.ts -> watch.ts.
 //
 // Sources (owned elsewhere, read here only as untrusted JSON):
 //   streamk-watch-catalogue.v1   StreamK (REVIVE-02, integrated 6b07e14)  -- program ids, governance dimensions
@@ -12,8 +11,8 @@
 //   * A snapshot is accepted only if its bytes match an AvatarK-recorded pin (sha256 + source commit + schema).
 //   * Unknown keys, unknown enum values, malformed ids or missing approved titles reject the RECORD.
 //   * StreamK program ids and CinemaK refs are kept in separate fields and never compared with each other;
-//     the only join is CinemaK `streamk.programId` == StreamK `programId`, and only when CinemaK marks the
-//     relationship verified. CinemaK `contentId` is never used as a key (it is not globally unique, K-1).
+//     pairing happens only in reconcileWatch() (watch.ts), on verified two-way relationships. CinemaK
+//     `contentId` is never used as a key (it is not globally unique, K-1).
 //   * Retired CinemaK content (by CK-ED decision id) is omitted.
 //   * A destination is linked only if it is an exact entry in the AvatarK-owned allowlist below (EMPTY).
 //     Vercel / SSO-protected Preview hosts are rejected even if a source exports them.
@@ -48,6 +47,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const HEX40 = /^[0-9a-f]{40}$/
 const HEX64 = /^[0-9a-f]{64}$/
 const CK_ED = /^CK-ED-\d{3}$/
+const CINEMAK_REF = /^cinemak:film:[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 /** Verifies snapshot bytes against an AvatarK pin before anything is parsed into Face. */
 export function verifyPinnedSnapshot(bytes: string | Uint8Array, pin: SourcePin): Verified<Record<string, unknown>> {
@@ -99,7 +99,8 @@ export interface FaceWatchItem {
   readonly source: 'streamk' | 'cinemak'
   /** StreamK program id (StreamK's public slug), or null. Never a CinemaK id. */
   readonly streamkProgramId: string | null
-  /** CinemaK global ref `cinemak:film:<contentId>`, or null. Never a StreamK id. */
+  /** CinemaK global ref `cinemak:film:<contentId>`, or null. Never a StreamK id. For a StreamK item this is
+   *  StreamK's own `filmId` binding (SK-REVIVE-04A K-1), validated as a namespaced ref. */
   readonly cinemakRef: string | null
   readonly title: string
   readonly approvedLine: string | null
@@ -110,6 +111,15 @@ export interface FaceWatchItem {
   /** Allowlisted destination, or null (the CTA is then unavailable). */
   readonly destination: string | null
   readonly artworkUrl: string | null
+  // C03-0 (Track F inputs). Carried verbatim from the source; never inferred.
+  /** CK-ED decision approving the title (StreamK editorial.decisionRef / CinemaK title.editorialRef). */
+  readonly editorialRef: string | null
+  readonly seriesTitle: string | null
+  readonly episode: number | null
+  /** Source production/availability state: StreamK production.state, CinemaK publication.availability. */
+  readonly sourceAvailability: 'in_development' | 'complete' | 'available'
+  /** CinemaK only: the StreamK program its own record points back to (observed or verified), else null. */
+  readonly claimedStreamkProgramId: string | null
 }
 
 export interface Adapted {
@@ -152,6 +162,11 @@ function streamkEntry(e: unknown, allowlist: Readonly<Record<string, true>>): Fa
   if (editorial !== 'approved' || !isObj(e.editorial) || typeof e.editorial.decisionRef !== 'string' || !CK_ED.test(e.editorial.decisionRef)) return 'NOT_EDITORIALLY_APPROVED'
   if (e.canonicalSet !== null && !(SETS as readonly unknown[]).includes(e.canonicalSet)) return 'BAD_CANONICAL_SET'
   if (e.relatedWorldId !== null && (typeof e.relatedWorldId !== 'string' || !SLUG.test(e.relatedWorldId))) return 'BAD_WORLD_ID'
+  // A bare CinemaK contentId (e.g. `cinemak-003`, `broadcast-001`) is NOT globally unique (K-1): only the
+  // namespaced `cinemak:film:` form is accepted.
+  if (e.filmId !== null && (typeof e.filmId !== 'string' || !CINEMAK_REF.test(e.filmId))) return 'BAD_FILM_REF'
+  const series = e.series
+  if (series !== null && !(isObj(series) && typeof series.title === 'string' && (series.episode === null || Number.isInteger(series.episode)))) return 'BAD_SERIES'
   if (!isObj(e.destinations)) return 'BAD_DESTINATIONS'
 
   const destination = allowedDestination(e.destinations.streamk, allowlist)
@@ -159,7 +174,7 @@ function streamkEntry(e: unknown, allowlist: Readonly<Record<string, true>>): Fa
   return {
     source: 'streamk',
     streamkProgramId: e.programId,
-    cinemakRef: null,
+    cinemakRef: (e.filmId as string | null) ?? null,
     title: e.title,
     approvedLine: (e.approvedLine as string | null) ?? null,
     canonicalSet: (e.canonicalSet as FaceWatchItem['canonicalSet']) ?? null,
@@ -167,6 +182,11 @@ function streamkEntry(e: unknown, allowlist: Readonly<Record<string, true>>): Fa
     state: !destination ? 'IN_DEVELOPMENT' : playable ? 'WATCHABLE' : 'LISTED',
     destination,
     artworkUrl: null, // streamk-watch-catalogue.v1 carries no rights scope for AvatarK; never shown from this source
+    editorialRef: (e.editorial as Record<string, unknown>).decisionRef as string,
+    seriesTitle: series === null ? null : ((series as Record<string, unknown>).title as string),
+    episode: series === null ? null : ((series as Record<string, unknown>).episode as number | null),
+    sourceAvailability: production as 'in_development' | 'complete',
+    claimedStreamkProgramId: null,
   }
 }
 
@@ -197,6 +217,8 @@ export function canonicalJson(v: unknown): string {
 }
 
 const CK_TYPES = ['moment', 'episode', 'film', 'proposed_slot']
+/** CinemaK relationship statuses that assert a StreamK program (cinemak-catalogue/1 @ 0c2eb8d). */
+const CLAIM_STATUSES = ['observed', 'observed-preview', 'verified']
 
 function cinemakRecord(r: unknown, retired: ReadonlySet<string>, allowlist: Readonly<Record<string, true>>): FaceWatchItem | string | null {
   if (!isObj(r)) return 'NOT_OBJECT'
@@ -219,6 +241,9 @@ function cinemakRecord(r: unknown, retired: ReadonlySet<string>, allowlist: Read
   if (!isObj(rights) || !Array.isArray(rights.exportClearedProperties)) return 'BAD_RIGHTS'
   const sk = r.streamk
   if (!isObj(sk) || !(sk.programId === null || (typeof sk.programId === 'string' && SLUG.test(sk.programId)))) return 'BAD_STREAMK_LINK'
+  if (pub.availability !== 'available' && pub.availability !== 'in_development') return 'BAD_AVAILABILITY'
+  const series = r.series
+  if (series !== null && !(isObj(series) && typeof series.title === 'string' && (series.episode === null || Number.isInteger(series.episode)))) return 'BAD_SERIES'
   const d = r.destinations
   if (!isObj(d) || !isObj(d.cinemakDetail)) return 'BAD_DESTINATIONS'
   // CinemaK states the gate when url is null; a url WITH a blocking gate is contradictory -> fail closed.
@@ -228,7 +253,7 @@ function cinemakRecord(r: unknown, retired: ReadonlySet<string>, allowlist: Read
   const art = r.artwork
   return {
     source: 'cinemak',
-    streamkProgramId: sk.relationshipStatus === 'verified' ? (sk.programId as string | null) : null,
+    streamkProgramId: null,
     cinemakRef: r.ref,
     title: title.text,
     approvedLine: null,
@@ -238,6 +263,14 @@ function cinemakRecord(r: unknown, retired: ReadonlySet<string>, allowlist: Read
     state: destination ? 'LISTED' : 'IN_DEVELOPMENT',
     destination,
     artworkUrl: isObj(art) ? allowedArtwork(art.path, rights.exportClearedProperties as string[]) : null,
+    editorialRef: title.editorialRef as string,
+    seriesTitle: series === null ? null : ((series as Record<string, unknown>).title as string),
+    episode: series === null ? null : ((series as Record<string, unknown>).episode as number | null),
+    sourceAvailability: pub.availability as 'available' | 'in_development',
+    // CinemaK's own pointer to the StreamK program it describes. It is a CLAIM only; Face pairs the two
+    // records solely through reconcileWatch() (lib/face/catalog/watch.ts), which also requires StreamK's
+    // binding, the same CK-ED decision, Set and title. 'proposed'/'unassigned' never count.
+    claimedStreamkProgramId: CLAIM_STATUSES.includes(sk.relationshipStatus as string) ? (sk.programId as string | null) : null,
   }
 }
 
@@ -260,22 +293,4 @@ export function adaptCinemakCatalogue(doc: Record<string, unknown>, allowlist = 
     items.push(r)
   })
   return { items, rejected }
-}
-
-/**
- * Joins the two adapted lists. A CinemaK item and a StreamK item are the same work only when CinemaK has a
- * VERIFIED relationship to that StreamK program id. The StreamK item (playback owner) wins; the CinemaK ref is
- * attached. Unjoined items from both sources are kept separately.
- */
-export function joinWatchItems(streamk: readonly FaceWatchItem[], cinemak: readonly FaceWatchItem[]): FaceWatchItem[] {
-  const byProgram = new Map(cinemak.filter((c) => c.streamkProgramId).map((c) => [c.streamkProgramId!, c]))
-  const used = new Set<string>()
-  const out: FaceWatchItem[] = streamk.map((s) => {
-    const c = s.streamkProgramId ? byProgram.get(s.streamkProgramId) : undefined
-    if (!c) return s
-    used.add(c.cinemakRef!)
-    return { ...s, cinemakRef: c.cinemakRef }
-  })
-  for (const c of cinemak) if (!used.has(c.cinemakRef!)) out.push(c)
-  return out
 }

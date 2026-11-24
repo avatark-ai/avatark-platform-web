@@ -10,7 +10,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   FACE_ARTWORK_ORIGINS, FACE_WATCH_PUBLIC_DESTINATIONS, adaptCinemakCatalogue, adaptStreamkWatch, allowedArtwork,
-  allowedDestination, canonicalJson, joinWatchItems, verifyPinnedSnapshot, type SourcePin,
+  allowedDestination, canonicalJson, verifyPinnedSnapshot, type SourcePin,
 } from './watchSources.ts'
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex')
@@ -97,6 +97,7 @@ test('VP01-H StreamK: an in-development entry adapts to IN_DEVELOPMENT with no C
   assert.deepEqual(r.items[0], {
     source: 'streamk', streamkProgramId: 'test-program-alpha', cinemakRef: null, title: 'TEST Alpha', approvedLine: null,
     canonicalSet: null, relatedWorldId: null, state: 'IN_DEVELOPMENT', destination: null, artworkUrl: null,
+    editorialRef: 'CK-ED-900', seriesTitle: null, episode: null, sourceAvailability: 'in_development', claimedStreamkProgramId: null,
   })
 })
 
@@ -159,18 +160,17 @@ test('VP01-G CinemaK: a url exported together with a blocking gate is contradict
   assert.deepEqual(adaptCinemakCatalogue(ckDoc([rec])).rejected.map((x) => x.reason), ['CONTRADICTORY_DESTINATION'])
 })
 
-test('VP01-G/H identifiers: StreamK program ids and CinemaK refs never cross; join only on a VERIFIED relationship', () => {
-  const sk = adaptStreamkWatch(skDoc([skEntry()])).items
-  const proposed = adaptCinemakCatalogue(ckDoc([ckRecord('test-program-alpha', { streamk: { programId: 'test-program-alpha', programIdSource: 'test', relationshipStatus: 'proposed', internalId: null, playbackVerified: false } })])).items
-  // Same string in contentId and programId, but the relationship is only proposed: no join, two items.
-  assert.equal(proposed[0].streamkProgramId, null)
-  assert.equal(joinWatchItems(sk, proposed).length, 2)
-  const verified = adaptCinemakCatalogue(ckDoc([ckRecord('test-film-z', { streamk: { programId: 'test-program-alpha', programIdSource: 'test', relationshipStatus: 'verified', internalId: null, playbackVerified: false } })])).items
-  const joined = joinWatchItems(sk, verified)
-  assert.equal(joined.length, 1)
-  assert.equal(joined[0].source, 'streamk')
-  assert.equal(joined[0].streamkProgramId, 'test-program-alpha')
-  assert.equal(joined[0].cinemakRef, 'cinemak:film:test-film-z')
+test('C03-0 identifiers: StreamK filmId must be a namespaced CinemaK ref; CinemaK back-references count only when observed/verified', () => {
+  const bare = adaptStreamkWatch(skDoc([skEntry({ filmId: 'cinemak-003' })]))
+  assert.deepEqual(bare.rejected.map((x) => x.reason), ['BAD_FILM_REF'], 'bare contentIds are not globally unique (K-1)')
+  const bound = adaptStreamkWatch(skDoc([skEntry({ filmId: 'cinemak:film:test-film-z' })])).items[0]
+  assert.equal(bound.cinemakRef, 'cinemak:film:test-film-z')
+  assert.equal(bound.streamkProgramId, 'test-program-alpha')
+  assert.equal(bound.editorialRef, 'CK-ED-900')
+  const claim = (relationshipStatus: string) => adaptCinemakCatalogue(ckDoc([ckRecord('test-film-z', { streamk: { programId: 'test-program-alpha', programIdSource: 'test', relationshipStatus, internalId: null, playbackVerified: false } })])).items[0]
+  for (const st of ['observed', 'observed-preview', 'verified']) assert.equal(claim(st).claimedStreamkProgramId, 'test-program-alpha', st)
+  for (const st of ['proposed', 'unassigned', 'something-new']) assert.equal(claim(st).claimedStreamkProgramId, null, st)
+  assert.equal(claim('verified').streamkProgramId, null, 'a CinemaK item never carries a StreamK id as its own; pairing is reconcileWatch()')
 })
 
 test('VP01-G artwork: needs the AvatarK rights scope AND an allowlisted origin', () => {

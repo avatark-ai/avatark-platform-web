@@ -1,0 +1,168 @@
+{
+  "schema": "streamk-watch-catalogue.v1",
+  "catalogVersion": "STREAMK-LAUNCH-04.1",
+  "cinemakManifestRef": "CINEMAK-HOME-01B.1 (f0590d0)",
+  "provenance": {
+    "repository": "avatark-ai/streamk-web",
+    "sourceCommit": "a54b21485007f2d88ac7b7fbb6f6797302494108",
+    "sourceFiles": [
+      {
+        "path": "lib/catalogGovernance.ts",
+        "sha256": "d566e32cb4bedf0b3e5d4cc7612eb47db82537b967994e9416e38f96dc9a444f"
+      },
+      {
+        "path": "lib/seed.ts",
+        "sha256": "13c482a936a30bf172104e6f4490c817f3992ef0657ae12d4ce212c446c89999"
+      },
+      {
+        "path": "lib/cinemakFilmBinding.ts",
+        "sha256": "58b32cf49f6f760c19cc91e7995325afcc9536674b2477d8b9b898b220ceb5e4"
+      },
+      {
+        "path": "vendor/cinemak/cinemak-catalogue-1/cinemak-catalogue.json",
+        "sha256": "994ef2cb13487a485702341e79b5dde816ce927b8ef2eea0ac42d9dc309024b4"
+      }
+    ],
+    "generator": "scripts/catalog/export-watch-catalogue.mjs"
+  },
+  "entries": [
+    {
+      "programId": "adhi-yogi-origin",
+      "title": "Adhi Yogi — Origin",
+      "approvedLine": "Origin opens the field.",
+      "contentType": "episode",
+      "series": {
+        "slug": "adhi-yogi",
+        "title": "Adhi Yogi",
+        "episode": 1,
+        "season": 1
+      },
+      "channelId": null,
+      "canonicalSet": "A",
+      "relatedWorldId": null,
+      "filmId": "cinemak:film:broadcast-001",
+      "production": {
+        "state": "in_development"
+      },
+      "editorial": {
+        "state": "approved",
+        "decisionRef": "CK-ED-010"
+      },
+      "publication": {
+        "state": "not_evaluated",
+        "decisionRef": null
+      },
+      "certification": {
+        "state": "not_evaluated"
+      },
+      "rights": {
+        "state": "unknown",
+        "clearanceRef": null
+      },
+      "media": {
+        "state": "none"
+      },
+      "entitlement": {
+        "model": "undecided"
+      },
+      "artwork": null,
+      "destinations": {
+        "streamk": null,
+        "cinemak": null,
+        "worldk": null
+      }
+    },
+    {
+      "programId": "adhi-yogi-remembrance",
+      "title": "Adhi Yogi — Remembrance",
+      "approvedLine": "Remembrance personalizes it.",
+      "contentType": "episode",
+      "series": {
+        "slug": "adhi-yogi",
+        "title": "Adhi Yogi",
+        "episode": 2,
+        "season": 1
+      },
+      "channelId": null,
+      "canonicalSet": "A",
+      "relatedWorldId": null,
+      "filmId": "cinemak:film:broadcast-002",
+      "production": {
+        "state": "in_development"
+      },
+      "editorial": {
+        "state": "approved",
+        "decisionRef": "CK-ED-011"
+      },
+      "publication": {
+        "state": "not_evaluated",
+        "decisionRef": null
+      },
+      "certification": {
+        "state": "not_evaluated"
+      },
+      "rights": {
+        "state": "unknown",
+        "clearanceRef": null
+      },
+      "media": {
+        "state": "none"
+      },
+      "entitlement": {
+        "model": "undecided"
+      },
+      "artwork": null,
+      "destinations": {
+        "streamk": null,
+        "cinemak": null,
+        "worldk": null
+      }
+    },
+    {
+      "programId": "adhi-yogi-alignment",
+      "title": "Adhi Yogi — Alignment",
+      "approvedLine": "Alignment stabilizes it.",
+      "contentType": "episode",
+      "series": {
+        "slug": "adhi-yogi",
+        "title": "Adhi Yogi",
+        "episode": 3,
+        "season": 1
+      },
+      "channelId": null,
+      "canonicalSet": "A",
+      "relatedWorldId": null,
+      "filmId": "cinemak:film:cinemak-003",
+      "production": {
+        "state": "in_development"
+      },
+      "editorial": {
+        "state": "approved",
+        "decisionRef": "CK-ED-012"
+      },
+      "publication": {
+        "state": "not_evaluated",
+        "decisionRef": null
+      },
+      "certification": {
+        "state": "not_evaluated"
+      },
+      "rights": {
+        "state": "unknown",
+        "clearanceRef": null
+      },
+      "media": {
+        "state": "none"
+      },
+      "entitlement": {
+        "model": "undecided"
+      },
+      "artwork": null,
+      "destinations": {
+        "streamk": null,
+        "cinemak": null,
+        "worldk": null
+      }
+    }
+  ]
+}
