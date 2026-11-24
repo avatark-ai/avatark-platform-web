@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { PRIMARY_NAV, aboutNavItems } from '@/lib/face/navigation'
 import { UNIFICATION_COPY } from '@/lib/content/unificationCopy'
+// C03-1A Track H (owner decision OD-C03-1A-H): approved AVK-PROD-GK-01 sentence 2, read by id.
+import { footerNotice } from '@/lib/face/content/footerNotice'
 
 export function ConsumerFooter() {
   const about = aboutNavItems()
@@ -34,7 +36,7 @@ export function ConsumerFooter() {
         </div>
         <div className="face-footer__base">
           <span>AvatarK</span>
-          <span>Local review build. Not a public release.</span>
+          <span>{footerNotice()}</span>
         </div>
       </div>
     </footer>
