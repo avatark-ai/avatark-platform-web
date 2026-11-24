@@ -5,7 +5,8 @@ import Link from 'next/link'
 import type { CatalogueWorld } from '@/lib/face/registry/catalogue'
 import { worldView } from '@/lib/face/registry/view'
 import { worldDescription } from '@/lib/face/content/worldCopy'
-import { AVAILABILITY_EXPLANATION, faceCopy } from '@/lib/face/content/faceCopy'
+import { AVAILABILITY_EXPLANATION } from '@/lib/face/content/faceCopy'
+import { NO_WORLD_OPEN_ID, approvedCopy } from '@/lib/face/content/worldCopy'
 import { AvailabilityBadge } from '../worlds/WorldCard'
 import { ThresholdCanvas } from './ThresholdCanvas'
 
@@ -34,10 +35,13 @@ export function Threshold({ world, referral }: { world: CatalogueWorld; referral
         <h1 id="threshold-title" className="face-display">{world.name}</h1>
         <div><AvailabilityBadge label={v.availabilityLabel} tone={v.availabilityTone} /></div>
         {description ? <p className="face-lede" style={{ color: 'var(--face-ivory)' }}>{description}</p> : null}
-        {/* VP01-C: static text, so a note rather than a live status region. */}
+        {/* VP01-C: static text, so a note rather than a live status region.
+            C03-0 (Track H): while the world is not launchable, the notice adds the owner-approved V1-I
+            statement AVK-FR-026 ("No Living World is open to visitors yet."), replacing VP01's unapproved
+            draft sentence. The threshold is a cinematic AvatarK page, never a live WorldK experience. */}
         <div className="face-notice face-notice--info" role="note">
           <p>
-            {AVAILABILITY_EXPLANATION[v.availabilityTone]}{v.launchable ? null : <> {faceCopy.thresholdIsIntroduction}</>}
+            {AVAILABILITY_EXPLANATION[v.availabilityTone]}{v.launchable ? null : <> {approvedCopy(NO_WORLD_OPEN_ID)}</>}
           </p>
         </div>
         <div className="face-actions">

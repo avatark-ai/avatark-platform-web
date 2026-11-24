@@ -30,8 +30,6 @@ export const faceCopy = Object.freeze({
   placesNone: 'Places you visit in a Living World will appear here.',
   placesSignedOut: 'Places you visit in a Living World will appear here once you are signed in.',
   notOpenAction: 'Not open to visitors yet',
-  // VP01-C: the threshold is an AvatarK page about a world; say so, so it is never mistaken for entry.
-  thresholdIsIntroduction: 'This page introduces the world on AvatarK. It does not enter the world.',
   watchEmpty:
     'No films or stories are published yet. When AvatarK publishes stories from the Living Worlds, you will be able to watch them here.',
   // C03-0 (Track G). DRAFT, pending owner copy review. States only what the governed catalogues say: the
