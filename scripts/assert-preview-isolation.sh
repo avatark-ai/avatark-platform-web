@@ -8,9 +8,9 @@
 # is installed, so this build can never install against real Supabase values.
 # Prints only per-condition ok / mismatch / unset / set. Never prints values.
 # AVK-ECOSYSTEM-04-PREVIEW: Preview also admits exactly feature/avk-ecosystem-04, with the same placeholder contract.
-B=release/avatark-institutional-01; E04=feature/avk-ecosystem-04; PB=platform/foundation-20260714; F=0
+B=release/avatark-institutional-01; E04=feature/avk-ecosystem-04; FACE=preview/avk-face-v2-consumer-01; PB=platform/foundation-20260714; F=0
 case "$VERCEL_ENV" in
-  preview) T=AVK-U02; R=$B; [ "$VERCEL_GIT_COMMIT_REF" = "$E04" ] && R=$E04; P=https://preview-placeholder.invalid; K=preview-placeholder-not-a-key ;;
+  preview) T=AVK-U02; R=$B; [ "$VERCEL_GIT_COMMIT_REF" = "$E04" ] && R=$E04; [ "$VERCEL_GIT_COMMIT_REF" = "$FACE" ] && R=$FACE; P=https://preview-placeholder.invalid; K=preview-placeholder-not-a-key ;;
   production) T=AVK-PROD; R=$PB; P=https://production-placeholder.invalid; K=production-placeholder-not-a-key ;;
   *) echo 'AVK-PROD assert: VERCEL_ENV not preview/production, failing before install'; exit 1 ;;
 esac
@@ -28,6 +28,11 @@ eq NEXT_PUBLIC_ACCOUNT_MOUNT_ENABLED "$NEXT_PUBLIC_ACCOUNT_MOUNT_ENABLED" "${NEX
 absent SUPABASE_SERVICE_ROLE_KEY "${SUPABASE_SERVICE_ROLE_KEY+x}"
 absent ONBOARDING_RECEIPT_SECRET "${ONBOARDING_RECEIPT_SECRET+x}"
 off NEXT_PUBLIC_INSTITUTIONAL_SIGNIN_ENABLED "$NEXT_PUBLIC_INSTITUTIONAL_SIGNIN_ENABLED" "${NEXT_PUBLIC_INSTITUTIONAL_SIGNIN_ENABLED+x}"
+# AVK-FACE-V2-C03-1: Face identity inputs must be absent on every Preview (broker and fixtures stay off).
+absent FACE_FIXTURE_PERSONA "${FACE_FIXTURE_PERSONA+x}"
+absent FACE_BROKER_CLIENT_SECRET "${FACE_BROKER_CLIENT_SECRET+x}"
+absent FACE_AUTH_TX_SECRET "${FACE_AUTH_TX_SECRET+x}"
+absent FACE_BROKER_CLIENT_ID "${FACE_BROKER_CLIENT_ID+x}"
 off NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED "$NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED" "${NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED+x}"
 if [ $F = 0 ]; then echo "$T assert: $VERCEL_ENV isolated, installing"; exit 0; fi
 echo "$T assert: $VERCEL_ENV NOT isolated, failing before install"; exit 1

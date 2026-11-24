@@ -12,8 +12,10 @@
 # own 4 branch-scoped placeholder rows). The release branch's own copy of this file is unaffected.
 APPROVED_BRANCH="release/avatark-institutional-01"
 E04_BRANCH="feature/avk-ecosystem-04"
+# AVK-FACE-V2-C03-1: also admits exactly the anonymous-only Face consumer Preview branch.
+FACE_BRANCH="preview/avk-face-v2-consumer-01"
 if [ "$VERCEL_ENV" = "production" ]; then echo 'AVK-U02 guard: production, building'; exit 1; fi
-if [ "$VERCEL_ENV" = "preview" ] && { [ "$VERCEL_GIT_COMMIT_REF" = "$APPROVED_BRANCH" ] || [ "$VERCEL_GIT_COMMIT_REF" = "$E04_BRANCH" ]; }; then
+if [ "$VERCEL_ENV" = "preview" ] && { [ "$VERCEL_GIT_COMMIT_REF" = "$APPROVED_BRANCH" ] || [ "$VERCEL_GIT_COMMIT_REF" = "$E04_BRANCH" ] || [ "$VERCEL_GIT_COMMIT_REF" = "$FACE_BRANCH" ]; }; then
   echo 'AVK-U02 guard: approved preview branch, building'; exit 1
 fi
 echo 'AVK-U02 guard: not an approved preview branch, build skipped'; exit 0

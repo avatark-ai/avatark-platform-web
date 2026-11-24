@@ -14,7 +14,10 @@ import { CONSUMER_URLS } from './consumerRoutes.ts'
 // local owner-review commit (C02-R) may switch it.
 export type ReleaseScope = 'institutional' | 'consumer-v2' | 'platform'
 
-export const RELEASE_SCOPE: ReleaseScope = 'institutional'
+// AVK-FACE-V2-C03-1 ANONYMOUS PREVIEW SCOPE -- ONLY on branch preview/avk-face-v2-consumer-01. Never merge this
+// commit into a release or trunk branch: there the default scope stays 'institutional' (guard tests enforce it).
+// Fixture identity and the Identity broker stay OFF (asserted in scope.test.ts on this branch).
+export const RELEASE_SCOPE: ReleaseScope = 'consumer-v2'
 
 /**
  * True in every deny-by-default public-face scope: 'institutional' and 'consumer-v2'. In both, the V1-I

@@ -10,9 +10,15 @@ const NF = { kind: 'DENY', status: 404 }
 const NA = { kind: 'DENY', status: 405 }
 const concrete = (pattern: string) => pattern.replace(/\[[^\]]+\]/g, 'sample-1')
 
-test('scope is the institutional code constant', () => {
-  assert.equal(RELEASE_SCOPE, 'institutional')
-  assert.equal(isInstitutionalScope(), true)
+// C03-1 PREVIEW BRANCH ONLY (replaces 'scope is the institutional code constant'): the anonymous Preview
+// serves the consumer-v2 public face, with no session code path, no fixture identity and no broker.
+test('preview branch: scope is consumer-v2 (anonymous public face), fixtures and broker off', async () => {
+  assert.equal(RELEASE_SCOPE, 'consumer-v2')
+  assert.equal(isInstitutionalScope(), true, 'public-face scope: the proxy never refreshes a Supabase session')
+  const { FIXTURE_IDENTITY_ENABLED } = await import('../face/identity/adapter.ts')
+  const { BROKER_INTEGRATION_ENABLED } = await import('../face/identity/broker.ts')
+  assert.equal(FIXTURE_IDENTITY_ENABLED, false)
+  assert.equal(BROKER_INTEGRATION_ENABLED, false)
 })
 
 test('frozen inventory: exactly 25 institutional URLs and the exact 12 Canon plate slugs', () => {

@@ -14,9 +14,10 @@ const NA = { kind: 'DENY', status: 405 }
 const concrete = (pattern: string) => pattern.replace(/\[[^\]]+\]/g, 'sample-1')
 const CV2 = 'consumer-v2' as const
 
-test('the default scope stays institutional; consumer-v2 is a deny-by-default public-face scope', () => {
-  assert.equal(RELEASE_SCOPE, 'institutional')
-  assert.equal(isConsumerV2Scope(), false)
+// C03-1 PREVIEW BRANCH ONLY: this branch's scope is consumer-v2 (see scope.test.ts).
+test('preview branch: scope is consumer-v2; consumer-v2 is a deny-by-default public-face scope', () => {
+  assert.equal(RELEASE_SCOPE, 'consumer-v2')
+  assert.equal(isConsumerV2Scope(), true)
   assert.equal(isInstitutionalScope(CV2), true, 'V1-I behaviour (no session, institutional variants) applies in consumer-v2')
   assert.equal(isConsumerV2Scope(CV2), true)
   assert.equal(isConsumerV2Scope('platform'), false)
@@ -36,7 +37,7 @@ test('consumer inventory: patterns and exact URLs are unique, absolute, and neve
 })
 
 test('institutional scope: every consumer URL is denied 404 for every method (V1 build unchanged)', () => {
-  for (const u of CONSUMER_URLS) for (const m of ['GET', 'HEAD', 'POST']) assert.deepEqual(decideRequest(m, u), NF, `${m} ${u}`)
+  for (const u of CONSUMER_URLS) for (const m of ['GET', 'HEAD', 'POST']) assert.deepEqual(decideRequest(m, u, 'institutional'), NF, `${m} ${u}`)
 })
 
 test('consumer-v2: all 25 V1-I URLs and all consumer URLs are allowed for GET/HEAD only', () => {
