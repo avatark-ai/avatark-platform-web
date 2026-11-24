@@ -69,8 +69,14 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   const SECRET = /SUPABASE_SERVICE_ROLE|service_role|FACE_BROKER_CLIENT_SECRET|FACE_AUTH_TX_SECRET|client_secret|BEGIN (RSA |EC )?PRIVATE KEY|sk_live_|eyJhbGciOi/
   const leaks = bodies.filter(([, b]) => SECRET.test(b)).map(([u, b]) => `${u.split('/').pop()}: ${b.match(SECRET)[0]}`)
   check('J-1', 'no secret, private key, service-role or JWT material in any HTML or client script', leaks.length === 0, { leaks })
-  const preview = bodies.filter(([, b]) => /[a-z0-9-]+\.vercel\.app/i.test(b)).map(([u, b]) => `${u.split('/').pop()}: ${b.match(/[a-z0-9-]+\.vercel\.app/i)[0]}`)
-  check('J-2', 'no Vercel Preview host in any anonymous page or client script', preview.length === 0, { preview })
+  // J-2a: Preview DEPLOYMENT hosts (git-branch / per-deployment URLs, the SSO-protected Identity Preview).
+  // J-2b (strict, kept failing until fixed at source): ANY *.vercel.app host. C03-0 finding: the shared
+  // @avatark/product-registry entry 'https://avatark-platform-web.vercel.app' reaches V1-I client chunks.
+  const PREVIEW_HOST = /[a-z0-9-]+-git-[a-z0-9-]+\.vercel\.app|[a-z0-9-]+-[a-z0-9]{9}-[a-z0-9-]+\.vercel\.app/i
+  const previewHosts = bodies.filter(([, b]) => PREVIEW_HOST.test(b)).map(([u, b]) => `${u.split('/').pop()}: ${b.match(PREVIEW_HOST)[0]}`)
+  check('J-2a', 'no Vercel Preview-deployment host (branch/deployment URL) in any anonymous page or client script', previewHosts.length === 0, { previewHosts })
+  const anyVercel = [...new Set(bodies.filter(([, b]) => /[a-z0-9-]+\.vercel\.app/i.test(b)).map(([u, b]) => `${u.split('/').pop()}: ${b.match(/[a-z0-9-]+\.vercel\.app/i)[0]}`))]
+  check('J-2b', 'no *.vercel.app host at all in anonymous pages or client scripts (strict)', anyVercel.length === 0, { anyVercel })
   const catalogueInClient = bodies.filter(([u, b]) => u.includes('/_next/static/') && /cinemak-lf-film-0|recordsSha256|exportClearedProperties/.test(b)).map(([u]) => u.split('/').pop())
   check('J-3', 'the vendored catalogue JSON is server-only (not shipped in client chunks)', catalogueInClient.length === 0, { catalogueInClient })
   await ctx.close()
