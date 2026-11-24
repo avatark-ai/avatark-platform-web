@@ -23,13 +23,15 @@ import dynamic from "next/dynamic";
 // Face consumer pages included, where this shell renders only {children}. Loading them with next/dynamic
 // keeps server rendering (the default; identical HTML) and moves their code into chunks that are requested
 // only where an Echo route actually renders them. Behaviour on Echo routes is unchanged.
-const EchoHeader = dynamic(() => import("./EchoHeader").then((m) => m.EchoHeader));
-const EchoBottomNav = dynamic(() => import("./EchoBottomNav").then((m) => m.EchoBottomNav));
 // AVK-FACE-V2-C03-0 PF-1b: the remaining Echo-only shell parts (context nav, footer) carry the Echo link
 // table (lib/echo/links -> @avatark/product-registry), which shipped in the root chunk to every page.
 // Same mechanism and gate as PF-1; separate commit.
-const EchoContextNav = dynamic(() => import("./EchoContextNav").then((m) => m.EchoContextNav));
-const EchoFooter = dynamic(() => import("./EchoFooter").then((m) => m.EchoFooter));
+// AVK-FACE-V2-C03-1A PF-1c: all four load from ONE module (./EchoShellParts) so they share one async chunk
+// group; separate imports duplicated the shared link table and registry into each part's chunk.
+const EchoHeader = dynamic(() => import("./EchoShellParts").then((m) => m.EchoHeader));
+const EchoBottomNav = dynamic(() => import("./EchoShellParts").then((m) => m.EchoBottomNav));
+const EchoContextNav = dynamic(() => import("./EchoShellParts").then((m) => m.EchoContextNav));
+const EchoFooter = dynamic(() => import("./EchoShellParts").then((m) => m.EchoFooter));
 import { EchoMobileMenuProvider } from "./EchoShellState";
 // AVK-FACE-V2-C02-3: Face V2 consumer routes render their own ConsumerShell, never the Echo shell.
 import { isFaceConsumerPath } from "@/lib/face/navigation";
