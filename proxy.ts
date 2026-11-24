@@ -4,6 +4,7 @@ import { decideRequest, isConsumerV2Scope, isInstitutionalScope } from '@/lib/re
 import { isConsumerCspPath } from '@/lib/release/consumerRoutes'
 import { CONSUMER_CSP } from '@/lib/release/securityHeaders'
 import { denialResponse } from '@/lib/release/denial'
+import { canonicalConsumerUrl } from '@/lib/face/queryPolicy'
 
 // AVK-PROD-03A (C2/C3, L1): deny-by-default allowlist, evaluated first on every request.
 // In the institutional scope an allowed request passes straight through: no Supabase session
@@ -16,6 +17,14 @@ export async function proxy(request: NextRequest) {
     // AVK-FACE-V2-C02-9: consumer-v2 only -- enforce the consumer CSP on Face V2 pages. The institutional
     // scope (default) and every V1-I page keep exactly the existing report-only policy.
     if (isConsumerV2Scope() && isConsumerCspPath(request.nextUrl.pathname)) {
+      // AVK-FACE-V2-VP01-K: Face pages accept only their own query keys; anything else (identity-like
+      // values included) is redirected to the canonical URL before any render (lib/face/queryPolicy.ts).
+      const canonical = canonicalConsumerUrl(request.nextUrl.pathname, request.nextUrl.search, isConsumerCspPath, request.headers)
+      if (canonical !== null) {
+        const redirect = NextResponse.redirect(new URL(canonical, request.url), 307)
+        redirect.headers.set('Cache-Control', 'no-store')
+        return redirect
+      }
       const res = NextResponse.next()
       res.headers.set('Content-Security-Policy', CONSUMER_CSP)
       return res
