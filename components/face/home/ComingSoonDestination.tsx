@@ -7,13 +7,15 @@ import { FEATURED_WORLDS } from '@/lib/face/content/discovery'
 import { worldView } from '@/lib/face/registry/view'
 import { WorldCard } from '../worlds/WorldCard'
 
-export function ComingSoonDestination({ eyebrow, title, intro, emptyTitle, emptyText, kinds }: {
+export function ComingSoonDestination({ eyebrow, title, intro, emptyTitle, emptyText, kinds, listing }: {
   eyebrow: string
   title: string
   intro: string
   emptyTitle: string
   emptyText: string
   kinds: readonly { title: string; text: string }[]
+  /** C03-0: governed listing (Watch) shown instead of the empty state and the "what you will find" list. */
+  listing?: ReactNode
 }): ReactNode {
   return (
     <>
@@ -24,6 +26,7 @@ export function ComingSoonDestination({ eyebrow, title, intro, emptyTitle, empty
           <p className="face-lede">{intro}</p>
         </div>
       </section>
+      {listing ?? (
       <section className="face-container" aria-labelledby="empty-title" style={{ display: 'grid', gap: 24 }}>
         <div className="face-panel face-panel--quiet" role="status">
           <h2 id="empty-title">{emptyTitle}</h2>
@@ -44,6 +47,7 @@ export function ComingSoonDestination({ eyebrow, title, intro, emptyTitle, empty
           </ul>
         </div>
       </section>
+      )}
       <section className="face-section" aria-labelledby="meanwhile-title">
         <div className="face-container">
           <div className="face-section__head">

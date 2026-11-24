@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import { guardConsumerSegment } from '@/lib/release/guards'
 import { faceCopy } from '@/lib/face/content/faceCopy'
 import { ComingSoonDestination } from '@/components/face/home/ComingSoonDestination'
+import { WatchCatalogue } from '@/components/face/watch/WatchCatalogue'
+import { WATCH_CATALOGUE } from '@/lib/face/catalog/snapshot'
 
-// AVK-FACE-V2-C02-5: Watch. No governed film/story publication source exists yet (C02-J), so nothing is
-// listed; the page states that honestly.
+// AVK-FACE-V2-C02-5 / C03-0: Watch. Lists the titles reconciled from the certified CinemaK and StreamK
+// catalogues (lib/face/catalog); with no title it falls back to the honest empty state.
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
   return { title: 'Watch — AvatarK', description: 'Stories and films from the Living Worlds.' }
@@ -19,6 +21,7 @@ export default function WatchPage() {
       intro="Watch is where AvatarK's stories, films and live moments from the Living Worlds will live."
       emptyTitle="Nothing to watch yet"
       emptyText={faceCopy.watchEmpty}
+      listing={WATCH_CATALOGUE.cards.length > 0 ? <WatchCatalogue cards={WATCH_CATALOGUE.cards} /> : undefined}
       kinds={[
         { title: 'World stories', text: 'Short stories set in the Living Worlds.' },
         { title: 'Films', text: 'Longer cinematic works, with the context behind them.' },

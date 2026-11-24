@@ -34,6 +34,11 @@ export const faceCopy = Object.freeze({
   thresholdIsIntroduction: 'This page introduces the world on AvatarK. It does not enter the world.',
   watchEmpty:
     'No films or stories are published yet. When AvatarK publishes stories from the Living Worlds, you will be able to watch them here.',
+  // C03-0 (Track G). DRAFT, pending owner copy review. States only what the governed catalogues say: the
+  // titles are approved, none can be watched on AvatarK yet, and nothing is linked.
+  watchListingIntro:
+    'These titles are approved and being prepared. Nothing can be watched on AvatarK yet, so there are no play buttons or links.',
+  watchStatus: { IN_DEVELOPMENT: 'In development', NOT_YET_WATCHABLE: 'Not available to watch yet', LISTED: 'Listed', WATCHABLE: 'Watch' } as const,
   playEmpty:
     'No playable experiences are open yet. When a Living World or game opens to visitors, you will find it here.',
   discoverIntro:
