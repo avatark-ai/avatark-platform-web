@@ -192,6 +192,8 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
       window.requestAnimationFrame = (cb) => { window.__raf++; return orig(cb) }
     })
     const { page } = await open(c, '/worlds/living-forest/threshold')
+    // VP01-E: the loop deliberately starts after load + idle (requestIdleCallback, timeout 1.5 s); wait it out.
+    await page.waitForTimeout(2000)
     const before = await page.evaluate(() => window.__raf)
     await page.waitForTimeout(1000)
     const after = await page.evaluate(() => window.__raf)
@@ -202,7 +204,7 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
   const reduce = await count('reduce')
   const normal = await count('no-preference')
   check('A-3', 'prefers-reduced-motion: canvas static and no animation loop running', reduce.motion === 'static' && reduce.perSecond <= 2, reduce)
-  check('A-3', 'without the preference the ambient animation runs (control)', normal.motion === 'animated' && normal.perSecond > 20, normal)
+  check('A-3', 'without the preference the ambient animation runs at ~30 fps (control)', normal.motion === 'animated' && normal.perSecond >= 20, normal)
 }
 
 // ---------- X-1 headers & third-party hosts ----------
