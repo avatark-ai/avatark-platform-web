@@ -41,7 +41,8 @@ test('D/E provenance: vendored bytes match PROVENANCE.json and the certified sha
   assert.equal(WATCH_PROVENANCE.cinemak.sha256, CK_SHA)
   assert.equal(WATCH_PROVENANCE.streamk.sha256, SK_SHA)
   assert.equal(WATCH_PROVENANCE.cinemak.commit, '0c2eb8d71e1f6f9e3f3c54a20fcbc5617551a401')
-  assert.equal(WATCH_PROVENANCE.streamk.commit, '733ee41ff8b5ab1ce7f15e61306bf5be6c57a53c')
+  // C03-1A Track D: pinned to the pushed, CI-verified StreamK commit; the bytes are the ones certified at 733ee41.
+  assert.equal(WATCH_PROVENANCE.streamk.commit, 'd9a5c8c63dee3e26e9cb7332c6b3097c27901630')
   assert.equal(WATCH_PROVENANCE.cinemak.branch, 'feature/cinemak-revive-03-preview')
   assert.equal(WATCH_PROVENANCE.streamk.branch, 'feature/streamk-revive-04a-rc')
 })

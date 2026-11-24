@@ -1,4 +1,4 @@
-// AVK-FACE-V2-C03-0 (Tracks D/E): vendor the certified CinemaK and StreamK Watch exports, byte for byte.
+// AVK-FACE-V2-C03-0 (Tracks D/E), C03-1A (Track D: StreamK pin moved to the pushed commit): vendor the certified CinemaK and StreamK Watch exports, byte for byte.
 //
 // Reads each export with `git show <commit>:<path>` (no checkout, no fetch, no write to CinemaK or StreamK),
 // refuses anything that is not the expected schema/repository, and writes:
@@ -30,7 +30,7 @@ const SOURCES = [
   {
     id: 'streamk', repo: skRepo, ref: skRef, path: 'catalog/streamk-watch-catalogue.v1.json', out: 'streamk-watch-catalogue.v1.json',
     repository: 'avatark-ai/streamk-web', schema: 'streamk-watch-catalogue.v1', branch: 'feature/streamk-revive-04a-rc',
-    certification: 'STREAMK-REVIVE-04A SK-R04A-G (CinemaK film binding K-1/K-4) and SK-R04A-H (full certification, CI simulation PASS)',
+    certification: 'STREAMK-REVIVE-04A SK-R04A-G (CinemaK film binding K-1/K-4) and SK-R04A-H (catalogue bytes certified at 733ee41); pushed by STREAMK-REVIVE-04B at d9a5c8c, GitHub CI verify success, PR #1 open (catalogue bytes unchanged since 733ee41)',
   },
 ]
 

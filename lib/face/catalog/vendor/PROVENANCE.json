@@ -15,12 +15,12 @@
     "streamk": {
       "repository": "avatark-ai/streamk-web",
       "branch": "feature/streamk-revive-04a-rc",
-      "commit": "733ee41ff8b5ab1ce7f15e61306bf5be6c57a53c",
+      "commit": "d9a5c8c63dee3e26e9cb7332c6b3097c27901630",
       "path": "catalog/streamk-watch-catalogue.v1.json",
       "sha256": "ae36a258ec1995cf544765e08ae9e3c672d1c1df2ff92e0e0d89d5bd2cbaf800",
       "schema": "streamk-watch-catalogue.v1",
       "exportSourceCommit": "a54b21485007f2d88ac7b7fbb6f6797302494108",
-      "certification": "STREAMK-REVIVE-04A SK-R04A-G (CinemaK film binding K-1/K-4) and SK-R04A-H (full certification, CI simulation PASS)",
+      "certification": "STREAMK-REVIVE-04A SK-R04A-G (CinemaK film binding K-1/K-4) and SK-R04A-H (catalogue bytes certified at 733ee41); pushed by STREAMK-REVIVE-04B at d9a5c8c, GitHub CI verify success, PR #1 open (catalogue bytes unchanged since 733ee41)",
       "vendoredAs": "lib/face/catalog/vendor/streamk-watch-catalogue.v1.json"
     }
   }
