@@ -9,7 +9,8 @@
 //     <streamk-web path> <ref> <cinemak-web path> <ref>
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { adaptCinemakCatalogue, adaptStreamkWatch, joinWatchItems, verifyPinnedSnapshot } from '../../lib/face/catalog/watchSources.ts'
+import { adaptCinemakCatalogue, adaptStreamkWatch, verifyPinnedSnapshot } from '../../lib/face/catalog/watchSources.ts'
+import { reconcileWatch } from '../../lib/face/catalog/watch.ts'
 
 const [skRepo, skRef, ckRepo, ckRef] = process.argv.slice(2)
 if (!skRepo || !skRef || !ckRepo || !ckRef) { console.error('usage: validate-watch-sources.mjs <streamk path> <ref> <cinemak path> <ref>'); process.exit(2) }
@@ -34,7 +35,12 @@ function run(label, repo, ref, path, schema, repository, adapt) {
   return r.items
 }
 
-const sk = run('StreamK', skRepo, skRef, 'catalog/streamk-watch-catalogue.v1.json', 'streamk-watch-catalogue.v1', 'avatark-ai/streamk-web', adaptStreamkWatch)
-const ck = run('CinemaK', ckRepo, ckRef, 'contracts/cinemak/v1/cinemak-catalogue.json', 'cinemak-catalogue/1', 'avatark-ai/cinemak-web', adaptCinemakCatalogue)
-const joined = joinWatchItems(sk, ck)
-console.log(`\njoined: ${joined.length} item(s); with a CTA: ${joined.filter((i) => i.destination).length}; WATCHABLE: ${joined.filter((i) => i.state === 'WATCHABLE').length}`)
+const docs = {}
+const sk = run('StreamK', skRepo, skRef, 'catalog/streamk-watch-catalogue.v1.json', 'streamk-watch-catalogue.v1', 'avatark-ai/streamk-web', (d) => { docs.sk = d; return adaptStreamkWatch(d) })
+const ck = run('CinemaK', ckRepo, ckRef, 'contracts/cinemak/v1/cinemak-catalogue.json', 'cinemak-catalogue/1', 'avatark-ai/cinemak-web', (d) => { docs.ck = d; return adaptCinemakCatalogue(d) })
+if (docs.sk && docs.ck) {
+  const ckSha = sha(show(ckRepo, rev(ckRepo, ckRef), 'contracts/cinemak/v1/cinemak-catalogue.json'))
+  const r = reconcileWatch(docs.sk, docs.ck, ckSha)
+  console.log(`\nreconciled: ${sk.length} StreamK + ${ck.length} CinemaK items -> ${r.cards.length} card(s); matched ${r.matched.length}; conflicts ${r.conflicts.length}${r.conflicts.length ? ' ' + JSON.stringify(r.conflicts) : ''}`)
+  for (const c of r.cards) console.log(`   - ${c.key.padEnd(46)} "${c.title}" ${c.setLabel ?? '-'} status=${c.status} cta=${c.destination ?? 'none'}${c.cinemakRef && c.streamkProgramId ? ` (+ ${c.cinemakRef})` : ''}`)
+}
