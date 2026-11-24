@@ -153,7 +153,7 @@ export function Passport({ view, signInHref }: { view: PassportView; signInHref:
             </ul>
           ) : (
             <p className="face-body">
-              {view.state === 'anonymous' ? faceCopy.memoriesSignedOut : 'Places you visit in a Living World will appear here.'}
+              {view.state === 'anonymous' ? faceCopy.placesSignedOut : faceCopy.placesNone}
             </p>
           )}
         </Area>

@@ -238,7 +238,9 @@ ul.face-grid { padding: 0; }
   position: absolute; left: 16px; bottom: 14px; z-index: 1;
   font-family: var(--face-font-mono), ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; color: rgba(244, 241, 234, 0.8);
 }
-.face-art--tall { aspect-ratio: 4 / 5; }
+/* VP01-C: the tall (4:5) featured-card art only from 640px; on phones a 4:5 card per world made the home
+ * page ~6,700 px long. */
+@media (min-width: 640px) { .face-art--tall { aspect-ratio: 4 / 5; } }
 .face-art--hero { aspect-ratio: auto; position: absolute; inset: 0; }
 
 /* ---------- Hero ---------- */

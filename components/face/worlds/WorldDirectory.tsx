@@ -5,7 +5,7 @@
 // results (shared pure filter in lib/face/registry/view.ts). With JavaScript, results update as you type,
 // the URL is kept in sync (shareable, back-button safe), focus never moves, and the result count is
 // announced in a polite live region. User input is only ever rendered as React text (no innerHTML).
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { INTERESTS, type InterestId } from '@/lib/face/content/discovery'
 import {
   MAX_QUERY_LENGTH, directoryHref, filterWorlds, resultCountText,
@@ -19,6 +19,7 @@ export function WorldDirectory({ worlds, initial, cards }: { worlds: readonly Wo
   const [q, setQ] = useState(initial.q)
   const [interest, setInterest] = useState<InterestId | null>(initial.interest)
   const [tier, setTier] = useState<DirectoryTier>(initial.tier)
+  const searchRef = useRef<HTMLInputElement>(null)
 
   const query = { q, interest, tier }
   const results = useMemo(() => filterWorlds(worlds, { q, interest, tier }), [worlds, q, interest, tier])
@@ -32,6 +33,9 @@ export function WorldDirectory({ worlds, initial, cards }: { worlds: readonly Wo
     setInterest(null)
     setTier('all')
     window.history.replaceState(window.history.state, '', '/worlds')
+    // VP01-C: both Clear filters buttons unmount once the filters are cleared; move focus to the search
+    // field instead of letting it fall back to <body>.
+    searchRef.current?.focus()
   }
 
   return (
@@ -43,6 +47,7 @@ export function WorldDirectory({ worlds, initial, cards }: { worlds: readonly Wo
           <div style={{ position: 'relative' }}>
             <input
               id="world-search"
+              ref={searchRef}
               className="face-input"
               type="search"
               name="q"

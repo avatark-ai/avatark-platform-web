@@ -12,7 +12,8 @@ export function WorldCard({ world, headingLevel = 3, tall = false }: { world: Wo
   const H = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <article className="face-card">
-      <WorldArt code={world.code} variant={tall ? 'tall' : undefined} />
+      {/* VP01-C: the code is shown once, in the card foot (readable by assistive tech); the art is decorative. */}
+      <WorldArt code={world.code} variant={tall ? 'tall' : undefined} showCode={false} />
       <div className="face-card__body">
         <div className="face-card__meta">
           <AvailabilityBadge label={world.availabilityLabel} tone={world.availabilityTone} />

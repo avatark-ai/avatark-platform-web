@@ -25,8 +25,13 @@ export const faceCopy = Object.freeze({
     `Stories and films from ${name} will appear in Watch when they are published.`,
   memoriesUnavailable:
     'Saving memories from a world is not available yet. When it is, the memories you choose to keep will appear here and in My Journey.',
-  memoriesSignedOut: 'Sign in to keep your journey in one place.',
+  // VP01-G: was `memoriesSignedOut` ('Sign in to keep your journey in one place.'), which repeated area A
+  // word for word and is shown in area B (places), not C. Draft wording, pending owner copy review.
+  placesNone: 'Places you visit in a Living World will appear here.',
+  placesSignedOut: 'Places you visit in a Living World will appear here once you are signed in.',
   notOpenAction: 'Not open to visitors yet',
+  // VP01-C: the threshold is an AvatarK page about a world; say so, so it is never mistaken for entry.
+  thresholdIsIntroduction: 'This page introduces the world on AvatarK. It does not enter the world.',
   watchEmpty:
     'No films or stories are published yet. When AvatarK publishes stories from the Living Worlds, you will be able to watch them here.',
   playEmpty:
