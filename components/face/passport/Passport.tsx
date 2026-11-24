@@ -51,7 +51,8 @@ function DiscoverNext({ view }: { view: Exclude<PassportView, { state: 'expired'
 
 function Memories() {
   return (
-    <Area letter="C" title="My Memories & Discoveries" id="area-c">
+    // VP01-G: full width, so area C no longer sits alone beside an empty grid cell on desktop.
+    <Area letter="C" title="My Memories & Discoveries" id="area-c" wide>
       <p className="face-body">{faceCopy.memoriesUnavailable}</p>
     </Area>
   )
