@@ -7,11 +7,15 @@
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
+    },
+    "./hooks": {
+      "types": "./src/hooks.ts",
+      "default": "./src/hooks.ts"
     }
   },
   "types": "./src/index.ts",
   "scripts": {
-    "test": "node --experimental-strip-types --test src/validation.test.ts src/helpers.test.ts"
+    "test": "node --experimental-strip-types --test src/validation.test.ts src/helpers.test.ts src/clientBoundary.test.ts"
   },
   "peerDependencies": {
     "react": ">=18"
