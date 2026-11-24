@@ -51,3 +51,12 @@ test('every world view is non-launchable with no entry href in C02 (no approved 
     assert.equal(v.href, `/worlds/${v.slug}`)
   }
 })
+
+test('VP01-F conservative public labels: W01 and W03 "In development", every other world "Planned", none launchable', () => {
+  const labels = Object.fromEntries(WORLD_VIEWS.map((v) => [v.code, v.availabilityLabel]))
+  for (const [code, label] of Object.entries(labels)) {
+    assert.equal(label, code === 'W01' || code === 'W03' ? 'In development' : 'Planned', code)
+  }
+  assert.equal(Object.keys(labels).length, 15)
+  assert.ok(WORLD_VIEWS.every((v) => !v.launchable))
+})
