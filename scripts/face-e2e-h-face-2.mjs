@@ -1,9 +1,11 @@
 // AVK H-FACE-2: browser certification for the CinemaK V3 catalogue re-vendor (runs alongside face-e2e.mjs,
 // face-e2e-vp01.mjs and face-e2e-c03.mjs; does not replace them).
-//   FACE_E2E_MODULES=/path/node_modules node scripts/face-e2e-h-face-2.mjs <base> [out.json] [--links]
+//   FACE_E2E_MODULES=/path/node_modules node scripts/face-e2e-h-face-2.mjs <base> [out.json] [--links] [--preview]
 // Local consumer-v2 server only. Playwright is not a repo dependency. Exit 1 if any check fails.
 // --links: certify the PROPOSED UI diff (OD-HF2-1) instead: exactly the seven governed reference links on
 // /watch, kind-labelled, and nowhere else.
+// --preview: the server is the anonymous Preview configuration (fixture identity OFF), so My Journey must say
+// sign-in is unavailable. Without it (fixture builds) only the catalogue-scope part of HF-J1 applies.
 import { createRequire } from 'node:module'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -11,6 +13,7 @@ import { join } from 'node:path'
 const { chromium } = createRequire(join(process.env.FACE_E2E_MODULES ?? '', 'noop.js'))('playwright')
 const args = process.argv.slice(2)
 const LINKS = args.includes('--links')
+const PREVIEW = args.includes('--preview')
 const [BASE, OUT] = args.filter((a) => !a.startsWith('--'))
 const results = []
 const check = (id, name, pass, evidence) => {
@@ -25,7 +28,9 @@ const SEVEN = [
 ]
 const CONCEPTS = ['The Forest Calls', 'Between Heartbeats', "The Guardian's Memory", 'The Guardian’s Memory', 'the-forest-calls', 'between-heartbeats', 'the-guardians-memory', 'Development concept']
 const PAGES = ['/', '/worlds', '/worlds/living-forest', '/worlds/living-symphony', '/worlds/living-forest/threshold', '/watch', '/play', '/discover', '/my-journey', '/founder', '/foundation', '/ecosystem']
-const CATALOGUE_HOSTS = /^https?:\/\/(www\.)?(cinemak|streamk)\.ai\b/i
+// Catalogue destinations only (CinemaK film pages, StreamK listings). V1 institutional pages keep their certified
+// links to the StreamK and CinemaK home pages (V1 parity), which are not catalogue destinations.
+const CATALOGUE_HOSTS = /^https?:\/\/(www\.)?(cinemak\.ai\/films|streamk\.ai\/(watch|play))\b/i
 const ENTRY_HOSTS = /worldk|\/enter\b|\/resume\b|\/play\//i
 
 const browser = await chromium.launch({ args: ['--disable-dev-shm-usage'] })
@@ -97,7 +102,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   // ---------- anonymous Passport untouched ----------
   await page.goto(`${BASE}/my-journey`, { waitUntil: 'load' })
   const mj = (await page.locator('main').innerText()).replace(/\s+/g, ' ')
-  check('HF-J1', `${t} My Journey stays anonymous: sign-in unavailable, no catalogue content, no personal data`, /Sign-in is not available in this build/.test(mj) && !/Adhi Yogi|CinemaK|StreamK/.test(mj), { mj: mj.slice(0, 300) })
+  check('HF-J1', `${t} My Journey carries no catalogue content${PREVIEW ? ' and says sign-in is unavailable (Preview)' : ''}`, (!PREVIEW || /Sign-in is not available in this build/.test(mj)) && !/Adhi Yogi|CinemaK|StreamK/.test(mj), { mj: mj.slice(0, 300) })
 
   // ---------- client bundle scope ----------
   const js = bodies.filter(([u]) => u.includes('/_next/static/'))
@@ -111,5 +116,5 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
 await browser.close()
 const failed = results.filter((r) => !r.pass).length
 if (OUT) writeFileSync(OUT, JSON.stringify({ base: BASE, mode: LINKS ? 'proposed-links' : 'default', results }, null, 2))
-console.log(`h-face-2 suite (${LINKS ? 'proposed-links' : 'default'}): ${results.length - failed}/${results.length} passed`)
+console.log(`h-face-2 suite (${LINKS ? 'proposed-links' : 'default'}${PREVIEW ? ', preview' : ''}): ${results.length - failed}/${results.length} passed`)
 process.exit(failed ? 1 : 0)
