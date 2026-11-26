@@ -1,25 +1,24 @@
-// AVK-FACE-V2-C03-0 (Tracks D/E), C03-1A (Track D: StreamK pin moved to the pushed commit), H-FACE-2 (CinemaK V3
-// Production catalogue + StreamK binding reference): vendor the certified CinemaK and StreamK Watch exports, byte for byte.
+// AVK-FACE-V2-C03-0 (Tracks D/E), C03-1A (Track D), H-FACE-2 (CinemaK V3 Production catalogue), OD-HF2-3 (StreamK
+// Production catalogue bound directly to CinemaK V3; historical binding reference retired): vendor the certified
+// CinemaK and StreamK Watch exports, byte for byte.
 //
 // Reads each export with `git show <commit>:<path>` (no checkout, no fetch, no write to CinemaK or StreamK),
 // refuses anything that is not the expected schema/repository/sha256, and writes:
 //   lib/face/catalog/vendor/cinemak-catalogue.v1.json                   exact bytes (CinemaK V3 Production)
-//   lib/face/catalog/vendor/cinemak-catalogue.streamk-binding.v1.json   exact bytes (the CinemaK snapshot StreamK's
-//                                                                       export was bound against; never rendered)
-//   lib/face/catalog/vendor/streamk-watch-catalogue.v1.json             exact bytes
+//   lib/face/catalog/vendor/streamk-watch-catalogue.v1.json             exact bytes (StreamK Production)
 //   lib/face/catalog/vendor/PROVENANCE.json                             repo, branch, commit, path, sha256, schema, certification
 // Never edit the vendored JSON by hand: re-run this script from a newly certified commit and review the diff.
-// lib/face/catalog/watchCatalogue.test.ts and cinemakV3.test.ts pin every value written here.
+// lib/face/catalog/{watchCatalogue,cinemakV3,directBinding}.test.ts pin every value written here.
 // Each source carries the sha256 AvatarK was told to expect; any other bytes stop the import (exit 1).
 //
-//   node scripts/face/vendor-watch-catalogues.mjs <cinemak-web> <V3 commit> <binding commit> <streamk-web> <commit>
+//   node scripts/face/vendor-watch-catalogues.mjs <cinemak-web> <V3 commit> <streamk-web> <Production merge commit>
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const [ckRepo, ckRef, ckBindRef, skRepo, skRef] = process.argv.slice(2)
-if (!ckRepo || !ckRef || !ckBindRef || !skRepo || !skRef) { console.error('usage: vendor-watch-catalogues.mjs <cinemak> <V3 commit> <binding commit> <streamk> <commit>'); process.exit(2) }
+const [ckRepo, ckRef, skRepo, skRef] = process.argv.slice(2)
+if (!ckRepo || !ckRef || !skRepo || !skRef) { console.error('usage: vendor-watch-catalogues.mjs <cinemak> <V3 commit> <streamk> <Production merge commit>'); process.exit(2) }
 const fail = (m) => { console.error(`vendor: ${m}`); process.exit(1) }
 const sha = (b) => createHash('sha256').update(b).digest('hex')
 const rev = (repo, ref) => execFileSync('git', ['-C', repo, 'rev-parse', '--verify', `${ref}^{commit}`]).toString().trim()
@@ -34,24 +33,17 @@ const SOURCES = [
     certification: 'CinemaK V3 Production merge 07078aa (OD-R07B-01, #1) of release 0574f7e (CK-RELEASE-07D); consumed by AvatarK Face under H-FACE-2 (OD-R07B-05)',
   },
   {
-    id: 'cinemakStreamkBinding', repo: ckRepo, ref: ckBindRef, path: 'contracts/cinemak/v1/cinemak-catalogue.json', out: 'cinemak-catalogue.streamk-binding.v1.json',
-    repository: 'avatark-ai/cinemak-web', schema: 'cinemak-catalogue/1', branch: 'feature/cinemak-revive-03-preview',
-    expectCommit: '0c2eb8d71e1f6f9e3f3c54a20fcbc5617551a401',
-    expectSha256: '994ef2cb13487a485702341e79b5dde816ce927b8ef2eea0ac42d9dc309024b4',
-    certification: 'CINEMAK-REVIVE-03 CK-R03-G/J. Binding reference only: the snapshot StreamK d9a5c8c bound against (SK-R04A-G); never rendered (H-FACE-2 carry-forward, watch.ts)',
-  },
-  {
     id: 'streamk', repo: skRepo, ref: skRef, path: 'catalog/streamk-watch-catalogue.v1.json', out: 'streamk-watch-catalogue.v1.json',
-    repository: 'avatark-ai/streamk-web', schema: 'streamk-watch-catalogue.v1', branch: 'feature/streamk-revive-04a-rc',
-    expectCommit: 'd9a5c8c63dee3e26e9cb7332c6b3097c27901630',
-    expectSha256: 'ae36a258ec1995cf544765e08ae9e3c672d1c1df2ff92e0e0d89d5bd2cbaf800',
-    certification: 'STREAMK-REVIVE-04A SK-R04A-G (CinemaK film binding K-1/K-4) and SK-R04A-H (catalogue bytes certified at 733ee41); pushed by STREAMK-REVIVE-04B at d9a5c8c, GitHub CI verify success, PR #1 open (catalogue bytes unchanged since 733ee41)',
+    repository: 'avatark-ai/streamk-web', schema: 'streamk-watch-catalogue.v1', branch: 'main',
+    expectCommit: 'a0e3c5756e3f29d02655affeb314ba0ce914b625',
+    expectSha256: '375cb0ca039c796c3c801dcf26bde697e1f8b322a9c6d5b172c455a8750145cd',
+    certification: 'StreamK Production merge a0e3c57 (PR #2) of certified release 7363106 (H-SK-2B/2C, Production deployment dpl_vLhEAaU1Ygu4oL3C5dUG4EUDLwh2); bound directly to CinemaK V3 42abd8b0; consumed by AvatarK Face under OD-HF2-3',
   },
 ]
 
 const outDir = join(process.cwd(), 'lib/face/catalog/vendor')
 mkdirSync(outDir, { recursive: true })
-const provenance = { $comment: 'AVK-FACE-V2-C03-0 / H-FACE-2: GENERATED by scripts/face/vendor-watch-catalogues.mjs. Never hand-edit; pinned by watchCatalogue.test.ts.', sources: {} }
+const provenance = { $comment: 'AVK-FACE-V2-C03-0 / H-FACE-2 / OD-HF2-3: GENERATED by scripts/face/vendor-watch-catalogues.mjs. Never hand-edit; pinned by watchCatalogue.test.ts.', sources: {} }
 for (const s of SOURCES) {
   const commit = rev(s.repo, s.ref)
   if (commit !== s.expectCommit) fail(`${s.id}: commit ${commit} is not the pinned ${s.expectCommit}`)

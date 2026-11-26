@@ -99,6 +99,7 @@ test('VP01-H StreamK: an in-development entry adapts to IN_DEVELOPMENT with no C
     canonicalSet: null, relatedWorldId: null, state: 'IN_DEVELOPMENT', destination: null, artworkUrl: null,
     editorialRef: 'CK-ED-900', seriesTitle: null, episode: null, sourceAvailability: 'in_development', claimedStreamkProgramId: null,
     governedLinks: { cinemakDetail: null, streamkListing: null }, // H-FACE-2: StreamK items never carry CinemaK links
+    streamkCinemakDetail: null, // OD-HF2-3: StreamK's own destinations.cinemak claim, verbatim (null here)
   })
 })
 

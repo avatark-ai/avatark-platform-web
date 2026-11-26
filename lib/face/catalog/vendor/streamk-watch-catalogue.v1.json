@@ -1,10 +1,10 @@
 {
   "schema": "streamk-watch-catalogue.v1",
   "catalogVersion": "STREAMK-LAUNCH-04.1",
-  "cinemakManifestRef": "CINEMAK-HOME-01B.1 (f0590d0)",
+  "cinemakManifestRef": "CINEMAK-HOME-01B.1 (363de21)",
   "provenance": {
     "repository": "avatark-ai/streamk-web",
-    "sourceCommit": "a54b21485007f2d88ac7b7fbb6f6797302494108",
+    "sourceCommit": "4ec87c0fa5dc8b4759200c36c6b4f8cb42a3857b",
     "sourceFiles": [
       {
         "path": "lib/catalogGovernance.ts",
@@ -16,11 +16,11 @@
       },
       {
         "path": "lib/cinemakFilmBinding.ts",
-        "sha256": "58b32cf49f6f760c19cc91e7995325afcc9536674b2477d8b9b898b220ceb5e4"
+        "sha256": "c1d24a4e8d5aedc6ff3747a849d09ecf9b3679599effbf352ee47b9286450d9b"
       },
       {
         "path": "vendor/cinemak/cinemak-catalogue-1/cinemak-catalogue.json",
-        "sha256": "994ef2cb13487a485702341e79b5dde816ce927b8ef2eea0ac42d9dc309024b4"
+        "sha256": "42abd8b02f98fc4fd22c2030ddc06bd94b09e773a0200e017056672bb656dd75"
       }
     ],
     "generator": "scripts/catalog/export-watch-catalogue.mjs"
@@ -68,7 +68,7 @@
       "artwork": null,
       "destinations": {
         "streamk": null,
-        "cinemak": null,
+        "cinemak": "https://cinemak.ai/films/adhi-yogi-origin",
         "worldk": null
       }
     },
@@ -114,7 +114,7 @@
       "artwork": null,
       "destinations": {
         "streamk": null,
-        "cinemak": null,
+        "cinemak": "https://cinemak.ai/films/adhi-yogi-remembrance",
         "worldk": null
       }
     },
@@ -160,7 +160,7 @@
       "artwork": null,
       "destinations": {
         "streamk": null,
-        "cinemak": null,
+        "cinemak": "https://cinemak.ai/films/adhi-yogi-alignment",
         "worldk": null
       }
     }

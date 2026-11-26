@@ -1,4 +1,6 @@
 // AVK H-FACE-2 (OD-R07B-05): certification of the CinemaK V3 catalogue re-vendor into AvatarK Face.
+// OD-HF2-3: the StreamK export is now bound directly to V3; the H-FACE-2 carry-forward tests (HF2-16..18) were
+// retired with the mechanism and are superseded by directBinding.test.ts (HF3-*).
 //
 // Positive cases run on the real vendored bytes. Negative cases mutate COPIES in memory (re-hashing CinemaK's
 // recordsSha256 where the test is about a different rule), so each isolates one failure mode.
@@ -24,15 +26,12 @@ const dir = join(root, 'lib/face/catalog/vendor')
 const sha = (b: string | Buffer) => createHash('sha256').update(b).digest('hex')
 const V3_SHA = '42abd8b02f98fc4fd22c2030ddc06bd94b09e773a0200e017056672bb656dd75'
 const CK_BYTES = readFileSync(join(dir, 'cinemak-catalogue.v1.json'))
-const CKB_BYTES = readFileSync(join(dir, 'cinemak-catalogue.streamk-binding.v1.json'))
 const SK_BYTES = readFileSync(join(dir, 'streamk-watch-catalogue.v1.json'))
 type Doc = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 const ck = (): Doc => JSON.parse(CK_BYTES.toString('utf8'))
-const ckb = (): Doc => JSON.parse(CKB_BYTES.toString('utf8'))
 const sk = (): Doc => JSON.parse(SK_BYTES.toString('utf8'))
 const resha = (d: Doc) => { d.recordsSha256 = sha(canonicalJson(d.records)); return d }
 const rec = (d: Doc, ref: string) => d.records.find((r: Doc) => r.ref === ref)
-const REF = { doc: ckb(), sha256: WATCH_PROVENANCE.cinemakStreamkBinding.sha256 }
 const SEVEN = [
   'https://cinemak.ai/films/adhi-yogi-mahashivaratri', 'https://cinemak.ai/films/adhi-yogi-origin',
   'https://cinemak.ai/films/adhi-yogi-remembrance', 'https://cinemak.ai/films/adhi-yogi-alignment',
@@ -70,7 +69,7 @@ test('HF2-3 deterministic import: re-running the vendor script reproduces the co
   try {
     cpSync(join(root, 'scripts'), join(tmp, 'scripts'), { recursive: true })
     for (let i = 0; i < 2; i++) {
-      execFileSync('node', ['scripts/face/vendor-watch-catalogues.mjs', ckRepo, '07078aa6a39a34a657ad355c9dd2828650ab0fb0', '0c2eb8d71e1f6f9e3f3c54a20fcbc5617551a401', skRepo, 'd9a5c8c63dee3e26e9cb7332c6b3097c27901630'], { cwd: tmp, stdio: 'pipe' })
+      execFileSync('node', ['scripts/face/vendor-watch-catalogues.mjs', ckRepo, '07078aa6a39a34a657ad355c9dd2828650ab0fb0', skRepo, 'a0e3c5756e3f29d02655affeb314ba0ce914b625'], { cwd: tmp, stdio: 'pipe' })
       for (const f of readdirSync(dir)) assert.equal(sha(readFileSync(join(tmp, 'lib/face/catalog/vendor', f))), sha(readFileSync(join(dir, f))), `run ${i + 1}: ${f}`)
     }
   } finally {
@@ -79,8 +78,8 @@ test('HF2-3 deterministic import: re-running the vendor script reproduces the co
 })
 
 test('HF2-3 deterministic adaptation: the same bytes always reconcile to the same cards', () => {
-  const a = reconcileWatch(sk(), ck(), V3_SHA, { bindingReference: REF })
-  const b = reconcileWatch(sk(), ck(), V3_SHA, { bindingReference: { doc: ckb(), sha256: REF.sha256 } })
+  const a = reconcileWatch(sk(), ck(), V3_SHA)
+  const b = reconcileWatch(sk(), ck(), V3_SHA)
   assert.deepEqual(a, b)
   assert.deepEqual(a, WATCH_CATALOGUE)
 })
@@ -186,14 +185,14 @@ test('HF2-11 Watch output unchanged from the accepted Preview: same four cards, 
 
 test('HF2-12 links stay kind-separated when render-allowlisted (proposed UI path), and never alter status', () => {
   const all = Object.fromEntries(SEVEN.map((u) => [u, true as const]))
-  const r = reconcileWatch(sk(), ck(), V3_SHA, { bindingReference: REF, linkAllowlist: all })
+  const r = reconcileWatch(sk(), ck(), V3_SHA, { linkAllowlist: all })
   assert.deepEqual(r.cards.map((c) => [c.title, c.links.cinemakDetail, c.links.streamkListing, c.status, c.destination]), [
     ['Adhi Yogi — Origin', SEVEN[1], SEVEN[4], 'IN_DEVELOPMENT', null],
     ['Adhi Yogi — Remembrance', SEVEN[2], SEVEN[5], 'IN_DEVELOPMENT', null],
     ['Adhi Yogi — Alignment', SEVEN[3], SEVEN[6], 'IN_DEVELOPMENT', null],
     ['Adhi Yogi', SEVEN[0], null, 'NOT_YET_WATCHABLE', null],
   ])
-  const one = reconcileWatch(sk(), ck(), V3_SHA, { bindingReference: REF, linkAllowlist: { [SEVEN[4]]: true } })
+  const one = reconcileWatch(sk(), ck(), V3_SHA, { linkAllowlist: { [SEVEN[4]]: true } })
   assert.deepEqual(one.cards[0].links, { cinemakDetail: null, streamkListing: SEVEN[4] }, 'each link is gated on its own')
 })
 
@@ -242,42 +241,9 @@ test('HF2-15 an ungoverned snapshot yields NO CinemaK cards, so no StreamK progr
   rec(d, 'cinemak:film:broadcast-001').artwork = { path: '/media/x.jpg' }
   assert.notDeepEqual(governCinemakSnapshot(resha(d)), [])
   // snapshot.ts substitutes {} for an ungoverned document; this is what Face would then serve:
-  const r = reconcileWatch(sk(), {}, V3_SHA, { bindingReference: REF })
+  const r = reconcileWatch(sk(), {}, V3_SHA)
   assert.deepEqual(r.cards, [])
   assert.ok(r.conflicts.every((c) => c.reason === 'FILM_NOT_IN_CINEMAK'))
-})
-
-// ---------------------------------------------------------------- binding carry-forward
-
-test('HF2-16 carry-forward: without the binding reference all three pairs are withheld (C03-0 rule unchanged)', () => {
-  const r = reconcileWatch(sk(), ck(), V3_SHA)
-  assert.deepEqual(r.conflicts.map((c) => c.reason), ['BINDING_SNAPSHOT_MISMATCH', 'BINDING_SNAPSHOT_MISMATCH', 'BINDING_SNAPSHOT_MISMATCH'])
-  assert.deepEqual(r.cards.map((c) => c.key), ['cinemak:film:cinemak-adhi-yogi-mahashivaratri'])
-})
-
-test('HF2-17 carry-forward: a changed binding identity in V3 withholds that pair only', () => {
-  for (const [name, mut] of [
-    ['episode', (r: Doc) => { r.series.episode = 9 }],
-    ['contentType', (r: Doc) => { r.contentType = 'film' }],
-    ['series id', (r: Doc) => { r.series.id = 'series-other' }],
-  ] as const) {
-    const d = ck()
-    mut(rec(d, 'cinemak:film:broadcast-002'))
-    const r = reconcileWatch(sk(), resha(d), V3_SHA, { bindingReference: REF })
-    assert.deepEqual(r.conflicts.map((c) => [c.reason, c.streamkProgramId, c.cinemakRef]), [['BINDING_IDENTITY_CHANGED', 'adhi-yogi-remembrance', 'cinemak:film:broadcast-002']], name)
-    assert.deepEqual(r.cards.map((c) => c.title), ['Adhi Yogi — Origin', 'Adhi Yogi — Alignment', 'Adhi Yogi'], name)
-  }
-})
-
-test('HF2-18 carry-forward: a tampered or mislabelled binding reference carries nothing forward', () => {
-  const tampered = ckb()
-  rec(tampered, 'cinemak:film:broadcast-001').title.text = 'Something else' // not re-hashed
-  const a = reconcileWatch(sk(), ck(), V3_SHA, { bindingReference: { doc: tampered, sha256: REF.sha256 } })
-  assert.equal(a.matched.length, 0)
-  const b = reconcileWatch(sk(), ck(), V3_SHA, { bindingReference: { doc: ckb(), sha256: 'a'.repeat(64) } })
-  assert.equal(b.matched.length, 0, 'StreamK names a different sha than the one claimed for the reference')
-  const c = reconcileWatch(sk(), ck(), V3_SHA, { bindingReference: { doc: ck(), sha256: REF.sha256 } })
-  assert.equal(c.matched.length, 3, 'identity is what is compared; the V3 records carry the same identities')
 })
 
 // ---------------------------------------------------------------- consumer invariants untouched by H-FACE-2

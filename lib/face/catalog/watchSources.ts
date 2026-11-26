@@ -131,6 +131,10 @@ export interface FaceWatchItem {
   /** H-FACE-2, CinemaK only: the record's GOVERNED reference destinations (metadata; not render-gated here).
    *  A film detail page or a listing is never playback and never implies availability or a release date. */
   readonly governedLinks: { readonly cinemakDetail: string | null; readonly streamkListing: string | null }
+  /** OD-HF2-3, StreamK only: the CinemaK detail URL StreamK's own record names (`destinations.cinemak`), verbatim.
+   *  A CLAIM compared in reconcileWatch() with the governed CinemaK detail of the bound film. Never rendered,
+   *  never a CTA, never a status input. Always null for CinemaK items. */
+  readonly streamkCinemakDetail: string | null
 }
 
 export interface Adapted {
@@ -179,6 +183,8 @@ function streamkEntry(e: unknown, allowlist: Readonly<Record<string, true>>): Fa
   const series = e.series
   if (series !== null && !(isObj(series) && typeof series.title === 'string' && (series.episode === null || Number.isInteger(series.episode)))) return 'BAD_SERIES'
   if (!isObj(e.destinations)) return 'BAD_DESTINATIONS'
+  const ckDetail = e.destinations.cinemak
+  if (ckDetail !== null && (typeof ckDetail !== 'string' || ckDetail.length > 2048)) return 'BAD_DESTINATIONS'
 
   const destination = allowedDestination(e.destinations.streamk, allowlist)
   const playable = production === 'complete' && publication === 'eligible' && certification === 'verified' && rights === 'cleared' && media === 'ready' && ent !== 'undecided'
@@ -199,6 +205,7 @@ function streamkEntry(e: unknown, allowlist: Readonly<Record<string, true>>): Fa
     sourceAvailability: production as 'in_development' | 'complete',
     claimedStreamkProgramId: null,
     governedLinks: { cinemakDetail: null, streamkListing: null },
+    streamkCinemakDetail: (ckDetail as string | null) ?? null,
   }
 }
 
@@ -299,6 +306,7 @@ function cinemakRecord(r: unknown, retired: ReadonlySet<string>, allowlist: Read
     // binding, the same CK-ED decision, Set and title. 'proposed'/'unassigned' never count.
     claimedStreamkProgramId: CLAIM_STATUSES.includes(sk.relationshipStatus as string) ? (sk.programId as string | null) : null,
     governedLinks: { cinemakDetail: detailLink, streamkListing: listingLink },
+    streamkCinemakDetail: null,
   }
 }
 

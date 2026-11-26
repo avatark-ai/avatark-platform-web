@@ -4,10 +4,10 @@
 //
 // H-FACE-2: the CinemaK export is the V3 Production catalogue (metadata only). It must pass the whole-document
 // governance in cinemakGovernance.ts; if it does not, Face uses NO CinemaK record at all (fail closed: every
-// StreamK program bound to a film is then withheld too). StreamK's binding was made against an earlier CinemaK
-// snapshot, vendored as the binding reference and carried forward only for unchanged identities (watch.ts).
+// StreamK program bound to a film is then withheld too).
+// OD-HF2-3: the StreamK export is StreamK's Production catalogue, bound directly to that same CinemaK V3 sha
+// (watch.ts rule 1). The H-FACE-2 historical binding reference is retired.
 import cinemak from './vendor/cinemak-catalogue.v1.json' with { type: 'json' }
-import cinemakBinding from './vendor/cinemak-catalogue.streamk-binding.v1.json' with { type: 'json' }
 import streamk from './vendor/streamk-watch-catalogue.v1.json' with { type: 'json' }
 import provenance from './vendor/PROVENANCE.json' with { type: 'json' }
 import { governCinemakSnapshot } from './cinemakGovernance.ts'
@@ -22,5 +22,4 @@ export const WATCH_CATALOGUE: WatchReconciliation = reconcileWatch(
   streamk as unknown as Record<string, unknown>,
   CINEMAK_GOVERNANCE_PROBLEMS.length === 0 ? (cinemak as unknown as Record<string, unknown>) : {},
   provenance.sources.cinemak.sha256,
-  { bindingReference: { doc: cinemakBinding as unknown as Record<string, unknown>, sha256: provenance.sources.cinemakStreamkBinding.sha256 } },
 )
