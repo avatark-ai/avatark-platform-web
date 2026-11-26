@@ -6,7 +6,7 @@
   },
   "provenance": {
     "repository": "avatark-ai/cinemak-web",
-    "sourceCommit": "f0590d0712503fb7205230e725cb516a580ac51d",
+    "sourceCommit": "363de2133afd419070b4f5dd4699c00a20adfb15",
     "sources": [
       {
         "path": "content/films.ts",
@@ -18,7 +18,7 @@
       },
       {
         "path": "content/streamk-relationships.ts",
-        "sha256": "28177d5ec07d0718ce2958c02b2f16d24e395db0b2c8f052d578ec0b9da6f2a6"
+        "sha256": "22cb4fa0fb95f1a52690c904c389d8ef875ef306e06a7bac08eed0172e71a8e7"
       },
       {
         "path": "content/worldk-handoff.ts",
@@ -30,7 +30,7 @@
       },
       {
         "path": "content/editorial-manifest.json",
-        "sha256": "e5f5925e3afab3d2b09c856f687c316a3c16ffd04bd4547aba1356279d215702"
+        "sha256": "58e08696ab3f0bf217240e0417fa52aa117f66e7554bd0a8849170cdc2e2b452"
       },
       {
         "path": "content/canon-sets.ts",
@@ -58,11 +58,16 @@
     "promotionPreconditions": [
       {
         "id": "C2",
-        "status": "open",
+        "status": "closed",
         "check": "StreamK Production carries CK-ED-060"
+      },
+      {
+        "id": "CINEMAK_PRODUCTION_AUTHORIZATION",
+        "status": "closed",
+        "check": "Owner authorizes CinemaK Production promotion of the exact release commit (OD-R07-01)"
       }
     ],
-    "cinemakProductionPromoted": false
+    "cinemakProductionPromoted": true
   },
   "retirements": [
     {
@@ -81,7 +86,7 @@
       "decisionRef": "CK-ED-017"
     }
   ],
-  "recordsSha256": "8165470e9406f196ea9c9c982a1f774255e9dd01ae89f126cfe1e8d57286f27a",
+  "recordsSha256": "9048cc696281600b691beca3a33a14324ba2c1cd59d7352055b805a5debb947f",
   "records": [
     {
       "ref": "cinemak:film:cinemak-adhi-yogi-mahashivaratri",
@@ -131,11 +136,8 @@
       "destinations": {
         "cinemakDetail": {
           "path": "/films/adhi-yogi-mahashivaratri",
-          "url": null,
-          "blockedBy": [
-            "CINEMAK_PRODUCTION_PROMOTION",
-            "C2"
-          ]
+          "url": "https://cinemak.ai/films/adhi-yogi-mahashivaratri",
+          "blockedBy": []
         },
         "streamkListing": {
           "url": null,
@@ -203,17 +205,12 @@
       "destinations": {
         "cinemakDetail": {
           "path": "/films/adhi-yogi-origin",
-          "url": null,
-          "blockedBy": [
-            "CINEMAK_PRODUCTION_PROMOTION",
-            "C2"
-          ]
+          "url": "https://cinemak.ai/films/adhi-yogi-origin",
+          "blockedBy": []
         },
         "streamkListing": {
-          "url": null,
-          "blockedBy": [
-            "C2"
-          ]
+          "url": "https://www.streamk.ai/watch/adhi-yogi-origin",
+          "blockedBy": []
         },
         "streamkPlayback": {
           "url": null,
@@ -274,17 +271,12 @@
       "destinations": {
         "cinemakDetail": {
           "path": "/films/adhi-yogi-remembrance",
-          "url": null,
-          "blockedBy": [
-            "CINEMAK_PRODUCTION_PROMOTION",
-            "C2"
-          ]
+          "url": "https://cinemak.ai/films/adhi-yogi-remembrance",
+          "blockedBy": []
         },
         "streamkListing": {
-          "url": null,
-          "blockedBy": [
-            "C2"
-          ]
+          "url": "https://www.streamk.ai/watch/adhi-yogi-remembrance",
+          "blockedBy": []
         },
         "streamkPlayback": {
           "url": null,
@@ -319,7 +311,7 @@
       "canonicalSet": {
         "key": "A",
         "decision": "STUDIOK-CANON-SETS-AD-01@1.0.0",
-        "basis": "Verified Set A Adhi Yogi series; StreamK Preview records setAudit A \"verified\" under CK-ED-012."
+        "basis": "Verified: CinemaK V2 and the live StreamK listing both place the Adhi Yogi series in Set A; consistent with canonical meaning \"Mythic and historical past\"."
       },
       "world": null,
       "publication": {
@@ -337,25 +329,20 @@
       "artwork": null,
       "streamk": {
         "programId": "adhi-yogi-alignment",
-        "programIdSource": "streamk-preview-source",
-        "relationshipStatus": "observed-preview",
+        "programIdSource": "observed-public-listing",
+        "relationshipStatus": "observed",
         "internalId": null,
         "playbackVerified": false
       },
       "destinations": {
         "cinemakDetail": {
           "path": "/films/adhi-yogi-alignment",
-          "url": null,
-          "blockedBy": [
-            "CINEMAK_PRODUCTION_PROMOTION",
-            "C2"
-          ]
+          "url": "https://cinemak.ai/films/adhi-yogi-alignment",
+          "blockedBy": []
         },
         "streamkListing": {
-          "url": null,
-          "blockedBy": [
-            "NO_VERIFIED_STREAMK_PRODUCTION_LISTING"
-          ]
+          "url": "https://www.streamk.ai/watch/adhi-yogi-alignment",
+          "blockedBy": []
         },
         "streamkPlayback": {
           "url": null,

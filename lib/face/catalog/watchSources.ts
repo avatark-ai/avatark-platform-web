@@ -19,12 +19,20 @@
 //   * Artwork is shown only with an AvatarK rights scope AND an allowlisted asset origin (EMPTY).
 //   * No playable state without every governance dimension AND an allowlisted destination.
 import { createHash } from 'node:crypto'
+import { governedDestination } from './cinemakGovernance.ts'
 
 export const STREAMK_WATCH_SCHEMA = 'streamk-watch-catalogue.v1' as const
 export const CINEMAK_CATALOGUE_SCHEMA = 'cinemak-catalogue/1' as const
 
 /** AvatarK-owned allowlist of public Watch destinations: exact URL -> true. EMPTY until owner-approved. */
 export const FACE_WATCH_PUBLIC_DESTINATIONS: Readonly<Record<string, true>> = Object.freeze({})
+/**
+ * H-FACE-2: AvatarK-owned render allowlist for the CinemaK catalogue's REFERENCE links (CinemaK film detail,
+ * StreamK listing). A link renders only if it is one of the seven governed destinations
+ * (cinemakGovernance.ts) AND an exact entry here. EMPTY: exposing the links is the Owner decision OD-HF2-1;
+ * the proposed UI diff is in the H-FACE-2 reports, not in this build.
+ */
+export const FACE_CATALOG_REFERENCE_LINKS: Readonly<Record<string, true>> = Object.freeze({})
 /** AvatarK-owned allowlist of artwork origins. EMPTY: no artwork is cleared for Face (C01-D §5). */
 export const FACE_ARTWORK_ORIGINS: readonly string[] = Object.freeze([])
 /** Rights property a CinemaK record must list in `rights.exportClearedProperties` before Face shows its art. */
@@ -120,6 +128,9 @@ export interface FaceWatchItem {
   readonly sourceAvailability: 'in_development' | 'complete' | 'available'
   /** CinemaK only: the StreamK program its own record points back to (observed or verified), else null. */
   readonly claimedStreamkProgramId: string | null
+  /** H-FACE-2, CinemaK only: the record's GOVERNED reference destinations (metadata; not render-gated here).
+   *  A film detail page or a listing is never playback and never implies availability or a release date. */
+  readonly governedLinks: { readonly cinemakDetail: string | null; readonly streamkListing: string | null }
 }
 
 export interface Adapted {
@@ -187,6 +198,7 @@ function streamkEntry(e: unknown, allowlist: Readonly<Record<string, true>>): Fa
     episode: series === null ? null : ((series as Record<string, unknown>).episode as number | null),
     sourceAvailability: production as 'in_development' | 'complete',
     claimedStreamkProgramId: null,
+    governedLinks: { cinemakDetail: null, streamkListing: null },
   }
 }
 
@@ -249,6 +261,21 @@ function cinemakRecord(r: unknown, retired: ReadonlySet<string>, allowlist: Read
   // CinemaK states the gate when url is null; a url WITH a blocking gate is contradictory -> fail closed.
   const detail = d.cinemakDetail
   if (detail.url !== null && (!Array.isArray(detail.blockedBy) || detail.blockedBy.length > 0)) return 'CONTRADICTORY_DESTINATION'
+  // H-FACE-2: the StreamK listing obeys the same rule; playback and WorldK discovery must stay null (no
+  // verified playback, no WorldK relationship) or the record is rejected, whatever else it says.
+  const listing = d.streamkListing === undefined ? { url: null, blockedBy: ['ABSENT'] } : d.streamkListing
+  if (!isObj(listing)) return 'BAD_DESTINATIONS'
+  if (listing.url !== null && (!Array.isArray(listing.blockedBy) || listing.blockedBy.length > 0)) return 'CONTRADICTORY_DESTINATION'
+  for (const k of ['streamkPlayback', 'worldkDiscovery'] as const) {
+    const x = d[k]
+    if (x !== undefined && (!isObj(x) || x.url !== null)) return k === 'streamkPlayback' ? 'UNGOVERNED_PLAYBACK' : 'UNGOVERNED_WORLDK_DISCOVERY'
+  }
+  if (sk.playbackVerified === true) return 'UNGOVERNED_PLAYBACK'
+  // Only the seven governed destinations, each on the record and kind that exports it (cinemakGovernance.ts).
+  const detailLink = detail.url === null ? null : governedDestination('cinemakDetail', r.ref, detail.url)
+  const listingLink = listing.url === null ? null : governedDestination('streamkListing', r.ref, listing.url)
+  if ((detail.url !== null && !detailLink) || (listing.url !== null && !listingLink)) return 'UNGOVERNED_DESTINATION'
+  if (listingLink && listingLink !== `https://www.streamk.ai/watch/${sk.programId}`) return 'UNGOVERNED_DESTINATION'
   const destination = allowedDestination(detail.url, allowlist)
   const art = r.artwork
   return {
@@ -271,6 +298,7 @@ function cinemakRecord(r: unknown, retired: ReadonlySet<string>, allowlist: Read
     // records solely through reconcileWatch() (lib/face/catalog/watch.ts), which also requires StreamK's
     // binding, the same CK-ED decision, Set and title. 'proposed'/'unassigned' never count.
     claimedStreamkProgramId: CLAIM_STATUSES.includes(sk.relationshipStatus as string) ? (sk.programId as string | null) : null,
+    governedLinks: { cinemakDetail: detailLink, streamkListing: listingLink },
   }
 }
 

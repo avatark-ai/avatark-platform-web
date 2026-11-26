@@ -1,4 +1,8 @@
 // AVK-FACE-V2-C03-0 (Tracks D/E/F): vendored catalogue provenance, drift and unified Watch reconciliation.
+// H-FACE-2: CinemaK re-vendored to the V3 Production catalogue (07078aa, sha 42abd8b0...). StreamK's binding
+// (d9a5c8c) still names the earlier CinemaK snapshot, now vendored as the binding reference; reconciliation
+// carries it forward only for unchanged identities (watch.ts). Pins and the drift test changed accordingly;
+// every C03-0 negative case below still runs, now through the carry-forward path.
 //
 // Positive cases run on the real vendored exports. Negative cases mutate COPIES of those exports in memory
 // (recomputing CinemaK's recordsSha256 where the test is about a different rule), so each test isolates one
@@ -9,7 +13,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { canonicalJson, verifyPinnedSnapshot } from './watchSources.ts'
-import { STREAMK_CINEMAK_BINDING_PATH, bindingMatchesSnapshot, reconcileWatch } from './watch.ts'
+import { STREAMK_CINEMAK_BINDING_PATH, bindingIdentity, bindingMatchesSnapshot, reconcileWatch } from './watch.ts'
 import { CANON_SETS_SOURCE, CANON_SET_LABELS, canonSetLabel } from './canonSets.ts'
 import { WATCH_CATALOGUE, WATCH_PROVENANCE } from './snapshot.ts'
 
@@ -17,12 +21,18 @@ const root = process.cwd()
 const dir = join(root, 'lib/face/catalog/vendor')
 const sha = (b: string | Buffer) => createHash('sha256').update(b).digest('hex')
 const CK_BYTES = readFileSync(join(dir, 'cinemak-catalogue.v1.json'))
+const CKB_BYTES = readFileSync(join(dir, 'cinemak-catalogue.streamk-binding.v1.json'))
 const SK_BYTES = readFileSync(join(dir, 'streamk-watch-catalogue.v1.json'))
-const CK_SHA = '994ef2cb13487a485702341e79b5dde816ce927b8ef2eea0ac42d9dc309024b4'
+const CK_SHA = '42abd8b02f98fc4fd22c2030ddc06bd94b09e773a0200e017056672bb656dd75'
+const CKB_SHA = '994ef2cb13487a485702341e79b5dde816ce927b8ef2eea0ac42d9dc309024b4'
 const SK_SHA = 'ae36a258ec1995cf544765e08ae9e3c672d1c1df2ff92e0e0d89d5bd2cbaf800'
 type Doc = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 const ck = (): Doc => JSON.parse(CK_BYTES.toString('utf8'))
 const sk = (): Doc => JSON.parse(SK_BYTES.toString('utf8'))
+const ckb = (): Doc => JSON.parse(CKB_BYTES.toString('utf8'))
+/** Test vectors that rewire a CinemaK relationship also null that record's StreamK listing (blocked), so the
+ *  test isolates the relationship rule instead of tripping H-FACE-2's listing/program consistency check. */
+const unlist = (r: Doc) => { r.destinations.streamkListing = { url: null, blockedBy: ['TEST_VECTOR'] }; return r }
 const resha = (d: Doc) => { d.recordsSha256 = sha(canonicalJson(d.records)); return d }
 const rec = (d: Doc, ref: string) => d.records.find((r: Doc) => r.ref === ref)
 const ent = (d: Doc, id: string) => d.entries.find((e: Doc) => e.programId === id)
@@ -37,29 +47,45 @@ const MOMENT = 'cinemak:film:cinemak-adhi-yogi-mahashivaratri'
 
 test('D/E provenance: vendored bytes match PROVENANCE.json and the certified sha256 values', () => {
   assert.equal(sha(CK_BYTES), CK_SHA)
+  assert.equal(sha(CKB_BYTES), CKB_SHA)
   assert.equal(sha(SK_BYTES), SK_SHA)
   assert.equal(WATCH_PROVENANCE.cinemak.sha256, CK_SHA)
+  assert.equal(WATCH_PROVENANCE.cinemakStreamkBinding.sha256, CKB_SHA)
   assert.equal(WATCH_PROVENANCE.streamk.sha256, SK_SHA)
-  assert.equal(WATCH_PROVENANCE.cinemak.commit, '0c2eb8d71e1f6f9e3f3c54a20fcbc5617551a401')
+  // H-FACE-2: the CinemaK V3 Production merge (OD-R07B-01); the binding reference is the C03-0 CinemaK pin.
+  assert.equal(WATCH_PROVENANCE.cinemak.commit, '07078aa6a39a34a657ad355c9dd2828650ab0fb0')
+  assert.equal(WATCH_PROVENANCE.cinemakStreamkBinding.commit, '0c2eb8d71e1f6f9e3f3c54a20fcbc5617551a401')
   // C03-1A Track D: pinned to the pushed, CI-verified StreamK commit; the bytes are the ones certified at 733ee41.
   assert.equal(WATCH_PROVENANCE.streamk.commit, 'd9a5c8c63dee3e26e9cb7332c6b3097c27901630')
-  assert.equal(WATCH_PROVENANCE.cinemak.branch, 'feature/cinemak-revive-03-preview')
+  assert.equal(WATCH_PROVENANCE.cinemak.branch, 'main')
+  assert.equal(WATCH_PROVENANCE.cinemakStreamkBinding.branch, 'feature/cinemak-revive-03-preview')
   assert.equal(WATCH_PROVENANCE.streamk.branch, 'feature/streamk-revive-04a-rc')
 })
 
 test('D/E provenance: each export verifies against its pin (schema, repository, source commit)', () => {
   const c = verifyPinnedSnapshot(CK_BYTES, { schema: 'cinemak-catalogue/1', repository: 'avatark-ai/cinemak-web', sourceCommit: WATCH_PROVENANCE.cinemak.exportSourceCommit, fileSha256: CK_SHA })
+  const b = verifyPinnedSnapshot(CKB_BYTES, { schema: 'cinemak-catalogue/1', repository: 'avatark-ai/cinemak-web', sourceCommit: WATCH_PROVENANCE.cinemakStreamkBinding.exportSourceCommit, fileSha256: CKB_SHA })
+  assert.equal(b.ok, true)
   const s = verifyPinnedSnapshot(SK_BYTES, { schema: 'streamk-watch-catalogue.v1', repository: 'avatark-ai/streamk-web', sourceCommit: WATCH_PROVENANCE.streamk.exportSourceCommit, fileSha256: SK_SHA })
   assert.equal(c.ok, true)
   assert.equal(s.ok, true)
   assert.equal(ck().recordsSha256, sha(canonicalJson(ck().records)), 'CinemaK recordsSha256 recomputes')
 })
 
-test('E drift: the StreamK export was bound against exactly the vendored CinemaK snapshot (K-1/K-4)', () => {
+test('E drift (H-FACE-2): StreamK was bound against exactly the vendored BINDING REFERENCE, not the V3 snapshot (K-1/K-4)', () => {
   const files = sk().provenance.sourceFiles as { path: string; sha256: string }[]
-  assert.equal(files.find((f) => f.path === STREAMK_CINEMAK_BINDING_PATH)?.sha256, CK_SHA)
-  assert.equal(bindingMatchesSnapshot(sk(), CK_SHA), true)
-  assert.match(sk().cinemakManifestRef, new RegExp(`${ck().provenance.editorialManifest} \\(${ck().provenance.sourceCommit.slice(0, 7)}\\)`))
+  assert.equal(files.find((f) => f.path === STREAMK_CINEMAK_BINDING_PATH)?.sha256, CKB_SHA)
+  assert.equal(bindingMatchesSnapshot(sk(), CKB_SHA), true)
+  assert.equal(bindingMatchesSnapshot(sk(), CK_SHA), false, 'StreamK has not re-bound to V3 (H-SK-2 is not vendored)')
+  assert.match(sk().cinemakManifestRef, new RegExp(`${ckb().provenance.editorialManifest} \\(${ckb().provenance.sourceCommit.slice(0, 7)}\\)`))
+})
+
+test('E carry-forward (H-FACE-2): every bound film keeps the same binding identity in V3 as in the reference', () => {
+  for (const p of PAIRS) {
+    const before = bindingIdentity(rec(ckb(), p.cinemakRef))
+    assert.ok(before)
+    assert.equal(bindingIdentity(rec(ck(), p.cinemakRef)), before, p.cinemakRef)
+  }
 })
 
 test('G Canonical Set labels: the AD-01 carrier sha in canonSets.ts equals the one in the CinemaK export provenance', () => {
@@ -126,7 +152,8 @@ test('F: Living Forest film slots (proposed, not listable) and retired CinemaK r
 
 // ---------------------------------------------------------------- F negative: fail closed
 
-const run = (s: Doc, c: Doc, ckSha = CK_SHA) => reconcileWatch(s, c, ckSha)
+const REF = { doc: ckb(), sha256: CKB_SHA }
+const run = (s: Doc, c: Doc, ckSha = CK_SHA, bindingReference: { doc: Doc; sha256: string } | undefined = REF) => reconcileWatch(s, c, ckSha, { bindingReference })
 const keysOf = (r: ReturnType<typeof run>) => r.cards.map((c) => c.key)
 
 test('F: a conflicting CK-ED reference withholds BOTH records of that pair (no duplicate, no guess)', () => {
@@ -157,7 +184,7 @@ test('F: a title disagreement withholds the pair (titles confirm a match, never 
 
 test('F: a one-sided relationship (CinemaK points elsewhere) is a conflict, not a match', () => {
   const c = ck()
-  rec(c, 'cinemak:film:broadcast-001').streamk.programId = 'adhi-yogi-remembrance'
+  unlist(rec(c, 'cinemak:film:broadcast-001')).streamk.programId = 'adhi-yogi-remembrance'
   const r = run(sk(), resha(c))
   assert.ok(r.conflicts.length >= 1)
   assert.ok(r.conflicts.every((x) => ['BACK_REFERENCE_MISMATCH', 'DUPLICATE_CLAIM'].includes(x.reason)))
@@ -175,7 +202,7 @@ test('F: a CinemaK relationship that is only proposed never pairs; StreamK\'s bi
 })
 
 test('F: a StreamK binding made against a DIFFERENT CinemaK snapshot pairs nothing (all three withheld)', () => {
-  const r = run(sk(), ck(), 'f'.repeat(64))
+  const r = run(sk(), ck(), 'f'.repeat(64), { doc: ckb(), sha256: 'e'.repeat(64) })
   assert.deepEqual(r.conflicts.map((x) => x.reason), ['BINDING_SNAPSHOT_MISMATCH', 'BINDING_SNAPSHOT_MISMATCH', 'BINDING_SNAPSHOT_MISMATCH'])
   assert.deepEqual(keysOf(r), [MOMENT], 'only the unrelated CinemaK moment remains')
 })
@@ -218,7 +245,7 @@ test('F: identical titles WITHOUT a verified id relationship are not merged (no 
   const s = sk()
   const c = ck()
   for (const e of s.entries) e.filmId = null
-  for (const r of c.records) { r.streamk.programId = null; r.streamk.relationshipStatus = 'unassigned' }
+  for (const r of c.records) { unlist(r); r.streamk.programId = null; r.streamk.relationshipStatus = 'unassigned' }
   const r = run(s, resha(c))
   assert.deepEqual(r.matched, [])
   assert.equal(r.cards.length, 7, 'without verified ids nothing is merged; titles are not used to pair')
