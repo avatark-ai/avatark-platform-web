@@ -81,9 +81,12 @@ test('R-2 availability: with no approved public WorldK destination, no world is 
     assert.equal(a.enterHref, null, w.code)
     assert.equal(a.worldkPublication, w.publication)
   }
-  assert.equal(resolveAvailability(worldByCode('W01')!).label, 'In development')
-  assert.equal(resolveAvailability(worldByCode('W03')!).label, 'In development')
-  assert.equal(resolveAvailability(worldByCode('W05')!).label, 'Planned')
+  // AVK-FACE-V3-ENG-01: G05 CPY-BADGE-01 labels; the tone (and so launchability) is unchanged.
+  assert.equal(resolveAvailability(worldByCode('W01')!).label, 'Protected Preview')
+  assert.equal(resolveAvailability(worldByCode('W01')!).tone, 'development')
+  assert.equal(resolveAvailability(worldByCode('W03')!).label, 'Protected Preview')
+  assert.equal(resolveAvailability(worldByCode('W05')!).label, 'Planned Content')
+  for (const w of WORLDS) assert.notEqual(resolveAvailability(w).label, 'Public Discovery', w.code)
 })
 
 test('R-2 availability truth table (publication x approved destination)', () => {
@@ -102,8 +105,8 @@ test('R-2 availability truth table (publication x approved destination)', () => 
   assert.equal(resolveAvailability({ slug: 'constructor', publication: 'AVAILABLE' }).launchable, false)
 })
 
-test('discovery layer references only catalogue codes; featured four + W11 spotlight per G05', () => {
-  assert.deepEqual([...FEATURED_WORLDS], ['W01', 'W02', 'W03', 'W05'])
+test('discovery layer references only catalogue codes; V3 featured five (G05 §1.2 item 5) + W11 spotlight', () => {
+  assert.deepEqual([...FEATURED_WORLDS], ['W01', 'W02', 'W03', 'W05', 'W11'])
   assert.equal(SPOTLIGHT_WORLD, 'W11')
   assert.deepEqual(Object.keys(INTEREST_TAGS).sort(), WORLDS.map((w) => w.code).sort())
   const ids = new Set(INTERESTS.map((i) => i.id))

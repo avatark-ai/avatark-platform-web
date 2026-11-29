@@ -1,16 +1,22 @@
-// AVK-FACE-V2-C02-5: the Face V2 consumer homepage (G05 D-2), rendered at `/` only in the consumer-v2
-// scope (owner OD-04). Layout follows G05: W01 flagship hero, the featured four (W01 W02 W03 W05), W11
-// Living Civilization in extended discovery, then Watch / Play / Discover and My Journey.
-// Copy: the hero headline and subline are the owner-approved V1-I AVK-U03-HH-01/02; world text comes only
-// from approved ids (OD-05). No Gemini headline, premise or pillar is used.
+// AVK-FACE-V2-C02-5 / AVK-FACE-V3-ENG-01: the consumer homepage (the V3 "Discover" destination), rendered at
+// `/` only in the consumer scope (owner OD-04). V3 layout follows the frozen G04/G05 baseline: Living Forest
+// flagship hero, the five featured worlds (G05 §1.2 item 5), the Living Symphony lifespan spotlight, the
+// four visitor pathways, Water Across Civilizations as a secondary feature, then Watch / Play as contextual
+// pathways and My Journey. Copy is verbatim from the G05 register (lib/face/v3/copy.ts); world names and
+// status still come only from the WorldK catalogue. Imagery is the existing procedural art, labelled as a
+// placeholder (StudioK reports zero assets cleared for consumer delivery).
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ConsumerShell } from '../shell/ConsumerShell'
 import { getShellAccount } from '@/lib/face/identity/server'
 import { UNIFICATION_COPY } from '@/lib/content/unificationCopy'
-import { worldByCode } from '@/lib/face/registry/catalogue'
+import { V3_COPY, V3_PATHWAYS } from '@/lib/face/v3/copy'
+import { presentAsset, requirementFor } from '@/lib/face/v3/assets'
+import { AssetFrame } from '../v3/AssetFrame'
+import { LabelGuide } from '../v3/LabelGuide'
+import { worldByCode, worldBySlug } from '@/lib/face/registry/catalogue'
 import { worldView } from '@/lib/face/registry/view'
-import { FEATURED_WORLDS, FLAGSHIP_WORLD, SPOTLIGHT_WORLD } from '@/lib/face/content/discovery'
+import { FEATURED_WORLDS, FLAGSHIP_WORLD } from '@/lib/face/content/discovery'
 import { AVAILABILITY_EXPLANATION } from '@/lib/face/content/faceCopy'
 import { aboutNavItems } from '@/lib/face/navigation'
 import { THRESHOLD_WORLD_SLUGS } from '@/lib/face/threshold'
@@ -20,15 +26,17 @@ import { ThresholdCanvas } from '../threshold/ThresholdCanvas'
 import { DestinationCards } from './DestinationCards'
 
 export const consumerHomeMetadata: Metadata = {
-  title: 'AvatarK — Living Worlds, stories and your journey',
-  description: 'Discover fifteen Living Worlds, see what is being built, and keep your journey in one place.',
+  title: 'AvatarK — The Architecture of Adaptive Becoming',
+  description: 'Explore worlds that remember. Discover the intelligence of nature. Experience the extraordinary possibilities of human becoming.',
 }
 
 export async function ConsumerHomePage() {
   const account = await getShellAccount()
   const flagship = worldView(FLAGSHIP_WORLD)
   const flagshipWorld = worldByCode(FLAGSHIP_WORLD)!
-  const spotlight = worldView(SPOTLIGHT_WORLD)
+  // G05: W05 Living Symphony is the "Homepage Lifespan Editorial Spotlight" (resolved by slug: WorldK owns the code).
+  const symphonyWorld = worldBySlug('living-symphony')!
+  const spotlight = worldView(symphonyWorld.code)
   const featured = FEATURED_WORLDS.map(worldView)
   const hasThreshold = THRESHOLD_WORLD_SLUGS.includes(flagshipWorld.slug)
 
@@ -38,18 +46,20 @@ export async function ConsumerHomePage() {
         <ThresholdCanvas className="face-threshold__canvas" />
         <div className="face-hero__scrim" aria-hidden="true" />
         <div className="face-container face-hero__inner">
-          <p className="face-eyebrow">{flagship.code} · {flagship.name}</p>
-          {/* AVK-U03-HH-01 / HH-02, verbatim from the V1-I register */}
-          <h1 id="home-title" className="face-display">{UNIFICATION_COPY['AVK-U03-HH-01']}</h1>
-          <p className="face-lede" style={{ color: 'var(--face-ivory)' }}>{UNIFICATION_COPY['AVK-U03-HH-02']}</p>
+          {/* G05 CPY-HERO-01 / 02 / 03, verbatim */}
+          <p className="face-eyebrow">{V3_COPY['CPY-HERO-01']}</p>
+          <h1 id="home-title" className="face-display">{V3_COPY['CPY-HERO-02']}</h1>
+          <p className="face-lede" style={{ color: 'var(--face-ivory)' }}>{V3_COPY['CPY-HERO-03']}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
             <AvailabilityBadge label={flagship.availabilityLabel} tone={flagship.availabilityTone} />
-            {flagship.summary ? <span className="face-hero__note">{flagship.name}: {flagship.summary}</span> : null}
+            <span className="face-hero__note">{flagship.name}: {V3_COPY['CPY-W01-01']}</span>
           </div>
           <div className="face-actions">
+            {/* CPY-HERO-04 opens the same-origin Living Forest threshold. It does NOT enter WorldK: no public
+                WorldK destination is authorised (WORLDK_PUBLIC_DESTINATIONS is empty). */}
             {hasThreshold ? (
               <Link className="face-btn face-btn--primary" href={`/worlds/${flagshipWorld.slug}/threshold`}>
-                Step into {flagship.name}
+                {V3_COPY['CPY-HERO-04']}
               </Link>
             ) : null}
             <Link className="face-btn face-btn--ghost" href="/worlds">Explore all 15 Living Worlds</Link>
@@ -62,25 +72,29 @@ export async function ConsumerHomePage() {
           <div className="face-section__head">
             <div>
               <p className="face-eyebrow">01 · Featured worlds</p>
-              <h2 id="featured-title" className="face-h2">Four worlds to begin with</h2>
+              <h2 id="featured-title" className="face-h2">Five worlds to begin with</h2>
             </div>
             <Link className="face-link" href="/worlds?tier=featured">See featured worlds</Link>
           </div>
           <ul role="list" className="face-grid face-grid--4">
             {featured.map((w) => <li key={w.code}><WorldCard world={w} tall /></li>)}
           </ul>
+          <div style={{ marginTop: 12 }}><LabelGuide /></div>
         </div>
       </section>
 
       <section className="face-section" aria-labelledby="spotlight-title" style={{ paddingTop: 0 }}>
         <div className="face-container">
-          <p className="face-eyebrow" style={{ marginBottom: 16 }}>02 · Extended discovery</p>
+          <p className="face-eyebrow" style={{ marginBottom: 16 }}>02 · Human becoming</p>
           <div className="face-spotlight">
-            <WorldArt code={spotlight.code} />
+            <AssetFrame presentation={presentAsset(requirementFor({ slug: symphonyWorld.slug })!)} fallbackLabel={spotlight.name}>
+              <WorldArt code={spotlight.code} />
+            </AssetFrame>
             <div className="face-spotlight__copy">
               <p className="face-meta">{spotlight.code}</p>
               <h2 id="spotlight-title" className="face-h2">{spotlight.name}</h2>
               <div><AvailabilityBadge label={spotlight.availabilityLabel} tone={spotlight.availabilityTone} /></div>
+              <p className="face-body">{V3_COPY['CPY-W05-01']}</p>
               <p className="face-body">{AVAILABILITY_EXPLANATION[spotlight.availabilityTone]}</p>
               <ul role="list" className="face-pills" aria-label={`${spotlight.name} interests`}>
                 {spotlight.interests.map((i) => (
@@ -96,11 +110,32 @@ export async function ConsumerHomePage() {
         </div>
       </section>
 
+      <section className="face-section" aria-labelledby="pathways-title" style={{ paddingTop: 0 }}>
+        <div className="face-container" style={{ display: 'grid', gap: 16 }}>
+          <p className="face-eyebrow">03 · Ways in</p>
+          <h2 id="pathways-title" className="face-h2">Explore · Understand · Create · Participate</h2>
+          <ul role="list" className="face-v3-pathways">
+            {V3_PATHWAYS.map((p) => (
+              <li key={p.label} className="face-v3-pathway"><strong>{p.label}</strong><span className="face-body">{p.description}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="face-section" aria-labelledby="water-home-title" style={{ paddingTop: 0 }}>
+        <div className="face-container"><div className="face-panel">
+          <p className="face-eyebrow">Ideas &amp; Research</p>
+          <h2 id="water-home-title" className="face-h2">{V3_COPY['CPY-WATER-01-TITLE']}</h2>
+          <p className="face-lede">{V3_COPY['CPY-WATER-01-TAGLINE']}</p>
+          <div><Link className="face-btn face-btn--ghost" href="/ideas">Open Ideas &amp; Research</Link></div>
+        </div></div>
+      </section>
+
       <section className="face-section" aria-labelledby="destinations-title" style={{ paddingTop: 0 }}>
         <div className="face-container">
           <div className="face-section__head">
             <div>
-              <p className="face-eyebrow">03 · Watch, Play & Discover</p>
+              <p className="face-eyebrow">04 · Watch &amp; Play</p>
               <h2 id="destinations-title" className="face-h2">More ways in</h2>
             </div>
           </div>

@@ -39,10 +39,18 @@ export const IconInfo = (p: IconProps) => (
   <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
 )
 
+// AVK-FACE-V3-ENG-01: Ideas & Research and Ecosystem destinations (inline, no icon CDN; G05 ENG-FACE-10).
+export const IconIdeas = (p: IconProps) => (
+  <svg {...base(p)}><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5Z" /><path d="M5 17a3 3 0 0 1 3-3h9M9 8h5" /></svg>
+)
+export const IconEcosystem = (p: IconProps) => (
+  <svg {...base(p)}><circle cx="12" cy="12" r="2.5" /><circle cx="5" cy="6" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="5" cy="18" r="2" /><circle cx="19" cy="18" r="2" /><path d="m7 7.3 3 3M17 7.3l-3 3M7 16.7l3-3M17 16.7l-3-3" /></svg>
+)
+
 export const NAV_ICONS = {
-  worlds: IconWorlds,
-  watch: IconWatch,
-  play: IconPlay,
   discover: IconDiscover,
+  worlds: IconWorlds,
+  ideas: IconIdeas,
+  ecosystem: IconEcosystem,
   journey: IconJourney,
 } as const

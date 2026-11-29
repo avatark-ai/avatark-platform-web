@@ -29,11 +29,15 @@ export interface ConsumerAvailability {
   readonly worldkPublication: WorldKPublication
 }
 
+// AVK-FACE-V3-ENG-01: G05 CPY-BADGE-01 vocabulary replaces the V2 labels ("Open now" is retired). The TONE is
+// still computed from WorldK publication + an approved public destination, so a label can never claim more
+// than the visitor can do: 'development' (WorldK PREVIEW behind protection, no public destination) is
+// "Protected Preview" with NO launch action. 'Illustrative Demonstration' is never a world label.
 export const AVAILABILITY_LABELS: Readonly<Record<AvailabilityTone, string>> = Object.freeze({
-  open: 'Open now',
-  preview: 'Preview',
-  development: 'In development',
-  planned: 'Planned',
+  open: 'Public Discovery',
+  preview: 'Protected Preview',
+  development: 'Protected Preview',
+  planned: 'Planned Content',
 })
 
 export function resolveAvailability(

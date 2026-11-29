@@ -1,13 +1,16 @@
-// AVK-FACE-V2-C02-3: Face V2 consumer navigation (pure; node --test safe).
+// AVK-FACE-V2-C02-3 / AVK-FACE-V3-ENG-01: consumer navigation (pure; node --test safe).
 //
-// Exactly five primary destinations, in this order (G05 D-1, owner-approved C02 §7):
-//   Worlds | Watch | Play | Discover | My Journey
-// Account is deliberately NOT a primary destination: it links out to AvatarK Identity (C01-E §4).
-// "About AvatarK" reuses the V1-I institutional navigation (labels from the sha-pinned V1 registers),
-// so every protected V1 route stays reachable, unchanged, from the consumer experience.
+// Face V3 (G05 §1.2 item 2, frozen): exactly five primary destinations, in this order:
+//   Discover | Living Worlds | Ideas & Research | Ecosystem | My Journey
+// Watch and Play are no longer primary: they stay as contextual pathways (routes unchanged, linked from
+// Discover, the home page and World Detail). Account is deliberately NOT a primary destination: it links out
+// to AvatarK Identity (C01-E §4). "About AvatarK" reuses the V1-I institutional navigation (labels from the
+// sha-pinned V1 registers), so every protected V1 route stays reachable, unchanged.
+// `/ecosystem` is a protected V1-I page (byte-identical parity), so the consumer Ecosystem destination is
+// `/platforms` and links onward to it (owner decision V3-OD-03).
 import { primaryNavItems } from '../../components/foundation/institutionalNav.ts'
 
-export type PrimaryNavId = 'worlds' | 'watch' | 'play' | 'discover' | 'journey'
+export type PrimaryNavId = 'discover' | 'worlds' | 'ideas' | 'ecosystem' | 'journey'
 
 export interface PrimaryNavItem {
   readonly id: PrimaryNavId
@@ -20,11 +23,17 @@ export interface PrimaryNavItem {
 const under = (base: string) => (p: string) => p === base || p.startsWith(`${base}/`)
 
 export const PRIMARY_NAV: readonly PrimaryNavItem[] = Object.freeze([
-  { id: 'worlds', label: 'Worlds', href: '/worlds', match: (p: string) => under('/worlds')(p) || under('/go')(p) },
-  { id: 'watch', label: 'Watch', href: '/watch', match: under('/watch') },
-  { id: 'play', label: 'Play', href: '/play', match: under('/play') },
-  { id: 'discover', label: 'Discover', href: '/discover', match: under('/discover') },
+  { id: 'discover', label: 'Discover', href: '/', match: (p: string) => p === '/' || under('/discover')(p) },
+  { id: 'worlds', label: 'Living Worlds', href: '/worlds', match: (p: string) => under('/worlds')(p) || under('/go')(p) },
+  { id: 'ideas', label: 'Ideas & Research', href: '/ideas', match: under('/ideas') },
+  { id: 'ecosystem', label: 'Ecosystem', href: '/platforms', match: under('/platforms') },
   { id: 'journey', label: 'My Journey', href: '/my-journey', match: under('/my-journey') },
+])
+
+/** Contextual pathways (G05: retained, not primary). */
+export const CONTEXTUAL_PATHWAYS: readonly { readonly label: string; readonly href: string }[] = Object.freeze([
+  { label: 'Watch', href: '/watch' },
+  { label: 'Play', href: '/play' },
 ])
 
 export function currentNavId(pathname: string): PrimaryNavId | null {
@@ -38,5 +47,11 @@ export function aboutNavItems(): { label: string; href: string }[] {
 
 /** True for every path rendered by the Face V2 consumer shell (used by the Echo shell to step aside). */
 export function isFaceConsumerPath(pathname: string): boolean {
-  return PRIMARY_NAV.some((i) => i.match(pathname)) || under('/auth/broker')(pathname)
+  // `/` is excluded: in every scope but consumer it is the V1-I home, and the consumer home renders its own shell.
+  if (pathname === '/') return false
+  return (
+    PRIMARY_NAV.some((i) => i.match(pathname)) ||
+    CONTEXTUAL_PATHWAYS.some((c) => under(c.href)(pathname)) ||
+    under('/auth/broker')(pathname)
+  )
 }

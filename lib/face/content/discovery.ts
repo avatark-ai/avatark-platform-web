@@ -10,8 +10,11 @@
 //   `interests`). They are navigation aids, not descriptions; they remain PROPOSED until the owner
 //   approves them (C02-J OD-C02-2). No premise, region or quote from G05 is used anywhere.
 import type { WorldCode } from '../registry/catalogue.ts'
+import { V3_FEATURED_CODES } from '../registry/g05Design.ts'
 
-export const FEATURED_WORLDS: readonly WorldCode[] = Object.freeze(['W01', 'W02', 'W03', 'W05'])
+// AVK-FACE-V3-ENG-01: G05 §1.2 item 5 names FIVE featured worlds (adds Living Civilization). Resolved by slug
+// through the WorldK catalogue (lib/face/registry/g05Design.ts), so these are WorldK codes.
+export const FEATURED_WORLDS: readonly WorldCode[] = V3_FEATURED_CODES
 export const SPOTLIGHT_WORLD: WorldCode = 'W11'
 export const FLAGSHIP_WORLD: WorldCode = 'W01'
 

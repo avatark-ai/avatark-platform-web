@@ -12,7 +12,7 @@ export const FACE_COPY_STATUS = 'DRAFT_PENDING_OWNER_COPY_REVIEW' as const
 export const AVAILABILITY_EXPLANATION: Readonly<Record<AvailabilityTone, string>> = Object.freeze({
   open: 'Open to visitors now.',
   preview: 'Open as an early preview.',
-  development: 'Being built now. Not open to visitors yet.',
+  development: 'In private preview with the WorldK team. Not open to visitors yet.',
   planned: 'Planned. Not open to visitors yet.',
 })
 

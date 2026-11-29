@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import '../face.css'
+import '../v3/face-v3.css'
 import { faceFontVariables } from '../fonts'
 import { PrimaryNav, MobileBottomBar } from './PrimaryNav'
 import { AccountMenu } from './AccountMenu'

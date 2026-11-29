@@ -25,6 +25,9 @@ export const CONSUMER_ROUTES: readonly string[] = Object.freeze([
   '/my-journey',
   // C02-8: social referral entry
   '/go/[slug]',
+  // AVK-FACE-V3-ENG-01: Face V3 primary destinations Ideas & Research and Ecosystem
+  '/ideas',
+  '/platforms',
 ])
 
 /** Every exact consumer URL the proxy may allow in consumer-v2 scope. */
@@ -39,6 +42,8 @@ export const CONSUMER_URLS: readonly string[] = Object.freeze([
   '/auth/broker/callback',
   '/my-journey',
   ...WORLD_SLUGS.map((s) => `/go/${s}`),
+  '/ideas',
+  '/platforms',
 ])
 
 const CONSUMER_URL_SET = new Set<string>(CONSUMER_URLS)

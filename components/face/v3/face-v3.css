@@ -1,0 +1,59 @@
+/* AVK-FACE-V3-ENG-01: Face V3 additions. Scoped under .face (or the portalled .face-v3-dialog).
+ * Tokens: the G04 / CE03 palette (obsidian #060B0A family, gold #E6B86A, mist #7FB3A8, parchment #F4F1EA) is
+ * the same palette the V2 .face tokens already carry, so V3 reuses them rather than adding a second token set.
+ * CE01 tokens.css (#c6ae7c gold, #101715 bg) diverge from G04 and are NOT used. No CDN, no external font. */
+
+.face .face-v3-badge,
+.face-v3-dialog .face-v3-badge {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px;
+  border: 1px solid var(--face-line-strong); border-radius: 999px;
+  font-size: 13px; letter-spacing: 0.02em; color: var(--face-amber); white-space: nowrap;
+}
+
+.face .face-v3-state { gap: 8px; }
+.face .face-v3-state__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.face .face-v3-state--error { border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.10); }
+
+.face .face-v3-kicker { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--face-mist); }
+
+.face .face-v3-pathways { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.face .face-v3-pathway { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--face-line); border-radius: var(--face-radius-md); }
+.face .face-v3-pathway strong { color: var(--face-amber); font-size: 18px; }
+
+.face .face-v3-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.face .face-v3-item { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--face-line); border-radius: var(--face-radius-md); background: rgba(12, 21, 18, 0.7); overflow-wrap: anywhere; }
+.face .face-v3-item__meta { font-size: 13px; color: var(--face-stone); }
+
+.face .face-v3-stages { display: grid; gap: 8px; counter-reset: none; padding: 0; list-style: none; }
+.face .face-v3-stage { display: grid; grid-template-columns: 2.5rem 1fr; gap: 4px 12px; padding: 12px 16px; border: 1px solid var(--face-line); border-radius: var(--face-radius-sm); }
+.face .face-v3-stage__n { font-family: var(--face-font-mono), ui-monospace, monospace; color: var(--face-mist); }
+.face .face-v3-stage--inactive { border-style: dashed; }
+
+.face .face-v3-asset { margin: 0; display: grid; gap: 8px; }
+.face .face-v3-asset__img { width: 100%; height: auto; border-radius: var(--face-radius-md); display: block; }
+.face .face-v3-asset__art {
+  aspect-ratio: 16 / 9; border-radius: var(--face-radius-md);
+  background: radial-gradient(120% 90% at 20% 10%, rgba(127, 179, 168, 0.25), transparent 60%),
+              radial-gradient(90% 80% at 85% 90%, rgba(230, 184, 106, 0.18), transparent 60%), var(--face-deep);
+  border: 1px dashed var(--face-line-strong);
+}
+.face .face-v3-asset__caption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; color: var(--face-stone); }
+
+.face .face-v3-dialog-trigger { background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer; font: inherit; color: var(--face-mist); text-decoration: underline; text-underline-offset: 3px; }
+
+.face-v3-dialog {
+  --face-deep: #0c1512; --face-amber: #e6b86a; --face-mist: #7fb3a8; --face-ivory: #f4f1ea; --face-stone: #9aa8a3;
+  --face-line: rgba(244, 241, 234, 0.12); --face-line-strong: rgba(244, 241, 234, 0.22); --face-radius-lg: 24px;
+  width: min(42rem, calc(100vw - 32px)); max-height: 85vh; overflow: auto; padding: 24px;
+  background: var(--face-deep); color: var(--face-ivory); border: 1px solid var(--face-line-strong); border-radius: var(--face-radius-lg);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.55;
+}
+.face-v3-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.face-v3-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.face-v3-dialog__head h2 { margin: 0; font-size: 20px; }
+.face-v3-dialog .face-btn { min-height: 44px; min-width: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--face-line-strong); background: transparent; color: var(--face-ivory); cursor: pointer; font: inherit; }
+.face-v3-dialog :focus-visible { outline: 2px solid var(--face-amber); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .face-v3-dialog, .face-v3-dialog * { animation: none !important; transition: none !important; }
+}

@@ -261,7 +261,7 @@ test('HF2-20 Living Forest stays the editorial flagship; Living Symphony stays f
   assert.equal(ls.code, 'W05')
   assert.ok(FEATURED_WORLDS.includes('W05'))
   assert.equal(WORLDS.find((w) => w.code === 'W05')!.publication, 'COMING_SOON')
-  assert.equal(ls.availabilityLabel, 'Planned')
+  assert.equal(ls.availabilityLabel, 'Planned Content') // AVK-FACE-V3-ENG-01: G05 CPY-BADGE-01
   assert.equal(ls.launchable, false)
 })
 
