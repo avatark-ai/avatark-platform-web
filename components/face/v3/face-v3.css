@@ -77,3 +77,5 @@
 .face .face-v3-motion[aria-pressed="true"] { color: var(--face-amber); border-color: var(--face-amber-dim); }
 .face .face-v3-motion:disabled { cursor: default; opacity: 0.8; }
 .face .face-v3-subtitle { font-style: italic; color: var(--face-amber); font-size: 18px; margin-top: -4px; }
+.face .face-section__head .face-link { min-height: 44px; display: inline-flex; align-items: center; }
+.face .face-footer__base { align-items: center; }

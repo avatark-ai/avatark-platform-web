@@ -8,7 +8,6 @@ import { faceFontVariables } from '../fonts'
 import { PrimaryNav, MobileBottomBar } from './PrimaryNav'
 import { AccountMenu } from './AccountMenu'
 import { ConsumerFooter } from './ConsumerFooter'
-import { MotionToggle } from '../v3/MotionToggle'
 import type { ShellAccount } from '@/lib/face/identity/shellAccount'
 
 export function ConsumerShell({ account, children }: { account: ShellAccount; children: ReactNode }) {
@@ -23,7 +22,6 @@ export function ConsumerShell({ account, children }: { account: ShellAccount; ch
             <span className="face-brand__tag">One continuing journey</span>
           </Link>
           <PrimaryNav />
-          <MotionToggle />
           <AccountMenu account={account} />
         </div>
       </header>

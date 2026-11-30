@@ -5,6 +5,7 @@ import { PRIMARY_NAV, aboutNavItems } from '@/lib/face/navigation'
 import { UNIFICATION_COPY } from '@/lib/content/unificationCopy'
 // C03-1A Track H (owner decision OD-C03-1A-H): approved AVK-PROD-GK-01 sentence 2, read by id.
 import { footerNotice } from '@/lib/face/content/footerNotice'
+import { MotionToggle } from '../v3/MotionToggle'
 
 export function ConsumerFooter() {
   const about = aboutNavItems()
@@ -36,6 +37,8 @@ export function ConsumerFooter() {
         </div>
         <div className="face-footer__base">
           <span>AvatarK</span>
+          {/* AVK-FACE-V3-ENG-02: user-level motion control (in the footer: the header has no room at 768 px). */}
+          <MotionToggle />
           <span>{footerNotice()}</span>
         </div>
       </div>
