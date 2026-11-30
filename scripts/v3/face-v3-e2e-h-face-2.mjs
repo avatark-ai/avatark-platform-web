@@ -79,9 +79,11 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   const perPage = []
   for (const p of PAGES) {
     const res = await page.goto(`${BASE}${p}`, { waitUntil: 'load' })
+    // Remove ONLY the two approved occurrences, in both their DOM and RSC-payload serialisations (every copy).
     const html = (await page.content())
       .replace(/<p class="face-v3-subtitle" data-copy="W05-experience-subtitle">Between Heartbeats<\/p>/g, '')
-      .replace('Living Symphony — Between Heartbeats portrays human life itself across birth, childhood, relationships, love, separation, loss, memory, renewal, and becoming—with music as an expressive emotional medium.', '')
+      .replace(/\\"data-copy\\":\\"W05-experience-subtitle\\",\\"children\\":\\"Between Heartbeats\\"/g, '')
+      .split('Living Symphony — Between Heartbeats portrays human life itself across birth, childhood, relationships, love, separation, loss, memory, renewal, and becoming—with music as an expressive emotional medium.').join('')
     const subtitleMisuse = await page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,h4,[class*=name]')].filter((e) => /Between Heartbeats/.test(e.textContent ?? '')).map((e) => e.tagName + ':' + e.textContent.trim().slice(0, 60)))
     const hrefs = await page.locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
     perPage.push({

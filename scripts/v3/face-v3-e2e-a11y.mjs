@@ -111,20 +111,23 @@ if (MODE === 'default') {
     await counting(ctx)
     await page.goto(BASE + '/', { waitUntil: 'load' }); await page.waitForTimeout(2500)
     const before = await rate(page)
+    // The toggle sits in the footer; clicking it scrolls the hero out of view, where the canvas pauses by design.
+    // Return to the hero before every measurement so only the toggle's effect is measured.
     const toggle = page.getByRole('button', { name: 'Reduce motion' })
+    const back = async () => { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(600) }
     const p0 = await toggle.getAttribute('aria-pressed')
-    await toggle.click(); await page.waitForTimeout(300)
+    await toggle.click(); await back()
     const off = await rate(page)
     const motions = await page.locator('canvas').evaluateAll((cs) => cs.map((c) => c.dataset.motion))
     const p1 = await toggle.getAttribute('aria-pressed')
-    await toggle.click(); await page.waitForTimeout(600)
+    await toggle.click(); await back()
     const resumed = await rate(page)
     const storage = await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])
     check('V3-M1', 'user toggle: animated -> static (no frames) -> animated, aria-pressed follows', before >= 20 && off <= 2 && motions.every((m) => m === 'static') && resumed >= 20 && p0 === 'false' && p1 === 'true', { before, off, resumed, motions, p0, p1 })
     check('V3-M2', 'the toggle persists nothing in the browser', storage[0] === 0 && storage[1] === 0 && storage[2] === '', { storage })
     await ctx.close()
     const r = await newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
-    await r.page.goto(BASE + '/', { waitUntil: 'load' })
+    await r.page.goto(BASE + '/', { waitUntil: 'load' }); await r.page.waitForTimeout(800) // state syncs after hydration
     const t = r.page.getByRole('button', { name: 'Reduce motion' })
     check('V3-M3', 'OS reduced motion: toggle shown pressed and disabled (cannot re-enable motion)', (await t.getAttribute('aria-pressed')) === 'true' && (await t.isDisabled()), {})
     await r.ctx.close()

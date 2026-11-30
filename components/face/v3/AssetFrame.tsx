@@ -7,12 +7,23 @@
 //   * internal ids (assetVersionId / clearanceReceiptId) are NOT printed in the consumer caption (ENG-FACE-08);
 //   * a failed image offers ONE explicit retry (re-mount via key), then stays on the placeholder; CE03 had no retry;
 //   * a placeholder is labelled as a placeholder, so no prototype art can be mistaken for a cleared asset.
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { AssetPresentation } from '@/lib/face/v3/assets'
 import { canRetryImage, nextImageState, type ImageLoadState } from '@/lib/face/v3/assets'
 
 export function AssetFrame({ presentation, fallbackLabel, children }: { presentation: AssetPresentation; fallbackLabel: string; children?: React.ReactNode }) {
   const [state, setState] = useState<ImageLoadState>({ attempt: 1, status: 'loading' })
+  const imgRef = useRef<HTMLImageElement | null>(null)
+
+  // ENG-02 (found by the asset probe): a server-rendered <img> can fail BEFORE hydration attaches onError, which
+  // left a broken image with no fallback or retry. On mount (and on each retry) read the element's real state.
+  useEffect(() => {
+    const img = imgRef.current
+    if (!img || !img.complete) return
+    const failed = img.naturalWidth === 0
+    // Defer to a microtask so the update is not a synchronous setState inside the effect body.
+    queueMicrotask(() => setState((s) => (s.status === 'loading' ? nextImageState(s, failed ? 'error' : 'load') : s)))
+  }, [state.attempt])
 
   if (presentation.kind === 'placeholder' || state.status === 'failed') {
     return (
@@ -35,6 +46,7 @@ export function AssetFrame({ presentation, fallbackLabel, children }: { presenta
       {/* eslint-disable-next-line @next/next/no-img-element -- origin is validated by presentAsset; next/image would add a remote-pattern surface */}
       <img
         key={state.attempt}
+        ref={imgRef}
         src={presentation.src}
         alt={presentation.alt}
         className="face-v3-asset__img"
