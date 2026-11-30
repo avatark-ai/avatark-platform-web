@@ -25,7 +25,7 @@ export default function PlatformsPage() {
 
       <section aria-label="DT4 pillars">
         <div className="face-container" style={{ display: 'grid', gap: 16 }}>
-        <ul role="list" className="face-v3-list">
+        <ul role="list" className="face-v3-list" data-copy="G05-frozen">
           {V3_PILLARS.map((p) => (
             <li key={p.code} className="face-v3-item">
               <h2 className="face-h3">{p.code}</h2>
@@ -40,7 +40,7 @@ export default function PlatformsPage() {
       <section className="face-section" aria-labelledby="pathways-title">
         <div className="face-container" style={{ display: 'grid', gap: 16 }}>
         <h2 id="pathways-title" className="face-h2">Ways in</h2>
-        <ul role="list" className="face-v3-pathways">
+        <ul role="list" className="face-v3-pathways" data-copy="G05-frozen">
           {V3_PATHWAYS.map((p) => (
             <li key={p.label} className="face-v3-pathway">
               <strong>{p.label}</strong>

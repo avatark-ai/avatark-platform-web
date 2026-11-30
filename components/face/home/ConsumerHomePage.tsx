@@ -88,9 +88,9 @@ export async function ConsumerHomePage() {
               <p className="face-meta">{spotlight.code}</p>
               <h3 className="face-h2">{spotlight.name}</h3>
               {/* E02-02: "Between Heartbeats" is the approved EXPERIENCE SUBTITLE of Living Symphony, never its name. */}
-              <p className="face-v3-subtitle">{W05_EXPERIENCE_SUBTITLE}</p>
+              <p className="face-v3-subtitle" data-copy="W05-experience-subtitle">{W05_EXPERIENCE_SUBTITLE}</p>
               <div><AvailabilityBadge label={spotlight.availabilityLabel} tone={spotlight.availabilityTone} /></div>
-              <p className="face-body">{V3_COPY['CPY-W05-01']}</p>
+              <p className="face-body" data-copy="G05-frozen">{V3_COPY['CPY-W05-01']}</p>
               <p className="face-body">{AVAILABILITY_EXPLANATION[spotlight.availabilityTone]}</p>
               <ul role="list" className="face-pills" aria-label={`${spotlight.name} interests`}>
                 {spotlight.interests.map((i) => (
@@ -113,7 +113,7 @@ export async function ConsumerHomePage() {
         <div className="face-container" style={{ display: 'grid', gap: 16 }}>
           <p className="face-eyebrow">02 · Ways in</p>
           <h2 id="pathways-title" className="face-h2">Explore · Understand · Create · Participate</h2>
-          <ul role="list" className="face-v3-pathways">
+          <ul role="list" className="face-v3-pathways" data-copy="G05-frozen">
             {V3_PATHWAYS.map((p) => (
               <li key={p.label} className="face-v3-pathway"><strong>{p.label}</strong><span className="face-body">{p.description}</span></li>
             ))}
