@@ -47,3 +47,16 @@ export const V3_EXPLORATIONS: readonly { readonly id: string; readonly title: st
   { id: 'EXP-06', title: 'Human Becoming' },
   { id: 'EXP-07', title: 'Collective Futures' },
 ])
+
+/**
+ * AVK-FACE-V3-ENG-02 / E02-02 owner ruling: the W05 canonical display name stays "Living Symphony" (WorldK);
+ * "Between Heartbeats" may be presented as its approved EXPERIENCE SUBTITLE, never as a replacement identity.
+ * (Text from G05 §1.2 item 7 / CPY-W05-01.)
+ */
+export const W05_EXPERIENCE_SUBTITLE = 'Between Heartbeats'
+
+/** Split a two-sentence headline at its first sentence boundary (presentation only; text unchanged). */
+export function splitHeadline(text: string): [string, string | null] {
+  const i = text.indexOf('. ')
+  return i === -1 ? [text, null] : [text.slice(0, i + 1), text.slice(i + 2)]
+}

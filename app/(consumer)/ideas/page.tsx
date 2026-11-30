@@ -36,7 +36,8 @@ export default function IdeasPage() {
         </div>
       </section>
 
-      <section className="face-container face-section" aria-labelledby="book-title" style={{ display: 'grid', gap: 16, paddingTop: 0 }}>
+      <section className="face-section" aria-labelledby="book-title" style={{ paddingTop: 0 }}>
+        <div className="face-container" style={{ display: 'grid', gap: 16 }}>
         <p className="face-v3-kicker">The book</p>
         {book.kind === 'unavailable' ? (
           <UnavailableState title={book.title} badge={book.badge} headingLevel={2} headingId="book-title">
@@ -44,9 +45,11 @@ export default function IdeasPage() {
             <p>Optional Living Companion is in development and not yet activated for live public sessions.</p>
           </UnavailableState>
         ) : null}
+        </div>
       </section>
 
-      <section className="face-container face-section" aria-labelledby="water-title" style={{ display: 'grid', gap: 16, paddingTop: 0 }}>
+      <section className="face-section" aria-labelledby="water-title" style={{ paddingTop: 0 }}>
+        <div className="face-container" style={{ display: 'grid', gap: 16 }}>
         <p className="face-v3-kicker">EXP-01 · {V3_EXPLORATIONS[0]!.title}</p>
         <h2 id="water-title" className="face-h2">{V3_COPY['CPY-WATER-01-TITLE']}</h2>
         <p className="face-lede">{V3_COPY['CPY-WATER-01-TAGLINE']}</p>
@@ -58,26 +61,23 @@ export default function IdeasPage() {
               <h3 className="face-h3">{d.title}</h3>
               <span className="face-v3-item__meta">{CLASSIFICATION_LABEL[d.classification]}</span>
               <span><span className="face-v3-badge">Planned Content</span></span>
-              <p className="face-v3-item__meta">
-                Connected worlds:{' '}
-                {d.connectedWorldSlugs.map((s, i) => {
+              <p className="face-v3-item__meta">Connected worlds</p>
+              <ul role="list" className="face-pills" aria-label={`${d.title}: connected worlds`}>
+                {d.connectedWorldSlugs.map((s) => {
                   const w = worldBySlug(s)!
-                  return (
-                    <span key={s}>
-                      {i > 0 ? ', ' : ''}
-                      <Link className="face-link" href={`/worlds/${w.slug}`}>{w.name}</Link>
-                    </span>
-                  )
+                  return <li key={s} className="face-pill"><Link href={`/worlds/${w.slug}`}>{w.name}</Link></li>
                 })}
-              </p>
+              </ul>
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
-      <section className="face-container face-section" aria-labelledby="engine-title" style={{ display: 'grid', gap: 16, paddingTop: 0 }}>
+      <section className="face-section" aria-labelledby="engine-title" style={{ paddingTop: 0 }}>
+        <div className="face-container" style={{ display: 'grid', gap: 16 }}>
         <p className="face-v3-kicker">Principal Scientific &amp; Industrial Demonstrator</p>
-        <h2 id="engine-title" className="face-h2"><Link className="face-link" href={`/worlds/${engine.slug}`}>{engine.name}</Link></h2>
+        <h2 id="engine-title" className="face-h2">{engine.name}</h2>
         <ol className="face-v3-stages" aria-label={`${engine.name} stages`}>
           {ENGINE_STAGES.map((s) => (
             <li key={s.n} className={`face-v3-stage${s.n >= 4 ? ' face-v3-stage--inactive' : ''}`}>
@@ -86,9 +86,12 @@ export default function IdeasPage() {
             </li>
           ))}
         </ol>
+        <div><Link className="face-btn face-btn--ghost" href={`/worlds/${engine.slug}`}>Explore {engine.name}</Link></div>
+        </div>
       </section>
 
-      <section className="face-container face-section" aria-labelledby="exp-title" style={{ display: 'grid', gap: 16, paddingTop: 0 }}>
+      <section className="face-section" aria-labelledby="exp-title" style={{ paddingTop: 0 }}>
+        <div className="face-container" style={{ display: 'grid', gap: 16 }}>
         <h2 id="exp-title" className="face-h2">Applied Explorations</h2>
         <ul role="list" className="face-v3-list">
           {V3_EXPLORATIONS.map((e) => (
@@ -99,6 +102,7 @@ export default function IdeasPage() {
             </li>
           ))}
         </ul>
+        </div>
       </section>
     </>
   )

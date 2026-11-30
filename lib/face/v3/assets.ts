@@ -97,7 +97,8 @@ export type AssetPresentation =
   | { readonly kind: 'approved'; readonly src: string; readonly alt: string; readonly requirementId: string }
   | { readonly kind: 'placeholder'; readonly requirementId: string; readonly label: string }
 
-export const PLACEHOLDER_LABEL = 'Illustrative placeholder. No cleared StudioK image yet.'
+// ENG-02: no internal process wording on consumer surfaces (C02 N-2 / G05 ENG-FACE-08).
+export const PLACEHOLDER_LABEL = 'Illustrative placeholder image.'
 
 /**
  * Decide what a surface may show for a requirement. With no host projection (the state of this build) the

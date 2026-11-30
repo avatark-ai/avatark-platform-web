@@ -20,6 +20,7 @@
 //   * size changes are observed on the element (ResizeObserver) and coalesced to one repaint per frame;
 //     an unchanged size (e.g. a mobile URL bar showing or hiding) does not reallocate the bitmaps.
 import { useEffect, useRef } from 'react'
+import { MOTION_ATTR, isMotionReduced } from '@/lib/face/v3/motion'
 
 const STATIC_MAX_DPR = 1.5
 const MOTION_DPR = 1
@@ -115,8 +116,10 @@ export function ThresholdCanvas({ className }: { className?: string }) {
     let w = 0
     let h = 0
 
+    // AVK-FACE-V3-ENG-02: the user-level toggle (attribute on <html>) also stops the loop; the OS preference wins.
+    const reduced = () => isMotionReduced(mq.matches, document.documentElement.getAttribute(MOTION_ATTR))
     const setMotionAttr = () => {
-      const m = mq.matches ? 'static' : 'animated'
+      const m = reduced() ? 'static' : 'animated'
       scene.dataset.motion = m
       motion.dataset.motion = m
     }
@@ -144,7 +147,7 @@ export function ThresholdCanvas({ className }: { className?: string }) {
       last = 0
     }
     const start = () => {
-      if (raf || timer || !ready || mq.matches || !visible || document.hidden) return
+      if (raf || timer || !ready || reduced() || !visible || document.hidden) return
       raf = requestAnimationFrame(loop)
     }
     const repaint = (force: boolean) => {
@@ -185,6 +188,8 @@ export function ThresholdCanvas({ className }: { className?: string }) {
     }
     document.addEventListener('visibilitychange', onVisibility)
     mq.addEventListener('change', onMotionPref)
+    const userPref = new MutationObserver(onMotionPref)
+    userPref.observe(document.documentElement, { attributes: true, attributeFilter: [MOTION_ATTR] })
 
     setMotionAttr()
     repaint(true)
@@ -213,6 +218,7 @@ export function ThresholdCanvas({ className }: { className?: string }) {
       window.removeEventListener('load', schedule)
       ro.disconnect()
       io.disconnect()
+      userPref.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
       mq.removeEventListener('change', onMotionPref)
     }

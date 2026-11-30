@@ -44,6 +44,8 @@
 .face-v3-dialog {
   --face-deep: #0c1512; --face-amber: #e6b86a; --face-mist: #7fb3a8; --face-ivory: #f4f1ea; --face-stone: #9aa8a3;
   --face-line: rgba(244, 241, 234, 0.12); --face-line-strong: rgba(244, 241, 234, 0.22); --face-radius-lg: 24px;
+  /* ENG-02: the global reset zeroes <dialog> margins; restore centring in the top layer. */
+  margin: auto; inset: 0;
   width: min(42rem, calc(100vw - 32px)); max-height: 85vh; overflow: auto; padding: 24px;
   background: var(--face-deep); color: var(--face-ivory); border: 1px solid var(--face-line-strong); border-radius: var(--face-radius-lg);
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.55;
@@ -57,3 +59,21 @@
 @media (prefers-reduced-motion: reduce) {
   .face-v3-dialog, .face-v3-dialog * { animation: none !important; transition: none !important; }
 }
+
+/* ENG-02 targeted corrections ------------------------------------------------------------------- */
+/* G05 ENG-FACE-01: 44 px targets for the consumer footer links (V2 had 36 px) and V3 pill links. */
+.face .face-footer a { min-height: 44px; }
+.face .face-pill a { min-height: 44px; display: inline-flex; align-items: center; }
+/* Hero headline: second sentence in the G04 gold italic accent (copy unchanged, CPY-HERO-02). */
+.face .face-display .face-v3-accent { display: block; font-style: italic; color: var(--face-amber); }
+/* G04 featured structure: Living Symphony feature, then the trio (Vrindavan, Sea, Civilization). */
+.face .face-v3-trio { display: grid; gap: 16px; margin-top: 16px; }
+@media (min-width: 768px) { .face .face-v3-trio { grid-template-columns: repeat(3, 1fr); } }
+/* User-level motion toggle (provisional copy). */
+.face .face-v3-motion {
+  min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--face-line-strong);
+  background: transparent; color: var(--face-stone); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.face .face-v3-motion[aria-pressed="true"] { color: var(--face-amber); border-color: var(--face-amber-dim); }
+.face .face-v3-motion:disabled { cursor: default; opacity: 0.8; }
+.face .face-v3-subtitle { font-style: italic; color: var(--face-amber); font-size: 18px; margin-top: -4px; }

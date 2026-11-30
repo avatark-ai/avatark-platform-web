@@ -23,7 +23,8 @@ export default function PlatformsPage() {
         </div>
       </section>
 
-      <section className="face-container" aria-label="DT4 pillars" style={{ display: 'grid', gap: 16 }}>
+      <section aria-label="DT4 pillars">
+        <div className="face-container" style={{ display: 'grid', gap: 16 }}>
         <ul role="list" className="face-v3-list">
           {V3_PILLARS.map((p) => (
             <li key={p.code} className="face-v3-item">
@@ -33,9 +34,11 @@ export default function PlatformsPage() {
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
-      <section className="face-container face-section" aria-labelledby="pathways-title" style={{ display: 'grid', gap: 16 }}>
+      <section className="face-section" aria-labelledby="pathways-title">
+        <div className="face-container" style={{ display: 'grid', gap: 16 }}>
         <h2 id="pathways-title" className="face-h2">Ways in</h2>
         <ul role="list" className="face-v3-pathways">
           {V3_PATHWAYS.map((p) => (
@@ -45,7 +48,8 @@ export default function PlatformsPage() {
             </li>
           ))}
         </ul>
-        <p><Link className="face-link" href="/ecosystem">The full AvatarK ecosystem overview</Link></p>
+        <div><Link className="face-btn face-btn--ghost" href="/ecosystem">The full AvatarK ecosystem overview</Link></div>
+        </div>
       </section>
     </>
   )
