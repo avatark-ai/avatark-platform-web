@@ -79,3 +79,8 @@
 .face .face-v3-subtitle { font-style: italic; color: var(--face-amber); font-size: 18px; margin-top: -4px; }
 .face .face-section__head .face-link { min-height: 44px; display: inline-flex; align-items: center; }
 .face .face-footer__base { align-items: center; }
+/* ENG-02 (pre-existing V2 defect found in the browser survey): on world detail at 360/390 px the grid track grew
+ * to the switcher/tabs min-content width (389 px), so both were clipped ~15 px on the right. Let them shrink;
+ * the tablist already scrolls horizontally (overflow-x: auto). */
+.face .face-container > .face-switcher,
+.face .face-container > .face-tabs { min-width: 0; }
