@@ -6,6 +6,12 @@
 //   * N-1 aria-current: '/' marks Discover (V3-OD-04); /watch marks none (Watch is contextual, G05).
 //   * N-2: text inside [data-copy="G05-frozen"] regions (G05 CPY-PATH-01 / pillar platform names, which name StudioK) is
 //   *   excluded from the vendor-language scan; N-2b separately pins those regions to the frozen G05 strings.
+// AVK-FACE-V3-FINAL-02A pin moves (05-DECISION-REGISTER FD-1/FD-16), equal or stronger strictness:
+//   * N-1 mobile: the bottom bar's accessible names must equal NAV (unchanged requirement) AND its visible text must
+//   *   equal the approved short labels NAV_SHORT (new requirement; H07 mobile labels).
+//   * N-2: [data-copy="OA4-approved"] regions (owner OA-4 pillar names + platforms, which name StudioK) are excluded
+//   *   from the vendor-language scan exactly like G05-frozen regions; N-2c separately pins every line in them to the
+//   *   exact OA-4 strings.
 // Nothing else differs. No security, accessibility or regression assertion is removed or loosened.
 // ====================================================================================================
 // AVK-FACE-V2-C02-9: Face V2 browser certification harness (C01-H test matrix, browser rows).
@@ -31,6 +37,7 @@ const BASE = process.argv[2] ?? 'http://127.0.0.1:3460'
 const OUT = process.argv[3]
 const CONSUMER_PAGES = ['/', '/ideas', '/platforms', '/worlds', '/worlds/living-forest', '/worlds/living-symphony', '/worlds/living-civilization', '/worlds/living-forest/threshold', '/watch', '/play', '/discover', '/my-journey', '/go/living-forest?src=tiktok&c=e2e', '/go/living-civilization?src=youtube']
 const NAV = ['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey']
+const NAV_SHORT = ['Discover', 'Worlds', 'Research', 'Ecosystem', 'Journey']
 const FORBIDDEN = ['G05', 'Gemini', 'Simulated', 'simulated', 'Central Command', 'Claude', 'StudioK', 'WorldK Access', 'Aarav', 'Lorem', 'Mock Data']
 const EXPECTED_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 
@@ -68,8 +75,9 @@ async function open(context, path) {
   const m = await ctx({ viewport: { width: 390, height: 844 } })
   const { page } = await open(m, '/worlds')
   const mob = await page.locator('nav[aria-label="Primary (mobile)"] a').allInnerTexts()
+  const mobNames = await page.locator('nav[aria-label="Primary (mobile)"] a').evaluateAll((as) => as.map((a) => a.getAttribute('aria-label') ?? a.textContent.trim()))
   const desktopVisible = await page.locator('nav[aria-label="Primary"]').isVisible()
-  check('N-1', 'mobile 390px: bottom bar has the five destinations; desktop nav hidden', JSON.stringify(mob.map((s) => s.trim())) === JSON.stringify(NAV) && !desktopVisible, { mob, desktopVisible })
+  check('N-1', 'mobile 390px: bottom bar has the five destinations (names = NAV, visible = short labels); desktop nav hidden', JSON.stringify(mobNames) === JSON.stringify(NAV) && JSON.stringify(mob.map((s) => s.trim())) === JSON.stringify(NAV_SHORT) && !desktopVisible, { mob, mobNames, desktopVisible })
   await m.close()
 }
 
@@ -81,13 +89,16 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
     const status = res?.status()
     if (label === 'desktop') {
       check('B-1', `${path} returns 200 with no console errors`, status === 200 && errors.length === 0, { status, errors })
-      const text = await page.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('[data-copy="G05-frozen"]').forEach((e) => e.remove()); document.body.after(c); const t = c.innerText; c.remove(); return t })
+      const text = await page.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('[data-copy="G05-frozen"], [data-copy="OA4-approved"]').forEach((e) => e.remove()); document.body.after(c); const t = c.innerText; c.remove(); return t })
       const hits = FORBIDDEN.filter((f) => text.includes(f))
       check('N-2', `${path} has no internal/process/vendor language (outside G05-frozen copy regions)`, hits.length === 0, hits)
       const frozen = await page.locator('[data-copy="G05-frozen"]').allInnerTexts()
       const FROZEN_OK = /^(Explore|Understand|Create|Participate|DT4[HIMC]|Persistent Living Worlds|Ideas, research, science and the book|StudioK, CinemaK, StreamK, music and artistic participation|DT4C, ArenaK and collective modeling|Human-centered intelligence and adaptation|Intelligence, AI × Physics, scientific computation|Media and creative manufacturing|Collective intelligence and modeling|SETPOINT|AtlasK · Navigator · StateK|StudioK · CinemaK · StreamK|ArenaK|Living Symphony — Between Heartbeats portrays human life itself across birth, childhood, relationships, love, separation, loss, memory, renewal, and becoming—with music as an expressive emotional medium\.)$/
       const lines = frozen.flatMap((t) => t.split('\n')).map((l) => l.trim()).filter(Boolean)
       check('N-2b', `${path} G05-frozen regions contain only the frozen G05 strings`, lines.every((l) => FROZEN_OK.test(l)), lines.filter((l) => !FROZEN_OK.test(l)))
+      const oa4 = (await page.locator('[data-copy="OA4-approved"]').allInnerTexts()).flatMap((t) => t.split('\n')).map((l) => l.trim()).filter(Boolean)
+      const OA4_OK = /^(DT4[HIMC]|Human Becoming|Scientific Intelligence|Media & Experiences|Collective Becoming|Human-centered intelligence and adaptation|Intelligence, AI × Physics, scientific computation|Media and creative manufacturing|Collective intelligence and modeling|SETPOINT|AtlasK · Navigator · StateK|StudioK · CinemaK · StreamK|ArenaK · Continuum)$/
+      check('N-2c', `${path} OA4-approved regions contain only the owner-approved OA-4 pillar strings`, oa4.every((l) => OA4_OK.test(l)), oa4.filter((l) => !OA4_OK.test(l)))
     } else {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       check('M-1', `${path} at 390px has no horizontal scroll`, overflow <= 0, { overflow })

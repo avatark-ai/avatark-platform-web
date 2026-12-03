@@ -187,6 +187,76 @@ if (sections.has('science')) {
   }
 }
 
+// ---------- H24: Watch (catalogue-honest; OA-8 priority only where the catalogue permits) ----------
+if (sections.has('watch')) {
+  const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 } })
+  const res = await page.goto(BASE + '/watch', { waitUntil: 'networkidle' })
+  const html = await res.text()
+  const t = await text(page)
+  const titles = await page.locator('main h3').allInnerTexts()
+  check('F-V1', 'Watch lists the reconciled catalogue titles (4 Adhi Yogi) with honest status; no invented Forest or Symphony film', res.status() === 200 && ['Adhi Yogi — Origin', 'Adhi Yogi — Remembrance', 'Adhi Yogi — Alignment'].every((x) => t.includes(x)) && !/Living Forest|Living Symphony|Between Heartbeats/.test(titles.join(' ')), { titles })
+  check('F-V2', 'no playback surface or media URL is fabricated (no video/audio/iframe/source, no stream or trailer URL)', (await page.locator('main video, main audio, main iframe, main source').count()) === 0 && !/\.m3u8|\.mp4|\.webm|trailer|playback_url|poster=/i.test(html))
+  const ctrls = await page.locator('main a, main button').evaluateAll((els, re) => els.map((e) => (e.textContent ?? '').trim()).filter((x) => new RegExp(re).test(x) || /^(Watch now|Play)\b/.test(x)), ENTRY.source)
+  check('F-V3', 'no "Watch now", "Play" or entry control for a title that is not watchable', ctrls.length === 0, { ctrls })
+  const m = await newPage({ viewport: { width: 390, height: 800 } })
+  await m.page.goto(BASE + '/watch', { waitUntil: 'networkidle' })
+  const ov = await m.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+  check('F-V4', '@390 /watch has no horizontal overflow', ov <= 0, { ov })
+  await m.ctx.close(); await ctx.close()
+}
+
+// ---------- H25: consumer journeys (keyboard/pointer navigation through real links only) ----------
+if (sections.has('journeys')) {
+  const SECRET = /token|code=|session|password|secret|email=|access_token|id_token|state=/i
+  const urls = []
+  const go = async (page, link, expect) => {
+    await Promise.all([page.waitForURL((u) => u.pathname === expect, { timeout: 15000 }), link.click()])
+    await page.waitForLoadState('networkidle'); urls.push(page.url())
+    return page
+  }
+  for (const w of [1440, 390]) {
+    const { ctx, page } = await newPage({ viewport: { width: w, height: w < 768 ? 800 : 900 } })
+    const nav = (name) => (w < 768 ? page.locator('.face-bottom-bar') : page.locator('header.face-header')).getByRole('link', { name, exact: true })
+    const tag = `@${w}`
+    // J-1 Discover -> Worlds -> Forest
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' }); urls.push(page.url())
+    await go(page, nav('Living Worlds'), '/worlds')
+    await go(page, page.locator('main a[href="/worlds/living-forest"]').first(), '/worlds/living-forest')
+    const forest = await text(page)
+    const forestEntry = await page.locator('main a, main button').evaluateAll((els) => els.map((e) => (e.textContent ?? '').trim()).filter((x) => /^Enter Living Forest\b/.test(x)))
+    check('F-J1', `${tag} Discover → Worlds → Forest reaches the Forest page; no "Enter Living Forest" control`, /Living Forest/.test(forest) && forestEntry.length === 0, { forestEntry })
+    // J-2 Discover -> Ideas -> Book
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+    await go(page, nav('Ideas & Research'), '/ideas')
+    const book = page.locator('#book-title')
+    check('F-J2', `${tag} Discover → Ideas → Book: the Book is presented, unavailable, with its destinations`, (await book.count()) === 1 && (await page.locator('ul[aria-label="Book destinations"] > li').count()) === 5)
+    // J-3 Ideas -> Atlas ; J-4 Ideas -> Water -> connected world
+    const atlas = await page.locator('ul[aria-label="Scientific Intelligence destinations"] > li[data-destination="atlas"]').innerText().catch(() => '')
+    check('F-J3', `${tag} Ideas → Scientific Atlas is named with its honest state (no route activated)`, /Scientific Atlas/.test(atlas) && /Planned Content/.test(atlas))
+    await page.locator('#water-title').scrollIntoViewIfNeeded()
+    await go(page, page.locator('section[aria-labelledby="water-title"] .face-pill a[href="/worlds/living-frontier"]').first(), '/worlds/living-frontier')
+    check('F-J4', `${tag} Ideas → Water → connected world (Colorado River → Living Frontier) navigates same-origin`, new URL(page.url()).origin === BASE)
+    // J-5 Discover -> Ecosystem
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+    await go(page, nav('Ecosystem'), '/platforms')
+    check('F-J5', `${tag} Discover → Ecosystem shows the four pillars`, (await page.locator('.face-v3-pillars > li').count()) === 4)
+    // J-6 Discover -> My Journey
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+    await go(page, nav('My Journey'), '/my-journey')
+    check('F-J6', `${tag} Discover → My Journey renders (200, main present)`, (await page.locator('main h1').count()) >= 1)
+    // J-7 Discover -> Watch (homepage link)
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+    await go(page, page.locator('a[href="/watch"]').first(), '/watch')
+    check('F-J7', `${tag} Discover → Watch reaches the catalogue-honest Watch page`, (await page.locator('main h1').count()) >= 1)
+    // Back navigation restores the previous destination
+    await page.goBack({ waitUntil: 'networkidle' })
+    check('F-J8', `${tag} browser Back returns to Discover`, new URL(page.url()).pathname === '/')
+    await ctx.close()
+  }
+  const bad = urls.filter((u) => SECRET.test(u) || new URL(u).origin !== BASE)
+  check('F-J9', 'no journey URL carries private state, tokens or credentials, or leaves the origin', bad.length === 0, { bad, n: urls.length })
+}
+
 await browser.close()
 const passed = results.filter((r) => r.ok).length
 console.log(`\nface-v3-f02a [${[...sections].join(',')}]: ${passed}/${results.length} passed`)

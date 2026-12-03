@@ -27,7 +27,7 @@ export default function PlatformsPage() {
 
       <section aria-label="Four pillars">
         <div className="face-container" style={{ display: 'grid', gap: 16 }}>
-        <ul role="list" className="face-v3-list face-v3-pillars" data-copy="FINAL-02A">
+        <ul role="list" className="face-v3-list face-v3-pillars" data-copy="OA4-approved">
           {V3_PILLARS.map((p) => (
             <li key={p.code} className="face-v3-item">
               <span className="face-v3-item__meta">{p.code}</span>
