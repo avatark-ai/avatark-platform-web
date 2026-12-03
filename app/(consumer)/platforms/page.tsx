@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { guardConsumerSegment } from '@/lib/release/guards'
-import { V3_PATHWAYS, V3_PILLARS } from '@/lib/face/v3/copy'
+import { ECOSYSTEM_COPY, V3_PATHWAYS, V3_PILLARS } from '@/lib/face/v3/copy'
 
-// AVK-FACE-V3-ENG-01 (V08): the consumer "Ecosystem" primary destination. Shows ONLY the four DT4 pillars and
+// AVK-FACE-V3-ENG-01 (V08) / FINAL-02A H11: the consumer "Ecosystem" primary destination. Shows ONLY the four DT4 pillars and
 // their platforms exactly as frozen in G05 §1.2 item 3, plus the four visitor pathways (CPY-PATH-01). No
 // platform is linked out (K-XLINK: anonymous consumer pages link to no other product or Preview host); the
 // full institutional overview is the protected V1-I `/ecosystem` page, linked same-origin and unchanged.
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
-  return { title: 'Ecosystem — AvatarK', description: 'The four AvatarK pillars and their platforms.' }
+  return { title: 'Ecosystem — AvatarK', description: ECOSYSTEM_COPY.supporting }
 }
 
 export default function PlatformsPage() {
@@ -19,22 +19,35 @@ export default function PlatformsPage() {
       <section className="face-section" style={{ paddingBottom: 32 }}>
         <div className="face-container" style={{ display: 'grid', gap: 16 }}>
           <p className="face-eyebrow">Ecosystem</p>
-          <h1 className="face-h1">Four pillars</h1>
+          {/* FINAL-02A (OA-4): approved headline and supporting copy, verbatim */}
+          <h1 className="face-h1">{ECOSYSTEM_COPY.headline}</h1>
+          <p className="face-lede">{ECOSYSTEM_COPY.supporting}</p>
         </div>
       </section>
 
-      <section aria-label="DT4 pillars">
+      <section aria-label="Four pillars">
         <div className="face-container" style={{ display: 'grid', gap: 16 }}>
-        <ul role="list" className="face-v3-list" data-copy="G05-frozen">
+        <ul role="list" className="face-v3-list face-v3-pillars" data-copy="FINAL-02A">
           {V3_PILLARS.map((p) => (
             <li key={p.code} className="face-v3-item">
-              <h2 className="face-h3">{p.code}</h2>
+              <span className="face-v3-item__meta">{p.code}</span>
+              <h2 className="face-h3">{p.name}</h2>
               <p className="face-body">{p.summary}</p>
               <p className="face-v3-item__meta">{p.platforms.join(' · ')}</p>
             </li>
           ))}
         </ul>
         </div>
+      </section>
+
+      {/* FINAL-02A (OA-5): WorldK is a cross-pillar experiential environment, not a fifth pillar. Not linked (K-XLINK). */}
+      <section className="face-section" aria-labelledby="worldk-title">
+        <div className="face-container"><div className="face-panel face-v3-worldk">
+          <p className="face-eyebrow">Across all four pillars</p>
+          <h2 id="worldk-title" className="face-h2">{ECOSYSTEM_COPY.worldkTitle}</h2>
+          <p className="face-lede">{ECOSYSTEM_COPY.worldkHeadline}</p>
+          <p className="face-body">{ECOSYSTEM_COPY.worldkBody}</p>
+        </div></div>
       </section>
 
       <section className="face-section" aria-labelledby="pathways-title">

@@ -82,6 +82,41 @@ if (sections.has('home')) {
   }
 }
 
+if (sections.has('worlds')) {
+  const SLUGS = ['living-forest', 'living-vrindavan', 'living-sea', 'living-stillness', 'living-symphony', 'living-stage', 'living-forge', 'living-frontier', 'living-orchestra', 'living-oasis', 'living-civilization', 'living-kinship', 'living-engine', 'living-way', 'living-sun']
+  const TAX = { 'living-symphony': 'Human life, relationships, memory and renewal.', 'living-orchestra': 'Discover, learn, compose and participate in music.', 'living-stage': 'Experience the art of performance.' }
+  const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 } })
+  await page.goto(BASE + '/worlds', { waitUntil: 'networkidle' })
+  const hrefs = await page.locator('main a[href^="/worlds/living-"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')))])
+  check('F-W1', '/worlds lists all fifteen stable slugs exactly once each', hrefs.length === 15 && SLUGS.every((s) => hrefs.includes(`/worlds/${s}`)), { hrefs })
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+  const order = await page.locator('main').evaluate((m) => { const t = m.innerText; return ['Living Forest', 'Living Symphony', 'Living Vrindavan', 'Living Sea', 'Living Civilization'].map((n) => t.indexOf(n)) })
+  check('F-W2', 'home: Living Forest flagship first, then Symphony spotlight, then Vrindavan, Sea, Civilization', order.every((x) => x >= 0) && order.every((x, i) => i === 0 || x > order[i - 1]), { order })
+  const homeT = await text(page)
+  check('F-W3', 'home spotlight shows the Symphony taxonomy line and "Between Heartbeats" only as a subtitle', homeT.includes(TAX['living-symphony']) && (await page.locator('h1, h2, h3').filter({ hasText: 'Between Heartbeats' }).count()) === 0)
+  for (const s of SLUGS) {
+    const r = await page.goto(BASE + `/worlds/${s}`, { waitUntil: 'load' })
+    const t = await text(page)
+    const entry = await page.locator('main a, main button').evaluateAll((els, re) => els.map((e) => (e.textContent ?? '').trim()).filter((x) => new RegExp(re).test(x)), ENTRY.source)
+    const off = await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.href).filter((h) => !h.startsWith(location.origin)))
+    const ok = r.status() === 200 && entry.length === 0 && off.length === 0 && /Protected Preview|Planned Content/.test(t) && (TAX[s] ? t.includes(TAX[s]) : true)
+    check('F-W4', `/worlds/${s}: 200, honest availability label, ${TAX[s] ? 'approved taxonomy line, ' : ''}no entry control, no off-origin link`, ok, { status: r.status(), entry, off })
+  }
+  const taxShown = []
+  for (const s of Object.keys(TAX)) { await page.goto(BASE + `/worlds/${s}`, { waitUntil: 'load' }); const t = await text(page); taxShown.push(Object.values(TAX).filter((v) => t.includes(v)).length) }
+  check('F-W5', 'Symphony, Orchestra and Stage each show only their own taxonomy line (no conflation)', taxShown.every((n) => n === 1), { taxShown })
+  await page.goto(BASE + '/platforms', { waitUntil: 'networkidle' })
+  const eco = await text(page)
+  const pillars = await page.locator('.face-v3-pillars > li').evaluateAll((li) => li.map((x) => x.innerText.replace(/\s+/g, ' ')))
+  check('F-W6', 'Ecosystem: approved headline and supporting line', eco.includes('One architecture. Four pillars.') && eco.includes('AvatarK brings together human intelligence, scientific understanding, creative expression and collective participation.'))
+  check('F-W7', 'Ecosystem: four pillars with approved names; Continuum under DT4C only', pillars.length === 4 && ['Human Becoming', 'Scientific Intelligence', 'Media & Experiences', 'Collective Becoming'].every((n, i) => pillars[i].includes(n)) && /ArenaK · Continuum/.test(pillars[3]) && pillars.filter((p) => p.includes('Continuum')).length === 1, { pillars })
+  const wk = await page.locator('section[aria-labelledby="worldk-title"]').innerText().catch(() => '')
+  check('F-W8', 'Ecosystem: WorldK presented once, as the cross-pillar environment (not a pillar, not linked)', /Where the four pillars converge\./.test(wk) && /Persistent Living Worlds that connect understanding, creation and experience\./.test(wk) && !pillars.some((p) => p.includes('WorldK')) && (await page.locator('main a[href*="worldk"]').count()) === 0, { wk })
+  const out = await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+  check('F-W9', 'Ecosystem: no product or WorldK links (K-XLINK); only the V1-I /ecosystem', JSON.stringify(out) === JSON.stringify(['/ecosystem']), { out })
+  await ctx.close()
+}
+
 await browser.close()
 const passed = results.filter((r) => r.ok).length
 console.log(`\nface-v3-f02a [${[...sections].join(',')}]: ${passed}/${results.length} passed`)

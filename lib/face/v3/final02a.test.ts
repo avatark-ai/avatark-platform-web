@@ -45,3 +45,26 @@ test('F2A-C5: every pathway links to a same-origin Face destination', () => {
   assert.deepEqual(Object.keys(PATHWAY_HREFS).sort(), V3_PATHWAYS.map((p) => p.label).sort())
   for (const h of Object.values(PATHWAY_HREFS)) assert.match(h, /^\/(worlds|ideas|platforms)$/)
 })
+
+test('F2A-W1: Symphony, Orchestra and Stage summaries resolve by slug and stay distinct; other worlds unchanged (OA-3)', async () => {
+  const { worldSummary } = await import('../content/worldCopy.ts')
+  const { worldBySlug } = await import('../registry/catalogue.ts')
+  const sum = (slug: string) => worldSummary(worldBySlug(slug)!.code)
+  assert.equal(sum('living-symphony'), 'Human life, relationships, memory and renewal.')
+  assert.equal(sum('living-orchestra'), 'Discover, learn, compose and participate in music.')
+  assert.equal(sum('living-stage'), 'Experience the art of performance.')
+  assert.match(sum('living-forest') ?? '', /forested river valley/)
+  for (const s of ['living-vrindavan', 'living-sea', 'living-civilization', 'living-engine', 'living-sun']) assert.equal(sum(s), null, s)
+})
+
+test('F2A-W2: fifteen stable Mapping-A slugs, featured order and flagship preserved (H09/H10)', async () => {
+  const { FEATURED_WORLDS, FLAGSHIP_WORLD } = await import('../content/discovery.ts')
+  const { worldByCode } = await import('../registry/catalogue.ts')
+  assert.deepEqual(WORLDS.map((w) => [w.code, w.slug]), [
+    ['W01', 'living-forest'], ['W02', 'living-vrindavan'], ['W03', 'living-sea'], ['W04', 'living-stillness'], ['W05', 'living-symphony'],
+    ['W06', 'living-stage'], ['W07', 'living-forge'], ['W08', 'living-frontier'], ['W09', 'living-orchestra'], ['W10', 'living-oasis'],
+    ['W11', 'living-civilization'], ['W12', 'living-kinship'], ['W13', 'living-engine'], ['W14', 'living-way'], ['W15', 'living-sun'],
+  ])
+  assert.deepEqual(FEATURED_WORLDS.map((c) => worldByCode(c)!.slug), ['living-forest', 'living-vrindavan', 'living-sea', 'living-symphony', 'living-civilization'])
+  assert.equal(worldByCode(FLAGSHIP_WORLD)!.slug, 'living-forest')
+})

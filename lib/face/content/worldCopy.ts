@@ -5,7 +5,8 @@
 // single authority. A world without an entry shows its verified name and availability only. Gemini
 // premises, regions, quotes and titles are never used.
 import { APPROVED_COPY, type ApprovedCopyId } from '../../content/institutionalCopy.ts'
-import type { WorldCode } from '../registry/catalogue.ts'
+import { worldByCode, type WorldCode } from '../registry/catalogue.ts'
+import { WORLD_TAXONOMY } from '../v3/copy.ts'
 
 export interface ApprovedWorldCopy {
   /** One-line summary (cards). */
@@ -24,9 +25,15 @@ export const APPROVED_WORLD_COPY: Readonly<Partial<Record<WorldCode, ApprovedWor
 /** "No Living World is open to visitors yet." (V1-I AVK-FR-026) */
 export const NO_WORLD_OPEN_ID: ApprovedCopyId = 'AVK-FR-026'
 
+/**
+ * One-line summary: the V1-I approved summary when one exists, else the owner-approved FINAL-02A taxonomy line
+ * (OA-3: Symphony / Orchestra / Stage), looked up by stable WorldK slug. Otherwise null (name + status only).
+ */
 export function worldSummary(code: WorldCode): string | null {
   const c = APPROVED_WORLD_COPY[code]
-  return c ? APPROVED_COPY[c.summaryId] : null
+  if (c) return APPROVED_COPY[c.summaryId]
+  const slug = worldByCode(code)?.slug
+  return (slug && WORLD_TAXONOMY[slug]) || null
 }
 
 export function worldDescription(code: WorldCode): string | null {

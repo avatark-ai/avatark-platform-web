@@ -106,3 +106,8 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
   html:has(.face-bottom-bar) { scroll-padding-bottom: calc(var(--face-bottom-bar-h, 64px) + 16px); }
   .face .face-bottom-bar a span { white-space: nowrap; }
 }
+
+/* FINAL-02A H11: four pillars side by side from tablet up; WorldK spans them as the cross-pillar environment. */
+@media (min-width: 768px) { .face .face-v3-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .face .face-v3-pillars { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.face .face-v3-worldk { border-color: rgba(230, 184, 106, 0.42); }

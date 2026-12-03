@@ -54,12 +54,8 @@ export const ECOSYSTEM_COPY = Object.freeze({
   worldkBody: 'Persistent Living Worlds that connect understanding, creation and experience.',
 } as const)
 
-/** FINAL-02A (OA-3): world taxonomy lines keyed by stable WorldK slug (never by a positional code). */
-export const WORLD_TAXONOMY: Readonly<Record<string, string>> = Object.freeze({
-  'living-symphony': 'Human life, relationships, memory and renewal.',
-  'living-orchestra': 'Discover, learn, compose and participate in music.',
-  'living-stage': 'Experience the art of performance.',
-})
+/** FINAL-02A (OA-3): world taxonomy lines, keyed by stable WorldK slug; held in the registry namespace (R-1). */
+export { WORLD_TAXONOMY } from '../registry/taxonomy.ts'
 
 /** G05 §1.2 item 9: the seven Applied Explorations (titles only; no summaries are frozen). */
 export const V3_EXPLORATIONS: readonly { readonly id: string; readonly title: string }[] = Object.freeze([

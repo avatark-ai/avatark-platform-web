@@ -123,5 +123,11 @@ test('OD-05: descriptive world copy exists only where an owner-approved, sha-pin
     if (c!.descriptionId) assert.ok(APPROVED_COPY_SHA256[c!.descriptionId])
   }
   assert.equal(worldSummary('W01'), 'A forested river valley, being built as the first Persistent Living World.')
-  for (const w of WORLDS.filter((x) => x.code !== 'W01')) assert.equal(worldSummary(w.code), null, w.code)
+  // AVK-FACE-V3-FINAL-02A (owner OA-3): exactly three further worlds carry the owner-approved taxonomy line, verbatim.
+  const OA3: Record<string, string> = {
+    'living-symphony': 'Human life, relationships, memory and renewal.',
+    'living-orchestra': 'Discover, learn, compose and participate in music.',
+    'living-stage': 'Experience the art of performance.',
+  }
+  for (const w of WORLDS.filter((x) => x.code !== 'W01')) assert.equal(worldSummary(w.code), OA3[w.slug] ?? null, w.code)
 })
