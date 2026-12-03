@@ -360,14 +360,3 @@ ul.face-grid { padding: 0; }
   .face *, .face *::before, .face *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .face-card:hover { transform: none; }
 }
-
-/* AVK-FACE-V3-FINAL-02A H05/H06: Living Forest flagship block inside the hero; homepage pillar names; linked pathways. */
-.face-v3-flagship { display: grid; gap: 12px; max-width: 640px; margin-top: 8px; padding: 20px 22px; border: 1px solid var(--face-line-strong); border-left: 3px solid var(--face-amber); border-radius: var(--face-radius-md); background: var(--face-glass); }
-.face-v3-flagship__kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.face-v3-flagship__title { font-family: var(--face-font-serif), Georgia, serif; font-weight: 500; font-size: clamp(1.375rem, 3vw, 1.875rem); line-height: 1.2; color: var(--face-ivory); }
-.face-v3-flagship__notice { font-size: 14px; color: var(--face-stone); }
-.face-v3-flagship .face-actions { margin-top: 4px; }
-.face-v3-pillar-names { display: flex; flex-wrap: wrap; gap: 8px; }
-.face-v3-pillar-names li { padding: 6px 12px; border: 1px solid var(--face-line); border-radius: 999px; font-size: 14px; color: var(--face-ivory); }
-.face-v3-pathway__link { color: var(--face-amber); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
-.face-v3-pathway__link:hover { color: var(--face-amber-hover); }

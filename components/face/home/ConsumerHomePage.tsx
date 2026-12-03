@@ -14,6 +14,7 @@ import { ECOSYSTEM_COPY, V3_COPY, V3_PATHWAYS, V3_PILLARS, W05_EXPERIENCE_SUBTIT
 import { PATHWAY_HREFS } from '@/lib/face/v3/homeStructure'
 import { presentAsset, requirementFor } from '@/lib/face/v3/assets'
 import { AssetFrame } from '../v3/AssetFrame'
+import { placementFor } from '@/lib/face/v3/mediaPlacement'
 import { LabelGuide } from '../v3/LabelGuide'
 import { worldByCode, worldBySlug } from '@/lib/face/registry/catalogue'
 import { worldView } from '@/lib/face/registry/view'
@@ -44,11 +45,17 @@ export async function ConsumerHomePage() {
   // CPY-HERO-02 verbatim; its second sentence takes the G04 gold italic accent.
   const [heroA, heroB] = splitHeadline(V3_COPY['CPY-HERO-02'])
   const hasThreshold = THRESHOLD_WORLD_SLUGS.includes(flagshipWorld.slug)
+  const heroPlacement = placementFor('PL-HOME-HERO-W01')!
 
   return (
     <ConsumerShell account={account}>
       <section className="face-hero" aria-labelledby="home-title">
-        <ThresholdCanvas className="face-threshold__canvas" />
+        {/* FINAL-02A H06: the hero is a governed placement (PL-HOME-HERO-W01). With no verified Face projection it is the
+            labelled procedural placeholder; a failed approved image falls back to the same canvas. */}
+        <AssetFrame variant="hero" presentation={presentAsset(heroPlacement.requirementId)} fallbackLabel={flagship.name}
+          focal={heroPlacement.crops.desktop.focal} sizes="100vw">
+          <ThresholdCanvas className="face-threshold__canvas" />
+        </AssetFrame>
         <div className="face-hero__scrim" aria-hidden="true" />
         <div className="face-container face-hero__inner">
           {/* CPY-HERO-01 / 02 (G05) and CPY-HERO-03 (FINAL-02A OA-2), verbatim */}

@@ -52,6 +52,8 @@ export interface VerifiedAssetProjection {
   readonly revoked: boolean
   readonly mediaUrl?: string
   readonly altText: string
+  /** FINAL-02A H22: optional responsive renditions. Fail closed: one invalid rendition rejects the projection. */
+  readonly renditions?: readonly { readonly width: number; readonly url: string }[]
 }
 
 /** Authorised media origins. EMPTY: no StudioK delivery origin is authorised for Face (owner decision). */
@@ -90,11 +92,27 @@ export function isApprovedAsset(p: VerifiedAssetProjection | null | undefined, t
   if (p.revoked !== false) return false
   if (!nonEmpty(p.assetVersionId) || !nonEmpty(p.clearanceReceiptId)) return false
   if (!ASSET_REQUIREMENTS.some((r) => r.requirementId === p.requirementId)) return false
-  return validateMediaUrl(p.mediaUrl, trustedOrigins) !== null
+  if (validateMediaUrl(p.mediaUrl, trustedOrigins) === null) return false
+  return validRenditions(p.renditions, trustedOrigins) !== null
+}
+
+/** Validated `srcset` value, '' when no renditions are supplied, or null if ANY rendition is invalid. */
+export function validRenditions(r: VerifiedAssetProjection['renditions'], trustedOrigins: readonly string[] = TRUSTED_MEDIA_ORIGINS): string | null {
+  if (r === undefined) return ''
+  if (!Array.isArray(r) || r.length === 0 || r.length > 8) return null
+  const parts: string[] = []
+  const widths = new Set<number>()
+  for (const x of r) {
+    if (!x || !Number.isInteger(x.width) || x.width < 160 || x.width > 7680 || widths.has(x.width)) return null
+    const u = validateMediaUrl(x.url, trustedOrigins)
+    if (u === null) return null
+    widths.add(x.width); parts.push(`${u} ${x.width}w`)
+  }
+  return parts.join(', ')
 }
 
 export type AssetPresentation =
-  | { readonly kind: 'approved'; readonly src: string; readonly alt: string; readonly requirementId: string }
+  | { readonly kind: 'approved'; readonly src: string; readonly alt: string; readonly requirementId: string; readonly srcSet?: string }
   | { readonly kind: 'placeholder'; readonly requirementId: string; readonly label: string }
 
 // ENG-02: no internal process wording on consumer surfaces (C02 N-2 / G05 ENG-FACE-08).
@@ -106,7 +124,8 @@ export const PLACEHOLDER_LABEL = 'Illustrative placeholder image.'
  */
 export function presentAsset(requirementId: string, projection: VerifiedAssetProjection | null = null, trustedOrigins: readonly string[] = TRUSTED_MEDIA_ORIGINS): AssetPresentation {
   if (projection && projection.requirementId === requirementId && isApprovedAsset(projection, trustedOrigins)) {
-    return { kind: 'approved', src: validateMediaUrl(projection.mediaUrl, trustedOrigins) as string, alt: projection.altText, requirementId }
+    const srcSet = validRenditions(projection.renditions, trustedOrigins) as string
+    return { kind: 'approved', src: validateMediaUrl(projection.mediaUrl, trustedOrigins) as string, alt: projection.altText, requirementId, ...(srcSet ? { srcSet } : {}) }
   }
   return { kind: 'placeholder', requirementId, label: PLACEHOLDER_LABEL }
 }

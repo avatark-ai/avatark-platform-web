@@ -33,9 +33,9 @@ export function MobileBottomBar() {
           const Icon = NAV_ICONS[item.id]
           return (
             <li key={item.id}>
-              <Link href={item.href} aria-current={current === item.id ? 'page' : undefined}>
+              <Link href={item.href} aria-current={current === item.id ? 'page' : undefined} aria-label={item.label}>
                 <Icon />
-                <span>{item.label}</span>
+                <span>{item.shortLabel}</span>
               </Link>
             </li>
           )

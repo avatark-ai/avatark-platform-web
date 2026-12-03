@@ -15,6 +15,9 @@ export type PrimaryNavId = 'discover' | 'worlds' | 'ideas' | 'ecosystem' | 'jour
 export interface PrimaryNavItem {
   readonly id: PrimaryNavId
   readonly label: string
+  /** FINAL-02A H07: concise mobile bottom-bar label; always a word of `label`, so the accessible name (the full
+   *  label) contains the visible text (WCAG 2.5.3 Label in Name). */
+  readonly shortLabel: string
   readonly href: string
   /** Paths that mark this item as the current page. */
   readonly match: (pathname: string) => boolean
@@ -23,11 +26,11 @@ export interface PrimaryNavItem {
 const under = (base: string) => (p: string) => p === base || p.startsWith(`${base}/`)
 
 export const PRIMARY_NAV: readonly PrimaryNavItem[] = Object.freeze([
-  { id: 'discover', label: 'Discover', href: '/', match: (p: string) => p === '/' || under('/discover')(p) },
-  { id: 'worlds', label: 'Living Worlds', href: '/worlds', match: (p: string) => under('/worlds')(p) || under('/go')(p) },
-  { id: 'ideas', label: 'Ideas & Research', href: '/ideas', match: under('/ideas') },
-  { id: 'ecosystem', label: 'Ecosystem', href: '/platforms', match: under('/platforms') },
-  { id: 'journey', label: 'My Journey', href: '/my-journey', match: under('/my-journey') },
+  { id: 'discover', label: 'Discover', shortLabel: 'Discover', href: '/', match: (p: string) => p === '/' || under('/discover')(p) },
+  { id: 'worlds', label: 'Living Worlds', shortLabel: 'Worlds', href: '/worlds', match: (p: string) => under('/worlds')(p) || under('/go')(p) },
+  { id: 'ideas', label: 'Ideas & Research', shortLabel: 'Research', href: '/ideas', match: under('/ideas') },
+  { id: 'ecosystem', label: 'Ecosystem', shortLabel: 'Ecosystem', href: '/platforms', match: under('/platforms') },
+  { id: 'journey', label: 'My Journey', shortLabel: 'Journey', href: '/my-journey', match: under('/my-journey') },
 ])
 
 /** Contextual pathways (G05: retained, not primary). */

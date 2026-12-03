@@ -11,7 +11,12 @@ import { useEffect, useRef, useState } from 'react'
 import type { AssetPresentation } from '@/lib/face/v3/assets'
 import { canRetryImage, nextImageState, type ImageLoadState } from '@/lib/face/v3/assets'
 
-export function AssetFrame({ presentation, fallbackLabel, children }: { presentation: AssetPresentation; fallbackLabel: string; children?: React.ReactNode }) {
+// FINAL-02A H06: `variant="hero"` fills its positioned parent (object-fit: cover at the placement's focal point) and keeps
+// the procedural children as the fallback; `sizes` applies only when a validated srcSet exists.
+export function AssetFrame({ presentation, fallbackLabel, children, variant = 'inline', focal, sizes }: {
+  presentation: AssetPresentation; fallbackLabel: string; children?: React.ReactNode; variant?: 'inline' | 'hero'; focal?: string; sizes?: string
+}) {
+  const v = variant === 'hero' ? ' face-v3-asset--hero' : ''
   const [state, setState] = useState<ImageLoadState>({ attempt: 1, status: 'loading' })
   const imgRef = useRef<HTMLImageElement | null>(null)
 
@@ -27,7 +32,7 @@ export function AssetFrame({ presentation, fallbackLabel, children }: { presenta
 
   if (presentation.kind === 'placeholder' || state.status === 'failed') {
     return (
-      <figure className="face-v3-asset face-v3-asset--placeholder" data-requirement={presentation.requirementId}>
+      <figure className={`face-v3-asset face-v3-asset--placeholder${v}`} data-requirement={presentation.requirementId}>
         {children ?? <div className="face-v3-asset__art" aria-hidden="true" />}
         <figcaption className="face-v3-asset__caption">
           <span>{presentation.kind === 'placeholder' ? presentation.label : `${fallbackLabel}. The image could not be loaded.`}</span>
@@ -42,13 +47,17 @@ export function AssetFrame({ presentation, fallbackLabel, children }: { presenta
   }
 
   return (
-    <figure className="face-v3-asset">
+    <figure className={`face-v3-asset${v}`} data-requirement={presentation.requirementId}>
       {/* eslint-disable-next-line @next/next/no-img-element -- origin is validated by presentAsset; next/image would add a remote-pattern surface */}
       <img
         key={state.attempt}
         ref={imgRef}
         src={presentation.src}
+        srcSet={presentation.srcSet}
+        sizes={presentation.srcSet ? sizes : undefined}
         alt={presentation.alt}
+        style={focal ? { objectPosition: focal } : undefined}
+        decoding="async"
         className="face-v3-asset__img"
         onLoad={() => setState((s) => nextImageState(s, 'load'))}
         onError={() => setState((s) => nextImageState(s, 'error'))}

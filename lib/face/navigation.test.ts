@@ -8,6 +8,9 @@ import { INSTITUTIONAL_PAGES } from '../release/scope.ts'
 test('N-1 (V3): exactly five primary destinations, in the G05 frozen order; Watch and Play are contextual', () => {
   assert.deepEqual(PRIMARY_NAV.map((i) => i.label), ['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey'])
   assert.deepEqual(PRIMARY_NAV.map((i) => i.href), ['/', '/worlds', '/ideas', '/platforms', '/my-journey'])
+  // FINAL-02A H07: concise mobile labels, each a word of the full label (Label in Name).
+  assert.deepEqual(PRIMARY_NAV.map((i) => i.shortLabel), ['Discover', 'Worlds', 'Research', 'Ecosystem', 'Journey'])
+  for (const i of PRIMARY_NAV) assert.ok(i.label.split(/\s+/).includes(i.shortLabel), i.id)
   assert.deepEqual(CONTEXTUAL_PATHWAYS.map((c) => c.href), ['/watch', '/play'])
   for (const i of PRIMARY_NAV) assert.ok(i.href === '/' || CONSUMER_URLS.includes(i.href), i.href)
   assert.ok(!PRIMARY_NAV.some((i) => /account|sign/i.test(i.label)), 'Account is not a primary destination')
