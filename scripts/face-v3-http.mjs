@@ -1,3 +1,4 @@
+// AVK-FACE-V3-FINAL-02A pin moves (owner OA-2/OA-4, equal strictness, nothing removed): H-5a CPY-HERO-03; H-5b CTA text; H-7a requires 'ArenaK · Continuum' and WorldK (strengthened).
 // AVK-FACE-V3-ENG-01: HTTP-level regression for the Face V3 consumer surfaces against a running `next start`.
 // NOT a browser test: it checks server-rendered HTML, status codes and headers only. No dependencies.
 //
@@ -74,10 +75,10 @@ check('H-4d', 'no fixture identity or Passport sample data in the anonymous buil
 
 // H-5 home (Discover)
 const home = bodyText(pages['/'].html)
-const HERO = ['The Architecture of Adaptive Becoming', 'The world is not finished. Neither are we.', 'Explore worlds that remember. Discover the intelligence of nature. Experience the extraordinary possibilities of human becoming.']
+const HERO = ['The Architecture of Adaptive Becoming', 'The world is not finished. Neither are we.', 'Explore worlds that remember. Understand the intelligence of nature. Discover new possibilities for human becoming.']
 check('H-5a', 'G05 hero copy CPY-HERO-01..03 verbatim', HERO.every((h) => home.includes(h)))
-const cta = pages['/'].html.match(/<a[^>]*href="([^"]*)"[^>]*>Enter Living Forest<\/a>/)
-check('H-5b', 'CPY-HERO-04 "Enter Living Forest" opens the same-origin threshold, never WorldK', cta?.[1] === '/worlds/living-forest/threshold', cta?.[1])
+const cta = pages['/'].html.match(/<a[^>]*href="([^"]*)"[^>]*>Discover Living Forest<\/a>/)
+check('H-5b', 'CPY-HERO-04 "Discover Living Forest" opens the same-origin threshold, never WorldK', cta?.[1] === '/worlds/living-forest/threshold', cta?.[1])
 const featured = ['Living Forest', 'Living Vrindavan', 'Living Sea', 'Living Symphony', 'Living Civilization']
 check('H-5c', 'five featured worlds present, Living Symphony spotlight with G05 premise', featured.every((n) => home.includes(n)) && home.includes('Living Symphony — Between Heartbeats portrays human life itself'))
 check('H-5d', 'Watch and Play remain reachable as contextual pathways from the home page', hrefs(pages['/'].html).includes('/watch') && hrefs(pages['/'].html).includes('/play'))
@@ -94,7 +95,7 @@ check('H-6f', 'Colorado River links to Living Frontier (resolved by slug, not G0
 
 // H-7 Ecosystem + My Journey
 const eco = bodyText(pages['/platforms'].html)
-check('H-7a', 'Ecosystem: the four G05 pillars and platforms; onward link to the V1-I /ecosystem', ['DT4H', 'DT4I', 'DT4M', 'DT4C', 'SETPOINT', 'AtlasK · Navigator · StateK', 'StudioK · CinemaK · StreamK', 'ArenaK'].every((t) => eco.includes(t)) && hrefs(pages['/platforms'].html).includes('/ecosystem'))
+check('H-7a', 'Ecosystem: the four G05 pillars and platforms; onward link to the V1-I /ecosystem', ['DT4H', 'DT4I', 'DT4M', 'DT4C', 'SETPOINT', 'AtlasK · Navigator · StateK', 'StudioK · CinemaK · StreamK', 'ArenaK · Continuum', 'WorldK'].every((t) => eco.includes(t)) && hrefs(pages['/platforms'].html).includes('/ecosystem'))
 const journey = bodyText(pages['/my-journey'].html)
 check('H-7b', 'My Journey (anonymous): no checkpoint, place or resume data', !/Sample place|Continue where you left off|resume/i.test(journey))
 

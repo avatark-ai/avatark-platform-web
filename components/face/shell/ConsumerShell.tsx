@@ -16,7 +16,7 @@ export function ConsumerShell({ account, children }: { account: ShellAccount; ch
       <a className="face-skip" href="#face-main">Skip to content</a>
       <header className="face-header">
         <div className="face-container face-header__inner">
-          <Link href="/" className="face-brand" aria-label="AvatarK home">
+          <Link href="/" className="face-brand" aria-label="AvatarK One continuing journey, home">
             <span className="face-brand__mark" aria-hidden="true">A</span>
             <span className="face-brand__name">AvatarK</span>
             <span className="face-brand__tag">One continuing journey</span>

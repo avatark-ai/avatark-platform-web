@@ -1,3 +1,4 @@
+// AVK-FACE-V3-FINAL-02A pin moves (owner OA-2/OA-4, equal strictness, nothing removed): H-1 CTA text 'Enter Living Forest' -> 'Discover Living Forest'; href assertion unchanged. W-7 reads accessible names (mobile short labels, OA H07).
 // ====================================================================================================
 // AVK-FACE-V3-ENG-02: V3-COMPATIBLE COPY of scripts/face-e2e-c03.mjs (the original is preserved unchanged).
 // Every deviation from the original, and the decision that authorises it:
@@ -46,13 +47,14 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   check('W-4', `${t} no link, play button or media anywhere in the listing`, links === 0 && media === 0 && buttons === 0, { links, media, buttons })
   check('W-5', `${t} no invented duration, date, progress or description`, !/\b\d+\s?(min|mins|minutes|h|hr|hours)\b|\b(19|20)\d\d\b|progress|%|Origin opens the field/i.test(listText), { listText: listText.slice(0, 300) })
   check('W-6', `${t} Living Forest film slots and retired content are not shown`, !/cinemak-lf-film|proposed|CK-ED-01[3-7]/i.test(await page.content()), {})
-  const nav = await page.locator(vp.width < 768 ? 'nav[aria-label="Primary (mobile)"] a' : 'nav[aria-label="Primary"] a').allInnerTexts()
+  // FINAL-02A H07: compare accessible names (the mobile bar shows approved short labels; the name stays the full label).
+  const nav = await page.locator(vp.width < 768 ? 'nav[aria-label="Primary (mobile)"] a' : 'nav[aria-label="Primary"] a').evaluateAll((as) => as.map((a) => a.getAttribute('aria-label') ?? a.innerText))
   check('W-7', `${t} five primary destinations unchanged`, JSON.stringify(nav.map((s) => s.trim())) === JSON.stringify(['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey']), { nav })
 
   // ---------- Track H: CTA -> cinematic threshold ----------
   await page.goto(`${BASE}/`, { waitUntil: 'load' })
-  const cta = page.locator('a', { hasText: 'Enter Living Forest' })
-  check('H-1', `${t} "Enter Living Forest" leads to the Face threshold (not WorldK)`, (await cta.count()) === 1 && (await cta.getAttribute('href')) === '/worlds/living-forest/threshold', { href: await cta.getAttribute('href').catch(() => null) })
+  const cta = page.locator('a', { hasText: 'Discover Living Forest' })
+  check('H-1', `${t} "Discover Living Forest" leads to the Face threshold (not WorldK)`, (await cta.count()) === 1 && (await cta.getAttribute('href')) === '/worlds/living-forest/threshold', { href: await cta.getAttribute('href').catch(() => null) })
   await page.goto(`${BASE}/worlds/living-forest/threshold`, { waitUntil: 'load' })
   const thr = await page.locator('main').innerText()
   check('H-2', `${t} threshold states the approved V1-I status AVK-FR-026 and "Protected Preview"`, thr.includes(FR_026) && /Protected Preview/.test(thr), {})

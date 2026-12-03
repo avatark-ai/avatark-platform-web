@@ -1,3 +1,4 @@
+// AVK-FACE-V3-FINAL-02A pin moves (owner OA-2/OA-4, equal strictness, nothing removed): V3-T1 CTA name; V3-E1 additionally requires Continuum and WorldK (strengthened); V3-N checks accessible names = full labels and mobile visible text = approved short labels (strengthened).
 // AVK-FACE-V3-ENG-02: Face V3 browser, accessibility and responsive qualification (new; complements the recovered
 // C02 / VP01 / C03 / H-FACE-2 suites and their V3 copies in this directory).
 //
@@ -24,6 +25,7 @@ const BASE = args[0]
 const MODE = args[1] === 'asset-probe' ? 'asset-probe' : 'default'
 const OUT = MODE === 'asset-probe' ? args[2] : args[1]
 const NAV = ['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey']
+const NAV_SHORT = ['Discover', 'Worlds', 'Research', 'Ecosystem', 'Journey']
 const WIDTHS = [360, 390, 768, 1024, 1440]
 
 const results = []
@@ -51,9 +53,14 @@ if (MODE === 'default') {
     const { ctx, page } = await newPage({ viewport: { width: w, height: 900 } })
     for (const [p, cur] of [['/', 'Discover'], ['/worlds', 'Living Worlds'], ['/ideas', 'Ideas & Research'], ['/platforms', 'Ecosystem'], ['/my-journey', 'My Journey'], ['/watch', null], ['/play', null]]) {
       await page.goto(BASE + p, { waitUntil: 'load' })
-      const labels = (await page.locator(sel).allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim())
-      const current = (await page.locator(`${sel}[aria-current="page"]`).allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim())
-      check('V3-N', `@${w} ${p}: five G05 destinations, aria-current ${cur ?? 'none (contextual)'}`, JSON.stringify(labels) === JSON.stringify(NAV) && JSON.stringify(current) === JSON.stringify(cur ? [cur] : []), { labels, current })
+      // FINAL-02A H07: accessible names must be the five full G05 labels at every width; on the mobile bar the
+      // visible text must additionally be the approved concise label, a word of the name (Label in Name).
+      const nameOf = (as) => as.map((a) => (a.getAttribute('aria-label') ?? a.innerText).replace(/\s+/g, ' ').trim())
+      const labels = await page.locator(sel).evaluateAll(nameOf)
+      const visible = (await page.locator(sel).allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim())
+      const current = await page.locator(`${sel}[aria-current="page"]`).evaluateAll(nameOf)
+      const visOk = JSON.stringify(visible) === JSON.stringify(w < 768 ? NAV_SHORT : NAV)
+      check('V3-N', `@${w} ${p}: five G05 destinations, aria-current ${cur ?? 'none (contextual)'}`, JSON.stringify(labels) === JSON.stringify(NAV) && visOk && JSON.stringify(current) === JSON.stringify(cur ? [cur] : []), { labels, visible, current })
     }
     await ctx.close()
   }
@@ -149,7 +156,7 @@ if (MODE === 'default') {
     await page.goto(BASE + '/platforms', { waitUntil: 'load' })
     const eco = (await page.locator('main').innerText()).replace(/\s+/g, ' ')
     const out = await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-    check('V3-E1', 'Ecosystem: four pillars with platforms; only same-origin link is the V1-I /ecosystem', ['DT4H', 'DT4I', 'DT4M', 'DT4C', 'ArenaK'].every((s) => eco.includes(s)) && JSON.stringify(out) === JSON.stringify(['/ecosystem']), { out })
+    check('V3-E1', 'Ecosystem: four pillars with platforms; only same-origin link is the V1-I /ecosystem', ['DT4H', 'DT4I', 'DT4M', 'DT4C', 'ArenaK', 'Continuum', 'WorldK'].every((s) => eco.includes(s)) && JSON.stringify(out) === JSON.stringify(['/ecosystem']), { out })
     check('V3-E2', 'no page errors on /ideas and /platforms', errors.length === 0, { errors })
     await ctx.close()
   }
@@ -158,10 +165,10 @@ if (MODE === 'default') {
   {
     const { ctx, page } = await newPage()
     await page.goto(BASE + '/', { waitUntil: 'load' })
-    await page.getByRole('link', { name: 'Enter Living Forest' }).click()
+    await page.getByRole('link', { name: 'Discover Living Forest' }).click()
     await page.waitForURL('**/worlds/living-forest/threshold', { timeout: 5000 }).catch(() => {})
     const u = new URL(page.url())
-    check('V3-T1', '"Enter Living Forest" lands on the same-origin threshold (no WorldK hop)', u.origin === new URL(BASE).origin && u.pathname === '/worlds/living-forest/threshold', { url: page.url() })
+    check('V3-T1', '"Discover Living Forest" lands on the same-origin threshold (no WorldK hop)', u.origin === new URL(BASE).origin && u.pathname === '/worlds/living-forest/threshold', { url: page.url() })
     const thr = (await page.locator('main').innerText()).replace(/\s+/g, ' ')
     const enter = await page.locator('main a, main button').evaluateAll((els) => els.filter((e) => /^(Enter|Resume|Play|Continue)\b/.test((e.textContent ?? '').trim())).length)
     check('V3-T2', 'threshold is honest: not open to visitors, no Enter/Resume/Play action', /No Living World is open to visitors yet\./.test(thr) && enter === 0, { enter })
