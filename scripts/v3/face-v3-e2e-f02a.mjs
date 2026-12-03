@@ -102,9 +102,19 @@ if (sections.has('worlds')) {
     const ok = r.status() === 200 && entry.length === 0 && off.length === 0 && /Protected Preview|Planned Content/.test(t) && (TAX[s] ? t.includes(TAX[s]) : true)
     check('F-W4', `/worlds/${s}: 200, honest availability label, ${TAX[s] ? 'approved taxonomy line, ' : ''}no entry control, no off-origin link`, ok, { status: r.status(), entry, off })
   }
-  const taxShown = []
-  for (const s of Object.keys(TAX)) { await page.goto(BASE + `/worlds/${s}`, { waitUntil: 'load' }); const t = await text(page); taxShown.push(Object.values(TAX).filter((v) => t.includes(v)).length) }
-  check('F-W5', 'Symphony, Orchestra and Stage each show only their own taxonomy line (no conflation)', taxShown.every((n) => n === 1), { taxShown })
+  // No conflation: the world's own header shows only its own line, and any other taxonomy line on the page sits
+  // inside the card of the world it belongs to (related-world cards).
+  const NAME = { 'living-symphony': 'Living Symphony', 'living-orchestra': 'Living Orchestra', 'living-stage': 'Living Stage' }
+  const conflict = []
+  for (const s of Object.keys(TAX)) {
+    await page.goto(BASE + `/worlds/${s}`, { waitUntil: 'load' })
+    const head = (await page.locator('main section').first().innerText()).replace(/\s+/g, ' ')
+    const own = Object.entries(TAX).filter(([, v]) => head.includes(v)).map(([k]) => k)
+    if (JSON.stringify(own) !== JSON.stringify([s])) conflict.push({ s, head: own })
+    const cards = await page.locator('.face-card').evaluateAll((cs) => cs.map((c) => c.innerText.replace(/\s+/g, ' ')))
+    for (const c of cards) for (const [k, v] of Object.entries(TAX)) if (c.includes(v) && !c.includes(NAME[k])) conflict.push({ s, card: c.slice(0, 80), line: k })
+  }
+  check('F-W5', 'Symphony, Orchestra and Stage: own header shows only its own line; card lines sit with their own world (no conflation)', conflict.length === 0, { conflict })
   await page.goto(BASE + '/platforms', { waitUntil: 'networkidle' })
   const eco = await text(page)
   const pillars = await page.locator('.face-v3-pillars > li').evaluateAll((li) => li.map((x) => x.innerText.replace(/\s+/g, ' ')))
