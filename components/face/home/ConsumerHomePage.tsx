@@ -12,7 +12,7 @@ import { getShellAccount } from '@/lib/face/identity/server'
 import { UNIFICATION_COPY } from '@/lib/content/unificationCopy'
 import { ECOSYSTEM_COPY, V3_COPY, V3_PATHWAYS, V3_PILLARS, W05_EXPERIENCE_SUBTITLE, WORLD_TAXONOMY, splitHeadline } from '@/lib/face/v3/copy'
 import { PATHWAY_HREFS } from '@/lib/face/v3/homeStructure'
-import { presentAsset, requirementFor } from '@/lib/face/v3/assets'
+import { presentPlacement } from '@/lib/face/v3/clearance'
 import { AssetFrame } from '../v3/AssetFrame'
 import { placementFor } from '@/lib/face/v3/mediaPlacement'
 import { LabelGuide } from '../v3/LabelGuide'
@@ -52,7 +52,7 @@ export async function ConsumerHomePage() {
       <section className="face-hero" aria-labelledby="home-title">
         {/* FINAL-02A H06: the hero is a governed placement (PL-HOME-HERO-W01). With no verified Face projection it is the
             labelled procedural placeholder; a failed approved image falls back to the same canvas. */}
-        <AssetFrame variant="hero" presentation={presentAsset(heroPlacement.requirementId)} fallbackLabel={flagship.name}
+        <AssetFrame variant="hero" presentation={presentPlacement(heroPlacement.placementId)} fallbackLabel={flagship.name}
           focal={heroPlacement.crops.desktop.focal} sizes="100vw">
           <ThresholdCanvas className="face-threshold__canvas" />
         </AssetFrame>
@@ -95,7 +95,7 @@ export async function ConsumerHomePage() {
             <Link className="face-link" href="/worlds?tier=featured">See featured worlds</Link>
           </div>
           <div className="face-spotlight">
-            <AssetFrame presentation={presentAsset(requirementFor({ slug: symphonyWorld.slug })!)} fallbackLabel={spotlight.name}>
+            <AssetFrame presentation={presentPlacement('PL-HOME-SPOTLIGHT-W05')} fallbackLabel={spotlight.name}>
               <WorldArt code={spotlight.code} />
             </AssetFrame>
             <div className="face-spotlight__copy">

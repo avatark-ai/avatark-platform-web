@@ -8,7 +8,7 @@ import { BOOK_DESTINATIONS, BOOK_IDENTITY } from '@/lib/face/v3/bookDiscovery'
 import { loadBookDiscovery } from '@/lib/face/v3/bookDiscoveryLoader'
 import { EXPLORATION_STATUS, SCIENCE_DESTINATIONS, WATER_DOMAIN_DESCRIPTOR, WATER_FRAMING } from '@/lib/face/v3/scienceDiscovery'
 import { PLANNED_CONTENT } from '@/lib/book/availabilityLabels'
-import { presentAsset, requirementFor } from '@/lib/face/v3/assets'
+import { presentPlacement } from '@/lib/face/v3/clearance'
 import { UnavailableState } from '@/components/face/v3/BoundaryStates'
 import { AssetFrame } from '@/components/face/v3/AssetFrame'
 import { LabelGuide } from '@/components/face/v3/LabelGuide'
@@ -103,7 +103,7 @@ export default function IdeasPage() {
           <ul role="list" className="face-v3-list">
             {science.domains.map((d) => (
               <li key={d.atlasId} className="face-v3-item">
-                <AssetFrame presentation={presentAsset(requirementFor({ atlasId: d.atlasId })!)} fallbackLabel={d.title} />
+                <AssetFrame presentation={presentPlacement(`PL-ATLAS-WATER-${d.atlasId.slice(-3)}`)} fallbackLabel={d.title} />
                 <h3 className="face-h3">{d.title}</h3>
                 <span className="face-v3-item__meta">{CLASSIFICATION_LABEL[d.classification]}</span>
                 <p className="face-body">{WATER_DOMAIN_DESCRIPTOR[d.atlasId]}</p>

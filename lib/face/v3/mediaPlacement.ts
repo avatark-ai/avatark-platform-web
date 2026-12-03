@@ -1,6 +1,7 @@
 // AVK-FACE-V3-FINAL-02A H06/H22: responsive placement and crop guidance for the priority media surfaces.
 //
-// Placement only. Nothing here grants clearance: every surface still renders through presentAsset() (assets.ts),
+// Placement only. Nothing here grants clearance: every surface renders through presentPlacement() (clearance.ts, H23),
+// which layers channel/placement/version/digest checks over presentAsset() (assets.ts),
 // so with no verified Face projection the answer is always the labelled placeholder. Requirement ids are the
 // historical G05 ids (never renumbered); worlds are keyed by stable WorldK slug.
 // Pure module: node --test safe.
