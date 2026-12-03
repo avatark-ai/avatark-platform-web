@@ -1,6 +1,8 @@
 // AVK-FACE-V3-ENG-01: frozen V3 consumer copy, VERBATIM from the G05 Creative Design Freeze.
 //   CPY-* : G05 Deliverable 6 (Consumer Editorial Copy Register, frozen from G04)
 //   pillars / explorations / water : G05 Deliverable 1 §1.2 items 3, 9, 10
+//   FINAL-02A : owner-approved consumer convergence copy (AVK-FACE-V3-FINAL-02A §3 decisions 2-7), verbatim;
+//               each entry is traced in _claude_reports/AVK-FACE-V3-FINAL-02A/06-EDITORIAL-TRACEABILITY.json
 // Nothing here is authored by engineering. CPY-PROTECT-01 text (Founder's Letter, Four Canon Axes, book
 // chapters) is deliberately absent: it loads only from its authoritative sources.
 // Source: avk_face_v3_g05_creative_design_freeze_cross_lane_integration_readiness.md
@@ -9,9 +11,14 @@
 export const V3_COPY = Object.freeze({
   'CPY-HERO-01': 'The Architecture of Adaptive Becoming',
   'CPY-HERO-02': 'The world is not finished. Neither are we.',
-  'CPY-HERO-03': 'Explore worlds that remember. Discover the intelligence of nature. Experience the extraordinary possibilities of human becoming.',
-  'CPY-HERO-04': 'Enter Living Forest',
-  'CPY-W01-01': 'Walk the forest journey of Rama, Sita, and Lakshmana through Chitrakoot and Panchavati, encountering Jatayu along living riverbanks toward the sea.',
+  // FINAL-02A (OA-2): supporting copy replaces the G05 text.
+  'CPY-HERO-03': 'Explore worlds that remember. Understand the intelligence of nature. Discover new possibilities for human becoming.',
+  // FINAL-02A (OA-2): world entry is not authorised, so the flagship CTA is "Discover", never "Enter".
+  'CPY-HERO-04': 'Discover Living Forest',
+  'CPY-BRAND-01': 'AvatarK — The Architecture of Adaptive Becoming',
+  'CPY-W01-HEADLINE': 'The forest calls. The forest remembers. The forest changes.',
+  'CPY-W01-THRESHOLD': 'Explore the story and landscape. World entry is not open to visitors yet.',
+  'CPY-W01-01': 'Follow the journey of Rama, Sita and Lakshmana through ancient forests, living rivers and landscapes shaped by time.',
   'CPY-W05-01': 'Living Symphony — Between Heartbeats portrays human life itself across birth, childhood, relationships, love, separation, loss, memory, renewal, and becoming—with music as an expressive emotional medium.',
   'CPY-WATER-01-TITLE': 'Water Across Civilizations',
   'CPY-WATER-01-TAGLINE': 'A Century of Engineering. A New Century of Intelligence.',
@@ -30,12 +37,29 @@ export const V3_AVAILABILITY_LABELS = Object.freeze(['Public Discovery', 'Protec
 export type V3AvailabilityLabel = (typeof V3_AVAILABILITY_LABELS)[number]
 
 /** G05 §1.2 item 3: the four DT4 pillars, exact. */
-export const V3_PILLARS: readonly { readonly code: string; readonly summary: string; readonly platforms: readonly string[] }[] = Object.freeze([
-  { code: 'DT4H', summary: 'Human-centered intelligence and adaptation', platforms: ['SETPOINT'] },
-  { code: 'DT4I', summary: 'Intelligence, AI × Physics, scientific computation', platforms: ['AtlasK', 'Navigator', 'StateK'] },
-  { code: 'DT4M', summary: 'Media and creative manufacturing', platforms: ['StudioK', 'CinemaK', 'StreamK'] },
-  { code: 'DT4C', summary: 'Collective intelligence and modeling', platforms: ['ArenaK'] },
+export const V3_PILLARS: readonly { readonly code: string; readonly name: string; readonly summary: string; readonly platforms: readonly string[] }[] = Object.freeze([
+  // FINAL-02A (OA-4): consumer pillar names; Continuum joins ArenaK under DT4C. Summaries remain the G05 text.
+  { code: 'DT4H', name: 'Human Becoming', summary: 'Human-centered intelligence and adaptation', platforms: ['SETPOINT'] },
+  { code: 'DT4I', name: 'Scientific Intelligence', summary: 'Intelligence, AI × Physics, scientific computation', platforms: ['AtlasK', 'Navigator', 'StateK'] },
+  { code: 'DT4M', name: 'Media & Experiences', summary: 'Media and creative manufacturing', platforms: ['StudioK', 'CinemaK', 'StreamK'] },
+  { code: 'DT4C', name: 'Collective Becoming', summary: 'Collective intelligence and modeling', platforms: ['ArenaK', 'Continuum'] },
 ])
+
+/** FINAL-02A (OA-4, OA-5): the Ecosystem presentation, verbatim. */
+export const ECOSYSTEM_COPY = Object.freeze({
+  headline: 'One architecture. Four pillars.',
+  supporting: 'AvatarK brings together human intelligence, scientific understanding, creative expression and collective participation.',
+  worldkTitle: 'WorldK',
+  worldkHeadline: 'Where the four pillars converge.',
+  worldkBody: 'Persistent Living Worlds that connect understanding, creation and experience.',
+} as const)
+
+/** FINAL-02A (OA-3): world taxonomy lines keyed by stable WorldK slug (never by a positional code). */
+export const WORLD_TAXONOMY: Readonly<Record<string, string>> = Object.freeze({
+  'living-symphony': 'Human life, relationships, memory and renewal.',
+  'living-orchestra': 'Discover, learn, compose and participate in music.',
+  'living-stage': 'Experience the art of performance.',
+})
 
 /** G05 §1.2 item 9: the seven Applied Explorations (titles only; no summaries are frozen). */
 export const V3_EXPLORATIONS: readonly { readonly id: string; readonly title: string }[] = Object.freeze([

@@ -8,6 +8,8 @@ import { worldDescription } from '@/lib/face/content/worldCopy'
 import { AVAILABILITY_EXPLANATION } from '@/lib/face/content/faceCopy'
 import { NO_WORLD_OPEN_ID, approvedCopy } from '@/lib/face/content/worldCopy'
 import { AvailabilityBadge } from '../worlds/WorldCard'
+import { V3_COPY } from '@/lib/face/v3/copy'
+import { FLAGSHIP_WORLD } from '@/lib/face/content/discovery'
 import { ThresholdCanvas } from './ThresholdCanvas'
 
 export interface ReferralContext {
@@ -40,6 +42,8 @@ export function Threshold({ world, referral }: { world: CatalogueWorld; referral
             statement AVK-FR-026 ("No Living World is open to visitors yet."), replacing VP01's unapproved
             draft sentence. The threshold is a cinematic AvatarK page, never a live WorldK experience. */}
         <div className="face-notice face-notice--info" role="note">
+          {/* FINAL-02A (OA-2): the approved flagship threshold notice leads; AVK-FR-026 stays below it. */}
+          {world.code === FLAGSHIP_WORLD && !v.launchable ? <p data-copy="FINAL-02A-threshold">{V3_COPY['CPY-W01-THRESHOLD']}</p> : null}
           <p>
             {AVAILABILITY_EXPLANATION[v.availabilityTone]}{v.launchable ? null : <> {approvedCopy(NO_WORLD_OPEN_ID)}</>}
           </p>

@@ -10,7 +10,8 @@ import Link from 'next/link'
 import { ConsumerShell } from '../shell/ConsumerShell'
 import { getShellAccount } from '@/lib/face/identity/server'
 import { UNIFICATION_COPY } from '@/lib/content/unificationCopy'
-import { V3_COPY, V3_PATHWAYS, W05_EXPERIENCE_SUBTITLE, splitHeadline } from '@/lib/face/v3/copy'
+import { ECOSYSTEM_COPY, V3_COPY, V3_PATHWAYS, V3_PILLARS, W05_EXPERIENCE_SUBTITLE, WORLD_TAXONOMY, splitHeadline } from '@/lib/face/v3/copy'
+import { PATHWAY_HREFS } from '@/lib/face/v3/homeStructure'
 import { presentAsset, requirementFor } from '@/lib/face/v3/assets'
 import { AssetFrame } from '../v3/AssetFrame'
 import { LabelGuide } from '../v3/LabelGuide'
@@ -26,8 +27,8 @@ import { ThresholdCanvas } from '../threshold/ThresholdCanvas'
 import { DestinationCards } from './DestinationCards'
 
 export const consumerHomeMetadata: Metadata = {
-  title: 'AvatarK — The Architecture of Adaptive Becoming',
-  description: 'Explore worlds that remember. Discover the intelligence of nature. Experience the extraordinary possibilities of human becoming.',
+  title: V3_COPY['CPY-BRAND-01'],
+  description: V3_COPY['CPY-HERO-03'],
 }
 
 export async function ConsumerHomePage() {
@@ -50,23 +51,29 @@ export async function ConsumerHomePage() {
         <ThresholdCanvas className="face-threshold__canvas" />
         <div className="face-hero__scrim" aria-hidden="true" />
         <div className="face-container face-hero__inner">
-          {/* G05 CPY-HERO-01 / 02 / 03, verbatim */}
+          {/* CPY-HERO-01 / 02 (G05) and CPY-HERO-03 (FINAL-02A OA-2), verbatim */}
           <p className="face-eyebrow">{V3_COPY['CPY-HERO-01']}</p>
           <h1 id="home-title" className="face-display">{heroA}{heroB ? <>{' '}<span className="face-v3-accent">{heroB}</span></> : null}</h1>
           <p className="face-lede" style={{ color: 'var(--face-ivory)' }}>{V3_COPY['CPY-HERO-03']}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
-            <AvailabilityBadge label={flagship.availabilityLabel} tone={flagship.availabilityTone} />
-            <span className="face-hero__note">{flagship.name}: {V3_COPY['CPY-W01-01']}</span>
-          </div>
-          <div className="face-actions">
-            {/* CPY-HERO-04 opens the same-origin Living Forest threshold. It does NOT enter WorldK: no public
-                WorldK destination is authorised (WORLDK_PUBLIC_DESTINATIONS is empty). */}
-            {hasThreshold ? (
-              <Link className="face-btn face-btn--primary" href={`/worlds/${flagshipWorld.slug}/threshold`}>
-                {V3_COPY['CPY-HERO-04']}
-              </Link>
-            ) : null}
-            <Link className="face-btn face-btn--ghost" href="/worlds">Explore all 15 Living Worlds</Link>
+          {/* FINAL-02A H05/H06: the Living Forest flagship is one distinct block (replaces the competing small-print note).
+              "Discover Living Forest" opens the same-origin editorial threshold. It never enters WorldK
+              (WORLDK_PUBLIC_DESTINATIONS is empty), and the notice says so. */}
+          <div className="face-v3-flagship" data-flagship={flagshipWorld.slug}>
+            <div className="face-v3-flagship__kicker">
+              <span className="face-eyebrow">Flagship world · {flagship.name}</span>
+              <AvailabilityBadge label={flagship.availabilityLabel} tone={flagship.availabilityTone} />
+            </div>
+            <h2 id="flagship-title" className="face-v3-flagship__title">{V3_COPY['CPY-W01-HEADLINE']}</h2>
+            <p className="face-body">{V3_COPY['CPY-W01-01']}</p>
+            <div className="face-actions">
+              {hasThreshold ? (
+                <Link className="face-btn face-btn--primary" href={`/worlds/${flagshipWorld.slug}/threshold`}>
+                  {V3_COPY['CPY-HERO-04']}
+                </Link>
+              ) : null}
+              <Link className="face-btn face-btn--ghost" href="/worlds">Explore all 15 Living Worlds</Link>
+            </div>
+            {flagship.launchable ? null : <p className="face-v3-flagship__notice" role="note">{V3_COPY['CPY-W01-THRESHOLD']}</p>}
           </div>
         </div>
       </section>
@@ -89,6 +96,7 @@ export async function ConsumerHomePage() {
               <h3 className="face-h2">{spotlight.name}</h3>
               {/* E02-02: "Between Heartbeats" is the approved EXPERIENCE SUBTITLE of Living Symphony, never its name. */}
               <p className="face-v3-subtitle" data-copy="W05-experience-subtitle">{W05_EXPERIENCE_SUBTITLE}</p>
+              <p className="face-lede" data-copy="FINAL-02A-taxonomy">{WORLD_TAXONOMY[symphonyWorld.slug]}</p>
               <div><AvailabilityBadge label={spotlight.availabilityLabel} tone={spotlight.availabilityTone} /></div>
               <p className="face-body" data-copy="G05-frozen">{V3_COPY['CPY-W05-01']}</p>
               <p className="face-body">{AVAILABILITY_EXPLANATION[spotlight.availabilityTone]}</p>
@@ -115,18 +123,33 @@ export async function ConsumerHomePage() {
           <h2 id="pathways-title" className="face-h2">Explore · Understand · Create · Participate</h2>
           <ul role="list" className="face-v3-pathways" data-copy="G05-frozen">
             {V3_PATHWAYS.map((p) => (
-              <li key={p.label} className="face-v3-pathway"><strong>{p.label}</strong><span className="face-body">{p.description}</span></li>
+              <li key={p.label} className="face-v3-pathway">
+                <Link className="face-v3-pathway__link" href={PATHWAY_HREFS[p.label]}><strong>{p.label}</strong></Link>
+                <span className="face-body">{p.description}</span>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="face-section" aria-labelledby="water-home-title" style={{ paddingTop: 0 }}>
-        <div className="face-container"><div className="face-panel">
-          <p className="face-eyebrow">Ideas &amp; Research</p>
-          <h2 id="water-home-title" className="face-h2">{V3_COPY['CPY-WATER-01-TITLE']}</h2>
-          <p className="face-lede">{V3_COPY['CPY-WATER-01-TAGLINE']}</p>
-          <div><Link className="face-btn face-btn--ghost" href="/ideas">Open Ideas &amp; Research</Link></div>
+      <section className="face-section" aria-labelledby="research-home-title" style={{ paddingTop: 0 }}>
+        <div className="face-container"><div className="face-grid face-grid--2">
+          <div className="face-panel">
+            <p className="face-eyebrow">Ideas &amp; Research</p>
+            <h2 id="research-home-title" className="face-h2">{V3_COPY['CPY-WATER-01-TITLE']}</h2>
+            <p className="face-lede">{V3_COPY['CPY-WATER-01-TAGLINE']}</p>
+            <p className="face-body">Part of the Scientific Atlas in Ideas &amp; Research.</p>
+            <div><Link className="face-btn face-btn--ghost" href="/ideas">Open Ideas &amp; Research</Link></div>
+          </div>
+          <div className="face-panel" aria-labelledby="ecosystem-home-title">
+            <p className="face-eyebrow">Ecosystem</p>
+            <h2 id="ecosystem-home-title" className="face-h2">{ECOSYSTEM_COPY.headline}</h2>
+            <p className="face-body">{ECOSYSTEM_COPY.supporting}</p>
+            <ul role="list" className="face-v3-pillar-names">
+              {V3_PILLARS.map((p) => <li key={p.code}>{p.name}</li>)}
+            </ul>
+            <div><Link className="face-btn face-btn--ghost" href="/platforms">Explore the ecosystem</Link></div>
+          </div>
         </div></div>
       </section>
 
@@ -145,7 +168,7 @@ export async function ConsumerHomePage() {
       <section className="face-section" aria-labelledby="journey-title" style={{ paddingTop: 0 }}>
         <div className="face-container"><div className="face-grid face-grid--2">
           <div className="face-panel">
-            <p className="face-eyebrow">My Journey</p>
+            <p className="face-eyebrow">My Journey · Living Passport</p>
             <h2 id="journey-title">Your journey, in one place</h2>
             <p className="face-body">
               My Journey brings together where you have been and what to explore next across the Living Worlds.

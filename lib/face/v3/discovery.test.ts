@@ -66,7 +66,8 @@ test('G-1: frozen G05 inventories have their exact sizes and labels', () => {
   assert.equal(V3_PATHWAYS.length, 4)
   assert.deepEqual(V3_AVAILABILITY_LABELS, ['Public Discovery', 'Protected Preview', 'Planned Content', 'Illustrative Demonstration'])
   for (const l of V3_AVAILABILITY_LABELS) assert.ok(LABEL_EXPLANATIONS[l].length > 0)
-  assert.equal(V3_COPY['CPY-HERO-04'], 'Enter Living Forest')
+  // FINAL-02A (OA-2): the flagship CTA pin moves to the owner-approved text (world entry is not authorised).
+  assert.equal(V3_COPY['CPY-HERO-04'], 'Discover Living Forest')
 })
 
 test('G-2: no internal milestone codes in consumer copy (G05 ENG-FACE-08)', () => {
