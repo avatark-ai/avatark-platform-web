@@ -16,9 +16,10 @@ export function ConsumerShell({ account, children }: { account: ShellAccount; ch
       <a className="face-skip" href="#face-main">Skip to content</a>
       <header className="face-header">
         <div className="face-container face-header__inner">
-          <Link href="/" className="face-brand" aria-label="AvatarK One continuing journey, home">
+          {/* FINAL-02A: the name comes from the visible text (WCAG 2.5.3 Label in Name; axe label-content-name-mismatch). */}
+          <Link href="/" className="face-brand">
             <span className="face-brand__mark" aria-hidden="true">A</span>
-            <span className="face-brand__name">AvatarK</span>
+            <span className="face-brand__name">AvatarK</span>{' '}
             <span className="face-brand__tag">One continuing journey</span>
           </Link>
           <PrimaryNav />
