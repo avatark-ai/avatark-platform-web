@@ -127,6 +127,66 @@ if (sections.has('worlds')) {
   await ctx.close()
 }
 
+// ---------- H16: Book discovery (selective, server-only; nothing bound in this build) ----------
+if (sections.has('book')) {
+  const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 } })
+  const res = await page.goto(BASE + '/ideas', { waitUntil: 'networkidle' })
+  const html = await res.text()
+  const sec = page.locator('section[aria-labelledby="book-title"]')
+  const bt = (await sec.innerText()).replace(/\s+/g, ' ')
+  check('F-B1', 'Book identity: series, title, subtitle, Manuscript In Development, source notice', ['AI × Physics', 'The Architecture of Adaptive Becoming', 'From Scientific Intelligence to Persistent Living Worlds', 'Manuscript In Development', 'once they are released'].every((t) => bt.includes(t)), { bt: bt.slice(0, 300) })
+  const dests = await page.locator('ul[aria-label="Book destinations"] > li').evaluateAll((li) => li.map((x) => ({ t: x.innerText.replace(/\s+/g, ' ').trim(), links: x.querySelectorAll('a,button').length })))
+  const EXP = [['The Book', 'Manuscript In Development'], ['Read', 'Unavailable'], ['Living Companion', 'Unavailable'], ['Learning & Research', 'Planned Content'], ['My Reading', 'Unavailable']]
+  check('F-B2', 'five Book destinations in order, each with its honest state; none is a link or control', dests.length === 5 && EXP.every(([n, l], i) => dests[i].t.startsWith(n) && dests[i].t.includes(l)) && dests.every((d) => d.links === 0), { dests })
+  const hrefs = await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+  check('F-B3', 'no Reader, Companion or Book route is linked (unavailable destinations are not activated)', !hrefs.some((h) => /^\/(ideas\/|read|reader|companion|book|my-reading)/.test(h)), { hrefs })
+  check('F-B4', 'no restricted content: no excerpts, equation markup, payload fields, refusal digests or loader marker in the served HTML', (await sec.locator('blockquote').count()) === 0 && !/approved_summary|approved_excerpts|excerpt_id|verbatim_text|katex|\$\$|\\\(|BR-GBOOK|9b31394c|972cbfdb|AVK-F2A-BOOK-LOADER|content\/face\/book-discovery/.test(html))
+  const scripts = [...new Set(await page.locator('script[src]').evaluateAll((ss) => ss.map((s) => s.getAttribute('src'))))]
+  const leaks = []
+  for (const src of scripts) { const body = await (await page.request.get(new URL(src, BASE).href)).text(); for (const m of ['AVK-F2A-BOOK-LOADER-SERVER-ONLY', 'bookDiscoveryLoader', 'book-discovery/ro-v1.0', '9b31394cd28a5ef0', '972cbfdb354b24ed', 'HISTORICAL_REFUSALS', 'BOOK_EDITORIAL_RELEASE_APPROVALS']) if (body.includes(m)) leaks.push({ src, m }) }
+  check('F-B5', 'public bundle exclusion: no client chunk carries the Book loader, gates or refusal digests', scripts.length > 0 && leaks.length === 0, { scripts: scripts.length, leaks })
+  await ctx.close()
+  for (const w of [320, 390]) {
+    const m = await newPage({ viewport: { width: w, height: 800 } })
+    await m.page.goto(BASE + '/ideas', { waitUntil: 'networkidle' })
+    const ov = await m.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    const clipped = await m.page.locator('ul[aria-label="Book destinations"] > li').evaluateAll((li, vw) => li.filter((x) => { const b = x.getBoundingClientRect(); return b.left < 0 || b.right > vw + 1 }).length, w)
+    check('F-B6', `@${w} /ideas Book destinations fit with no horizontal overflow`, ov <= 0 && clipped === 0, { ov, clipped })
+    await m.ctx.close()
+  }
+}
+
+// ---------- H20: Scientific Intelligence (five destinations, Water, explorations; nothing bound) ----------
+if (sections.has('science')) {
+  const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 } })
+  await page.goto(BASE + '/ideas', { waitUntil: 'networkidle' })
+  const dests = await page.locator('ul[aria-label="Scientific Intelligence destinations"] > li').evaluateAll((li) => li.map((x) => ({ t: x.innerText.replace(/\s+/g, ' ').trim(), links: x.querySelectorAll('a,button').length })))
+  const EXP = [['Scientific Atlas', 'Planned Content'], ['Physical Systems Explorer', 'Unavailable'], ['Computational Laboratory', 'Planned Content'], ['Evidence Library', 'Unavailable'], ['My Investigations', 'Unavailable']]
+  check('F-S1', 'five Scientific Intelligence destinations in order with honest states; none is a link or control', dests.length === 5 && EXP.every(([n, l], i) => dests[i].t.startsWith(n) && dests[i].t.includes(l)) && dests.every((d) => d.links === 0), { dests })
+  check('F-S1b', 'no destination claims bound evidence', dests.every((d) => !/Qualified|Validated|Evidence bound/i.test(d.t)) && dests.filter((d) => d.t.includes('Evidence not bound')).length === 3, { dests })
+  const st = {}
+  for (const p of ['/ideas/atlas', '/ideas/scientific-atlas', '/ideas/explorer', '/ideas/laboratory', '/ideas/evidence', '/ideas/investigations', '/atlas', '/science', '/book', '/read']) st[p] = (await page.request.get(BASE + p, { maxRedirects: 0 })).status()
+  check('F-S2', 'missing destination routes are not activated (404)', Object.values(st).every((s) => s === 404), st)
+  const water = (await page.locator('section[aria-labelledby="water-title"]').innerText()).replace(/\s+/g, ' ')
+  const D = [['Afsluitdijk, Netherlands', 'Existing Netherlands infrastructure.'], ['Colorado River, United States', 'Existing United States basin and infrastructure.'], ['Kalpasar, India', 'Proposed Gulf of Khambhat infrastructure.']]
+  check('F-S3', 'Water within the Scientific Atlas: three domains with descriptors verbatim and the comparative framing', /Scientific Atlas/.test(water) && D.every(([a, b]) => water.includes(a) && water.includes(b)) && water.includes('No partnership and no direct historical connection between them is implied.'), { water: water.slice(0, 400) })
+  const kal = (await page.locator('section[aria-labelledby="water-title"] li.face-v3-item', { hasText: 'Kalpasar, India' }).innerText()).replace(/\s+/g, ' ')
+  const main = await text(page)
+  check('F-S4', 'Kalpasar is proposed, never completed; no causal, partnership, coastal or restricted-aspiration claim on the page', kal.includes('Proposed Infrastructure') && !/\b(completed|operational)\b/i.test(kal) && !/\bMAF\b|acre[- ]feet|in partnership|inspired by|coastal applicab/i.test(main), { kal })
+  const exps = await page.locator('section[aria-labelledby="exp-title"] li.face-v3-item').evaluateAll((li) => li.map((x) => x.innerText.replace(/\s+/g, ' ')))
+  check('F-S5', 'seven explorations: each a planned experience with evidence not bound; none claims availability or qualified evidence', exps.length === 7 && exps.every((e) => e.includes('Planned Content') && e.includes('Evidence not bound') && !/Available|Qualified|Prototype|Validated/.test(e)), { exps })
+  check('F-S6', 'Computational Laboratory: Living Engine stages 4 and 5 inactive; no numeric result or validation claim', /Computational Laboratory/.test(main) && (main.match(/Inactive\./g) ?? []).length === 2 && !/0\.000|residual|validated/i.test(main))
+  check('F-S7', 'science media stays three labelled placeholders (no image requested)', (await page.locator('section[aria-labelledby="water-title"] figure.face-v3-asset--placeholder').count()) === 3 && (await page.locator('main img').count()) === 0)
+  await ctx.close()
+  for (const w of [320, 390]) {
+    const m = await newPage({ viewport: { width: w, height: 800 } })
+    await m.page.goto(BASE + '/ideas', { waitUntil: 'networkidle' })
+    const ov = await m.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    check('F-S8', `@${w} /ideas science sections have no horizontal overflow`, ov <= 0, { ov })
+    await m.ctx.close()
+  }
+}
+
 await browser.close()
 const passed = results.filter((r) => r.ok).length
 console.log(`\nface-v3-f02a [${[...sections].join(',')}]: ${passed}/${results.length} passed`)
