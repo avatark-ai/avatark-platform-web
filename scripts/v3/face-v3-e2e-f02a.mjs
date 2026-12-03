@@ -133,7 +133,7 @@ if (sections.has('book')) {
   const res = await page.goto(BASE + '/ideas', { waitUntil: 'networkidle' })
   const html = await res.text()
   const sec = page.locator('section[aria-labelledby="book-title"]')
-  const bt = (await sec.innerText()).replace(/\s+/g, ' ')
+  const bt = ((await sec.textContent()) ?? '').replace(/\s+/g, ' ') // textContent: the kicker is CSS-uppercased
   check('F-B1', 'Book identity: series, title, subtitle, Manuscript In Development, source notice', ['AI × Physics', 'The Architecture of Adaptive Becoming', 'From Scientific Intelligence to Persistent Living Worlds', 'Manuscript In Development', 'once they are released'].every((t) => bt.includes(t)), { bt: bt.slice(0, 300) })
   const dests = await page.locator('ul[aria-label="Book destinations"] > li').evaluateAll((li) => li.map((x) => ({ t: x.innerText.replace(/\s+/g, ' ').trim(), links: x.querySelectorAll('a,button').length })))
   const EXP = [['The Book', 'Manuscript In Development'], ['Read', 'Unavailable'], ['Living Companion', 'Unavailable'], ['Learning & Research', 'Planned Content'], ['My Reading', 'Unavailable']]
@@ -167,7 +167,7 @@ if (sections.has('science')) {
   const st = {}
   for (const p of ['/ideas/atlas', '/ideas/scientific-atlas', '/ideas/explorer', '/ideas/laboratory', '/ideas/evidence', '/ideas/investigations', '/atlas', '/science', '/book', '/read']) st[p] = (await page.request.get(BASE + p, { maxRedirects: 0 })).status()
   check('F-S2', 'missing destination routes are not activated (404)', Object.values(st).every((s) => s === 404), st)
-  const water = (await page.locator('section[aria-labelledby="water-title"]').innerText()).replace(/\s+/g, ' ')
+  const water = ((await page.locator('section[aria-labelledby="water-title"]').textContent()) ?? '').replace(/\s+/g, ' ') // textContent: kicker is CSS-uppercased
   const D = [['Afsluitdijk, Netherlands', 'Existing Netherlands infrastructure.'], ['Colorado River, United States', 'Existing United States basin and infrastructure.'], ['Kalpasar, India', 'Proposed Gulf of Khambhat infrastructure.']]
   check('F-S3', 'Water within the Scientific Atlas: three domains with descriptors verbatim and the comparative framing', /Scientific Atlas/.test(water) && D.every(([a, b]) => water.includes(a) && water.includes(b)) && water.includes('No partnership and no direct historical connection between them is implied.'), { water: water.slice(0, 400) })
   const kal = (await page.locator('section[aria-labelledby="water-title"] li.face-v3-item', { hasText: 'Kalpasar, India' }).innerText()).replace(/\s+/g, ' ')
