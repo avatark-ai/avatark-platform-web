@@ -1,6 +1,6 @@
 // AVK-FACE-V3-FINAL-02A: browser qualification for the consumer convergence (complements the V3 suites; does not replace them).
 //   FACE_E2E_MODULES=/path/node_modules node scripts/v3/face-v3-e2e-f02a.mjs <base> [out.json] [sections]
-// sections: comma list of home,worlds,book,science,watch,journeys (default all). Loopback consumer build only.
+// sections: comma list of home,worlds,book,science,watch,journeys,a11y (default all). Loopback consumer build only.
 // Playwright and axe-core are not repo dependencies. Exit 1 if any check fails. Automated evidence only.
 import { createRequire } from 'node:module'
 import { writeFileSync } from 'node:fs'
@@ -12,7 +12,7 @@ const req = createRequire(join(MODULES, 'noop.js'))
 const { chromium } = req('playwright')
 const [BASE, OUT, SEC] = process.argv.slice(2)
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(BASE ?? '')) { console.error('loopback base required'); process.exit(2) }
-const sections = new Set((SEC ?? 'home,worlds,book,science,watch,journeys').split(','))
+const sections = new Set((SEC ?? 'home,worlds,book,science,watch,journeys,a11y').split(','))
 const results = []
 const check = (id, name, ok, detail = {}) => { results.push({ id, name, ok: Boolean(ok), detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}  ${name}${ok ? '' : '  -> ' + JSON.stringify(detail)}`) }
 const browser = await chromium.launch()
@@ -256,6 +256,92 @@ if (sections.has('journeys')) {
   }
   const bad = urls.filter((u) => SECRET.test(u) || new URL(u).origin !== BASE)
   check('F-J9', 'no journey URL carries private state, tokens or credentials, or leaves the origin', bad.length === 0, { bad, n: urls.length })
+}
+
+// ---------- H26: integrated accessibility (automated evidence only; Chromium; not WCAG conformance) ----------
+if (sections.has('a11y')) {
+  const { readFileSync } = await import('node:fs')
+  const AXE = readFileSync(req.resolve('axe-core/axe.min.js'), 'utf8')
+  const PAGES = ['/', '/worlds', '/worlds/living-forest', '/ideas', '/platforms', '/my-journey', '/watch']
+  const SPACING = '*{line-height:1.5 !important;letter-spacing:0.12em !important;word-spacing:0.16em !important}p{margin-bottom:2em !important}'
+  const clippedText = (page) => page.evaluate(() => [...document.querySelectorAll('main h1, main h2, main h3, main p, main li, main a, main button, main span.face-v3-badge')].filter((e) => {
+    const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return false
+    const hides = (v) => v === 'hidden' || v === 'clip'
+    return (hides(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (hides(cs.overflowY) && e.scrollHeight > e.clientHeight + 1)
+  }).map((e) => (e.textContent ?? '').trim().slice(0, 40)))
+  for (const w of [390, 1440]) {
+    const { ctx, page } = await newPage({ viewport: { width: w, height: 900 } })
+    const bad = []
+    for (const p of PAGES) {
+      await page.goto(BASE + p, { waitUntil: 'networkidle' }); await page.addStyleTag({ content: SPACING }); await page.waitForTimeout(150)
+      const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      const cl = await clippedText(page)
+      if (ov > 0 || cl.length) bad.push({ p, ov, cl: cl.slice(0, 4) })
+    }
+    check('F-A1', `@${w} text spacing (WCAG 1.4.12 overrides): no horizontal overflow and no clipped text on ${PAGES.length} pages`, bad.length === 0, { bad })
+    await ctx.close()
+  }
+  {
+    // 200% enlargement: (a) 1280 px at 200% browser zoom == 640 CSS px; (b) root font size doubled at 1280 px.
+    const bad = []
+    for (const [w, fs] of [[640, null], [1280, '200%']]) {
+      const { ctx, page } = await newPage({ viewport: { width: w, height: 900 } })
+      for (const p of PAGES) {
+        await page.goto(BASE + p, { waitUntil: 'networkidle' })
+        if (fs) { await page.addStyleTag({ content: `html{font-size:${fs} !important}` }); await page.waitForTimeout(150) }
+        const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+        const cl = await clippedText(page)
+        if (ov > 0 || cl.length) bad.push({ w, fs, p, ov, cl: cl.slice(0, 4) })
+      }
+      await ctx.close()
+    }
+    check('F-A2', 'text enlargement 200% (zoom-equivalent 640 px, and doubled root font at 1280 px): no overflow or clipped text', bad.length === 0, { bad })
+  }
+  {
+    const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 } })
+    const unnamed = []; const fakeCtl = []
+    for (const p of PAGES) {
+      await page.goto(BASE + p, { waitUntil: 'networkidle' })
+      const r = await page.evaluate(() => {
+        const name = (e) => (e.getAttribute('aria-label') ?? (e.getAttribute('aria-labelledby') ?? '').split(' ').map((id) => document.getElementById(id)?.textContent ?? '').join(' ').trim() ?? '').trim()
+          || [...(e.labels ?? [])].map((l) => l.textContent).join(' ').trim() || (e.getAttribute('title') ?? '').trim()
+          || (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.tagName) ? '' : (e.textContent ?? '').trim()) || [...e.querySelectorAll('img[alt]')].map((i) => i.alt).join('')
+        const ctl = [...document.querySelectorAll('a[href], button, [role="button"], [role="link"], input, select, textarea')]
+        return { unnamed: ctl.filter((e) => !name(e)).map((e) => e.outerHTML.slice(0, 80)),
+          // an unavailable state must never be reachable as a control: aria-disabled markers must not be focusable or be a/button;
+          // no href-less links; Book/Science destinations contain no control. (Button-STYLED non-focusable state markers
+          // pre-exist at 3908d96 and are recorded as an observation for manual review, not asserted here.)
+          fake: [...document.querySelectorAll('[aria-disabled="true"]')].filter((e) => e.tabIndex >= 0 || e.matches('a[href], button, [role="button"], [role="link"]'))
+            .concat([...document.querySelectorAll('a:not([href]), [role="link"]:not([href]), .face-v3-destination[tabindex], .face-v3-destination a, .face-v3-destination button')]).map((e) => e.outerHTML.slice(0, 80)) }
+      })
+      if (r.unnamed.length) unnamed.push({ p, u: r.unnamed }); if (r.fake.length) fakeCtl.push({ p, f: r.fake })
+    }
+    check('F-A3', 'every link and control on the consumer pages has an accessible name', unnamed.length === 0, { unnamed })
+    check('F-A4', 'unavailable semantics: unavailable destinations are plain text (no disabled links, no href-less links, not focusable)', fakeCtl.length === 0, { fakeCtl })
+    // focus restoration from the labels dialog on /ideas
+    await page.goto(BASE + '/ideas', { waitUntil: 'networkidle' })
+    const trig = page.getByRole('button', { name: 'What do these labels mean?' }).first()
+    await trig.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(200)
+    const open = await page.getByRole('dialog').isVisible().catch(() => false)
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200)
+    const back = await page.evaluate(() => document.activeElement?.textContent?.trim())
+    check('F-A5', '/ideas: label dialog opens by keyboard and Escape restores focus to its trigger', open && back === 'What do these labels mean?', { open, back })
+    // placeholder media fallback is labelled and not announced as an image
+    const figs = await page.locator('main figure.face-v3-asset--placeholder').evaluateAll((fs) => fs.map((f) => ({ cap: f.querySelector('figcaption')?.textContent?.trim(), img: f.querySelectorAll('img').length, role: f.getAttribute('role') })))
+    check('F-A6', 'media fallback: every placeholder has a visible caption and no image element', figs.length === 3 && figs.every((f) => f.cap === 'Illustrative placeholder image.' && f.img === 0), { figs })
+    await ctx.close()
+  }
+  for (const w of [390, 1440]) {
+    const { ctx, page } = await newPage({ viewport: { width: w, height: 900 } })
+    const v = []
+    for (const p of ['/ideas', '/watch', '/platforms', '/']) {
+      await page.goto(BASE + p, { waitUntil: 'networkidle' }); await page.addScriptTag({ content: AXE })
+      const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast', 'link-name', 'button-name', 'list', 'listitem', 'heading-order', 'aria-allowed-attr', 'region'] } })).violations.map((x) => ({ id: x.id, n: x.nodes.length, t: x.nodes.slice(0, 2).map((n) => n.target.join(' ')) })))
+      if (r.length) v.push({ p, r })
+    }
+    check('F-A7', `@${w} axe (contrast, names, list semantics, heading order, regions) on /, /ideas, /platforms, /watch: no violations`, v.length === 0, { v })
+    await ctx.close()
+  }
 }
 
 await browser.close()
