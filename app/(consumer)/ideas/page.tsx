@@ -6,7 +6,7 @@ import { V3_COPY, V3_PATHWAYS } from '@/lib/face/v3/copy'
 import { BOOK_TITLE, CLASSIFICATION_LABEL, ENGINE_STAGES, resolveScienceView } from '@/lib/face/v3/discoveryContracts'
 import { BOOK_DESTINATIONS, BOOK_IDENTITY } from '@/lib/face/v3/bookDiscovery'
 import { loadBookDiscovery } from '@/lib/face/v3/bookDiscoveryLoader'
-import { EXPLORATION_STATUS, SCIENCE_DESTINATIONS, WATER_DOMAIN_DESCRIPTOR, WATER_FRAMING } from '@/lib/face/v3/scienceDiscovery'
+import { EXPLORATION_STATUS, SCIENCE_DESTINATIONS, WATER_DOMAIN_DESCRIPTOR, WATER_INTRODUCTION, WATER_QUALIFICATION } from '@/lib/face/v3/scienceDiscovery'
 import { PLANNED_CONTENT } from '@/lib/book/availabilityLabels'
 import { presentPlacement } from '@/lib/face/v3/clearance'
 import { UnavailableState } from '@/components/face/v3/BoundaryStates'
@@ -99,7 +99,8 @@ export default function IdeasPage() {
           <p className="face-v3-kicker">Scientific Atlas · {exp01.id} · {exp01.title}</p>
           <h2 id="water-title" className="face-h2">{V3_COPY['CPY-WATER-01-TITLE']}</h2>
           <p className="face-lede">{V3_COPY['CPY-WATER-01-TAGLINE']}</p>
-          <p className="face-body">{WATER_FRAMING}</p>
+          <p className="face-body" data-copy="OD-J03-intro">{WATER_INTRODUCTION}</p>
+          <p className="face-v3-item__meta" data-copy="OD-J03-qualification">{WATER_QUALIFICATION}</p>
           <ul role="list" className="face-v3-list">
             {science.domains.map((d) => (
               <li key={d.atlasId} className="face-v3-item">
@@ -145,6 +146,7 @@ export default function IdeasPage() {
               <li key={e.id} className="face-v3-item" data-exploration={e.id}>
                 <span className="face-v3-item__meta">{e.id}</span>
                 <h3 className="face-h3">{e.title}</h3>
+                <p className="face-body" data-subject={e.id}><span className="face-v3-item__meta">Subject · </span>{e.subject}</p>
                 <span><span className="face-v3-badge">{PLANNED_CONTENT}</span></span>
                 <span className="face-v3-item__meta">{e.evidence}</span>
               </li>

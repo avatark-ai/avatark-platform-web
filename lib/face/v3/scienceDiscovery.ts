@@ -36,6 +36,12 @@ export type ExplorationClass = (typeof EXPLORATION_CLASSES)[number]
 export interface ExplorationStatus {
   readonly id: string
   readonly title: string
+  /**
+   * FINAL-02B J06 (owner OD-J05): subject classification -- what the exploration is ABOUT. Independent of the
+   * epistemic class (`research`), scientific evidence, physical-method or learned-model applicability, engineering
+   * readiness, operational availability and publication authority; it implies none of them.
+   */
+  readonly subject: string
   /** What a visitor can do today. Every exploration is a planned experience in this build. */
   readonly consumer: Extract<ExplorationClass, 'Planned experience' | 'Available consumer experience'>
   /** Research classification: null until the owner / G-SCIENCE assigns one (no source on this host). */
@@ -44,8 +50,23 @@ export interface ExplorationStatus {
   readonly evidence: typeof EVIDENCE_NOT_BOUND
 }
 
+/** FINAL-02B J06 (owner OD-J05 / directive section 6): the seven approved subject classifications, verbatim, by id. */
+export const EXPLORATION_SUBJECT: Readonly<Record<string, string>> = Object.freeze({
+  'EXP-01': 'Hydrology, water infrastructure and civilizational systems.',
+  'EXP-02': 'Geothermal energy and coupled physical systems.',
+  'EXP-03': 'Agricultural and industrial systems intelligence.',
+  'EXP-04': 'Acoustics, physical modeling and human expression.',
+  'EXP-05': 'Computational economics and scientific trust.',
+  'EXP-06': 'Human-centered intelligence and digital twins.',
+  'EXP-07': 'Collective modeling and participatory systems.',
+})
+
 export const EXPLORATION_STATUS: readonly ExplorationStatus[] = Object.freeze(
-  V3_EXPLORATIONS.map((e) => Object.freeze({ id: e.id, title: e.title, consumer: 'Planned experience' as const, research: null, evidence: EVIDENCE_NOT_BOUND })),
+  V3_EXPLORATIONS.map((e) => {
+    const subject = EXPLORATION_SUBJECT[e.id]
+    if (!subject) throw new Error(`no approved subject classification for ${e.id}`)
+    return Object.freeze({ id: e.id, title: e.title, subject, consumer: 'Planned experience' as const, research: null, evidence: EVIDENCE_NOT_BOUND })
+  }),
 )
 
 /** H19 (OA-7): reference-domain descriptors, verbatim from the owner directive, keyed by atlas id. */
@@ -55,6 +76,9 @@ export const WATER_DOMAIN_DESCRIPTOR: Readonly<Record<AtlasReferenceDomain['atla
   'ATLAS-WATER-003': 'Proposed Gulf of Khambhat infrastructure.',
 })
 
-/** H19: comparative framing. No partnership, no causal lineage, no completion claim. */
-export const WATER_FRAMING =
-  'Three water systems, compared side by side as research context. No partnership and no direct historical connection between them is implied.'
+/** FINAL-02B J05 (owner OD-J03, TR-16): Water Across Civilizations introduction, verbatim. */
+export const WATER_INTRODUCTION =
+  'Three regions. Three approaches to water. Explore how societies understand, manage and reshape their relationship with water across generations.'
+/** FINAL-02B J05 (owner OD-J03, TR-16): supporting qualification, verbatim. No partnership, no causal lineage, no completion claim. */
+export const WATER_QUALIFICATION =
+  'A comparative research exploration of existing and proposed infrastructure. No institutional partnership or direct historical causality is implied.'
