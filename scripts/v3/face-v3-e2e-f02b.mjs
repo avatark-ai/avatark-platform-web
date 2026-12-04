@@ -290,7 +290,53 @@ if (sections.has('journeys')) {
   }
 }
 
-// SECTIONS widths are appended by later FINAL-02B assignments.
+// ---------- J22: accessibility at the seven directive widths (Chromium only; Firefox/WebKit not installed) ----------
+if (sections.has('widths')) {
+  const { readFileSync: rf } = await import('node:fs')
+  const AXE = rf(req.resolve('axe-core/axe.min.js'), 'utf8')
+  const PAGES = ['/', '/worlds', '/worlds/living-forest', '/worlds/living-forest/threshold', '/ideas', '/platforms', '/watch', '/my-journey']
+  for (const w of [320, 360, 390, 768, 1024, 1440, 1920]) {
+    const { ctx, page } = await newPage({ viewport: { width: w, height: w < 768 ? 844 : 900 } })
+    const fails = []
+    for (const p of PAGES) {
+      await page.goto(BASE + p, { waitUntil: 'networkidle' })
+      await page.addScriptTag({ content: AXE })
+      const ax = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] })).violations.map((v) => ({ id: v.id, n: v.nodes.length, t: v.nodes.slice(0, 2).map((x) => x.target.join(' ')) })))
+      const m = await page.evaluate(() => {
+        const vw = window.innerWidth
+        const clipped = [...document.querySelectorAll('main *, header *, footer *')].filter((e) => {
+          const r = e.getBoundingClientRect(); if (!r.width || !r.height) return false
+          let a = e.parentElement; while (a && a !== document.body) { const o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden' || o === 'clip') return false; a = a.parentElement }
+          return r.right > vw + 1 || r.left < -1
+        }).slice(0, 3).map((e) => `${e.tagName}.${e.className}`.slice(0, 60))
+        const small = [...document.querySelectorAll('main a, main button, header a, header button, footer a, footer button, nav a')].filter((e) => {
+          const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).visibility === 'hidden' || getComputedStyle(e).display === 'none') return false
+          if (getComputedStyle(e).display === 'inline' && e.closest('p,li,dd,h1,h2,h3')) return false // WCAG 2.5.8 inline exception
+          return r.height < 24 || r.width < 24
+        }).slice(0, 3).map((e) => `${(e.textContent ?? '').trim().slice(0, 20)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`)
+        return { overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, clipped, small }
+      })
+      // keyboard: the first 8 Tab stops each show a visible focus indicator and are not hidden under the fixed mobile bar
+      const focus = []; let reached = 0
+      await page.locator('body').click({ position: { x: 1, y: 1 } }).catch(() => {})
+      for (let i = 0; i < 8; i++) {
+        await page.keyboard.press('Tab')
+        const f = await page.evaluate(() => {
+          const e = document.activeElement; if (!e || e === document.body) return null
+          const cs = getComputedStyle(e); const r = e.getBoundingClientRect()
+          const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none' || (getComputedStyle(e, '::after').outlineStyle !== 'none' && getComputedStyle(e, '::after').content !== 'none')
+          const bar = document.querySelector('.face-bottom-bar'); const bt = bar && getComputedStyle(bar).display !== 'none' && !bar.contains(e) ? bar.getBoundingClientRect().top : Infinity
+          return { ring, obscured: r.top >= bt - 1, what: `${e.tagName} ${(e.textContent ?? '').trim().slice(0, 16)}` }
+        })
+        if (f) reached++
+        if (f && (!f.ring || f.obscured)) focus.push(f)
+      }
+      if (ax.length || m.overflow > 0 || m.clipped.length || m.small.length || focus.length || reached < 6) fails.push({ p, ax, ...m, reached, focus: focus.slice(0, 2) })
+    }
+    check('B-A1', `@${w}: ${PAGES.length} routes — axe WCAG 2.2 A/AA 0 violations, no overflow or clipping, targets >= 24 px, visible unobscured focus`, fails.length === 0, { fails })
+    await ctx.close()
+  }
+}
 
 await browser.close()
 const passed = results.filter((r) => r.ok).length
