@@ -12,7 +12,7 @@ const req = createRequire(join(MODULES, 'noop.js'))
 const { chromium } = req('playwright')
 const [BASE, OUT, SEC] = process.argv.slice(2)
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(BASE ?? '')) { console.error('loopback base required'); process.exit(2) }
-const sections = new Set((SEC || 'editorial,status,visual,media,transitions,watch,worldk,identity,widths').split(','))
+const sections = new Set((SEC || 'editorial,status,visual,media,transitions,watch,worldk,identity,journeys,widths').split(','))
 const results = []
 const check = (id, name, ok, detail = {}) => { results.push({ id, name, ok: Boolean(ok), detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}  ${name}${ok ? '' : '  -> ' + JSON.stringify(detail).slice(0, 600)}`) }
 const browser = await chromium.launch()
@@ -236,10 +236,64 @@ if (sections.has('identity')) {
   await ctx.close()
 }
 
+// ---------- J21: integrated consumer journeys (actual = driven by clicks in this build; synthetic = not executable) ----------
+const journeyLog = []
+if (sections.has('journeys')) {
+  for (const w of [390, 1440]) {
+    const { ctx, page } = await newPage({ viewport: { width: w, height: 900 } })
+    const nav = async (name) => { // header nav at desktop, bottom bar on mobile
+      const scope = w < 768 ? page.locator('.face-bottom-bar') : page.locator('header')
+      const label = name // the mobile bar shows short labels but its links are named by the full label (aria-label)
+      const before = new URL(page.url()).pathname
+      await scope.getByRole('link', { name: label, exact: true }).first().click()
+      await page.waitForFunction((b) => location.pathname !== b, before, { timeout: 15000 })
+      await page.waitForLoadState('networkidle')
+    }
+    const click = async (sel, name) => {
+      const before = new URL(page.url()).pathname
+      await page.locator(sel).getByRole('link', { name, exact: true }).first().click()
+      await page.waitForFunction((b) => location.pathname !== b, before, { timeout: 15000 })
+      await page.waitForLoadState('networkidle')
+    }
+    const at = () => new URL(page.url()).pathname
+    const inView = async (sel) => { const l = page.locator(sel).first(); await l.scrollIntoViewIfNeeded(); return l.isVisible() }
+    const run = async (id, name, steps) => {
+      const trail = []; let ok = true
+      try { await page.goto(BASE + '/', { waitUntil: 'networkidle' }); trail.push(at()); for (const st of steps) { const r = await st(); trail.push(r.at ?? at()); if (!r.ok) { ok = false; break } } } catch (e) { ok = false; trail.push('ERROR ' + String(e.message).split('\n')[0]) }
+      journeyLog.push({ id, name, width: w, kind: 'actual', ok, trail })
+      check(id, `@${w} ${name} (actual)`, ok, { trail })
+    }
+    await run('B-J1', 'Discover → Living Worlds → Living Forest', [
+      async () => { await nav('Living Worlds'); return { ok: at() === '/worlds' } },
+      async () => { await click('main', 'Living Forest'); return { ok: at() === '/worlds/living-forest' && /Protected Preview/.test(await page.locator('main').textContent()) } },
+      async () => { await click('main', 'Step to the threshold'); return { ok: at() === '/worlds/living-forest/threshold' } },
+    ])
+    await run('B-J2', 'Discover → Ideas → Book', [
+      async () => { await nav('Ideas & Research'); return { ok: at() === '/ideas' } },
+      async () => ({ ok: await inView('section[aria-labelledby="book-title"]'), at: '/ideas#book' }),
+    ])
+    await run('B-J3', 'Ideas → Scientific Atlas → Water Across Civilizations → onward world', [
+      async () => { await nav('Ideas & Research'); return { ok: at() === '/ideas' } },
+      async () => ({ ok: await inView('section[aria-labelledby="science-title"]'), at: '/ideas#science' }),
+      async () => ({ ok: await inView('section[aria-labelledby="water-title"]') && /Three regions\. Three approaches to water\./.test(await page.locator('section[aria-labelledby="water-title"]').textContent()), at: '/ideas#water' }),
+      async () => { await click('section[aria-labelledby="water-title"]', 'Living Sea'); return { ok: at() === '/worlds/living-sea' } },
+    ])
+    await run('B-J4', 'Discover → Ecosystem', [async () => { await nav('Ecosystem'); return { ok: at() === '/platforms' && /One architecture\. Four pillars\./.test(await page.locator('main').textContent()) } }])
+    await run('B-J5', 'Discover → Watch', [async () => { await click('main', 'Watch'); return { ok: at() === '/watch' && (await page.locator('section[aria-labelledby="watch-list-title"] article').count()) === 4 } }])
+    await run('B-J6', 'Discover → My Journey', [async () => { await nav('My Journey'); return { ok: at() === '/my-journey' && (await page.locator('main .face-v3-status[data-capability-state="unavailable"]').count()) >= 1 } }])
+    await run('B-J7', 'Platform return arrival: /go/<world> → threshold → back to discovery', [
+      async () => { await page.goto(BASE + '/go/living-forest?src=share', { waitUntil: 'networkidle' }); return { ok: at() === '/go/living-forest' } },
+      async () => { await click('main', 'All 15 Living Worlds').catch(async () => click('main', 'Explore all of AvatarK')); return { ok: at() === '/worlds' } },
+    ])
+    journeyLog.push({ id: 'B-J8', name: 'Face → permitted platform → return', width: w, kind: 'synthetic', ok: null, trail: ['no permitted outbound platform destination exists (K-XLINK: product and WorldK allowlists empty; DEP-B09/B10)', 'return leg executed actually as B-J7'] })
+    await ctx.close()
+  }
+}
+
 // SECTIONS widths are appended by later FINAL-02B assignments.
 
 await browser.close()
 const passed = results.filter((r) => r.ok).length
 console.log(`\nface-v3-f02b [${[...sections].join(',')}]: ${passed}/${results.length} passed`)
-if (OUT) writeFileSync(OUT, JSON.stringify({ base: BASE, sections: [...sections], passed, total: results.length, results }, null, 1))
+if (OUT) writeFileSync(OUT, JSON.stringify({ base: BASE, sections: [...sections], passed, total: results.length, results, journeys: journeyLog }, null, 1))
 process.exit(passed === results.length ? 0 : 1)
