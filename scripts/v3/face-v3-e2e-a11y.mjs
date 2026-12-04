@@ -150,7 +150,8 @@ if (MODE === 'default') {
     check('V3-I3', 'Ideas: three water domains and seven explorations, every one Planned Content', ['Afsluitdijk, Netherlands', 'Colorado River, United States', 'Kalpasar, India', 'The Future of Water', 'Collective Futures'].every((s) => main.includes(s)) && (main.match(/Planned Content/g) ?? []).length >= 10, {})
     const imgs = await page.locator('main img').count()
     const ph = await page.locator('figure.face-v3-asset--placeholder').count()
-    check('V3-A1', 'asset governance: no <img> rendered, three labelled placeholders (empty origin allowlist)', imgs === 0 && ph === 3 && (await page.locator('figcaption', { hasText: 'Illustrative placeholder image.' }).count()) === 3, { imgs, ph })
+    // FINAL-02B J11 (AC-J11-1): /ideas has four gated placements (3 Water + Engine W13); exact count kept.
+    check('V3-A1', 'asset governance: no <img> rendered, four labelled placeholders (empty origin allowlist)', imgs === 0 && ph === 4 && (await page.locator('figcaption', { hasText: 'Illustrative placeholder image.' }).count()) === 4, { imgs, ph })
     const pills = await page.locator('main .face-pill a').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), Math.round(a.getBoundingClientRect().height)]))
     check('V3-I4', 'connected-world links are same-origin world pages with 44 px targets', pills.length === 7 && pills.every(([h, ht]) => /^\/worlds\/living-[a-z]+$/.test(h) && ht >= 44), { pills })
     await page.goto(BASE + '/platforms', { waitUntil: 'load' })

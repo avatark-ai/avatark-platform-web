@@ -328,7 +328,8 @@ if (sections.has('a11y')) {
     check('F-A5', '/ideas: label dialog opens by keyboard and Escape restores focus to its trigger', open && back === 'What do these labels mean?', { open, back })
     // placeholder media fallback is labelled and not announced as an image
     const figs = await page.locator('main figure.face-v3-asset--placeholder').evaluateAll((fs) => fs.map((f) => ({ cap: f.querySelector('figcaption')?.textContent?.trim(), img: f.querySelectorAll('img').length, role: f.getAttribute('role') })))
-    check('F-A6', 'media fallback: every placeholder has a visible caption and no image element', figs.length === 3 && figs.every((f) => f.cap === 'Illustrative placeholder image.' && f.img === 0), { figs })
+    // FINAL-02B J11 (AC-J11-2): 3 Water + Engine W13 placements; exact count kept.
+    check('F-A6', 'media fallback: every placeholder has a visible caption and no image element', figs.length === 4 && figs.every((f) => f.cap === 'Illustrative placeholder image.' && f.img === 0), { figs })
     await ctx.close()
   }
   for (const w of [390, 1440]) {

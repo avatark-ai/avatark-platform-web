@@ -118,7 +118,13 @@ export async function ConsumerHomePage() {
             </div>
           </div>
           <ul role="list" className="face-v3-trio">
-            {trio.map((w) => <li key={w.code}><WorldCard world={w} placementId={placementFor(`PL-CARD-${w.code}`) ? `PL-CARD-${w.code}` : undefined} /></li>)}
+            {trio.map((w) => {
+              const cardPlacement = `PL-CARD-${w.code}`
+              const frame = placementFor(cardPlacement)
+                ? (art: React.ReactNode) => <AssetFrame presentation={presentPlacement(cardPlacement)} fallbackLabel={w.name}>{art}</AssetFrame>
+                : undefined
+              return <li key={w.code}><WorldCard world={w} frame={frame} /></li>
+            })}
           </ul>
           <div style={{ marginTop: 12 }}><LabelGuide /></div>
         </div>

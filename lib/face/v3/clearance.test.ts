@@ -132,9 +132,10 @@ test('CL-J11: every defined priority placement is wired through presentPlacement
   const home = readFileSync(join(root, 'components/face/home/ConsumerHomePage.tsx'), 'utf8')
   const ideas = readFileSync(join(root, 'app/(consumer)/ideas/page.tsx'), 'utf8')
   const card = readFileSync(join(root, 'components/face/worlds/WorldCard.tsx'), 'utf8')
-  assert.match(home, /placementId=\{placementFor\(`PL-CARD-\$\{w\.code\}`\) \? `PL-CARD-\$\{w\.code\}` : undefined\}/)
-  assert.match(card, /presentPlacement\(placementId\)/)
-  assert.doesNotMatch(card, /presentAsset\(/)
+  assert.match(home, /const cardPlacement = `PL-CARD-\$\{w\.code\}`/)
+  assert.match(home, /<AssetFrame presentation=\{presentPlacement\(cardPlacement\)\}/)
+  // WorldCard stays server-only markup: no gate bypass and no client import
+  assert.doesNotMatch(card, /presentAsset\(|^import[^\n]*(AssetFrame|clearance)|^'use client'/m)
   assert.match(ideas, /presentPlacement\('PL-IDEAS-ENGINE-W13'\)/)
   const kinds = new Set(MEDIA_PLACEMENTS.map((p) => p.placementId.replace(/-W\d+$|-\d+$/, '')))
   assert.deepEqual([...kinds].sort(), ['PL-ATLAS-WATER', 'PL-CARD', 'PL-HOME-HERO', 'PL-HOME-SPOTLIGHT', 'PL-IDEAS-ENGINE'])

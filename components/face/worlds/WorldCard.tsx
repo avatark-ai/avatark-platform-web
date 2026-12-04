@@ -3,22 +3,21 @@
 import Link from 'next/link'
 import type { WorldView } from '@/lib/face/registry/view'
 import { WorldArt } from './WorldArt'
-import { AssetFrame } from '../v3/AssetFrame'
-import { presentPlacement } from '@/lib/face/v3/clearance'
 
 export function AvailabilityBadge({ label, tone }: { label: string; tone: WorldView['availabilityTone'] }) {
   return <span className={`face-badge face-badge--${tone}`}>{label}</span>
 }
 
-// FINAL-02B J11: `placementId` puts the card's art behind the placement clearance gate (presentPlacement). Without a
-// full Face clearance (none exists; no origin is trusted) it stays the procedural art, labelled as a placeholder.
-export function WorldCard({ world, headingLevel = 3, tall = false, placementId }: { world: WorldView; headingLevel?: 2 | 3; tall?: boolean; placementId?: string }) {
+// FINAL-02B J11: `frame` lets a surface wrap the card art in its placement clearance gate (the home trio passes an
+// AssetFrame built from presentPlacement). WorldCard itself imports no client code, so pages that list cards without a
+// media placement (/worlds, /discover, related worlds) ship no extra JavaScript (C01-G budget, e2e F-1).
+export function WorldCard({ world, headingLevel = 3, tall = false, frame }: { world: WorldView; headingLevel?: 2 | 3; tall?: boolean; frame?: (art: React.ReactNode) => React.ReactNode }) {
   const H = headingLevel === 2 ? 'h2' : 'h3'
   const art = <WorldArt code={world.code} variant={tall ? 'tall' : undefined} showCode={false} />
   return (
     <article className="face-card">
       {/* VP01-C: the code is shown once, in the card foot (readable by assistive tech); the art is decorative. */}
-      {placementId ? <AssetFrame presentation={presentPlacement(placementId)} fallbackLabel={world.name}>{art}</AssetFrame> : art}
+      {frame ? frame(art) : art}
       <div className="face-card__body">
         <div className="face-card__meta">
           <AvailabilityBadge label={world.availabilityLabel} tone={world.availabilityTone} />
