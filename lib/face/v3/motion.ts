@@ -16,3 +16,18 @@ export function isMotionReduced(systemPrefersReduced: boolean, userChoice: strin
 export function nextChoice(current: string | null | undefined): UserMotionChoice {
   return current === 'off' ? 'on' : 'off'
 }
+
+/** Target interval of the hero motion layer (~30 fps). */
+export const MOTION_FRAME_MS = 1000 / 30
+
+/**
+ * AVK-FACE-V3-FINAL-02B J04 (OBS-KRM): how long to wait before requesting the next animation frame.
+ * Measured from the REAL paint start (performance.now() at callback entry), never from the rAF timestamp:
+ * Chromium may run a callback requested mid-frame within the current frame and pass that frame's begin time,
+ * up to one frame earlier than the request. Budgeting from it shortened every other wait (~40 requests/s).
+ * Measured from the real paint start, consecutive requests are at least MOTION_FRAME_MS apart (<= 30/s).
+ */
+export function motionFrameDelay(paintStartedAt: number, nowReal: number, frameMs: number = MOTION_FRAME_MS): number {
+  if (!Number.isFinite(paintStartedAt) || !Number.isFinite(nowReal)) return frameMs
+  return Math.min(frameMs, Math.max(0, frameMs - (nowReal - paintStartedAt)))
+}

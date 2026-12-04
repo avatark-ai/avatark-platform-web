@@ -20,12 +20,12 @@
 //   * size changes are observed on the element (ResizeObserver) and coalesced to one repaint per frame;
 //     an unchanged size (e.g. a mobile URL bar showing or hiding) does not reallocate the bitmaps.
 import { useEffect, useRef } from 'react'
-import { MOTION_ATTR, isMotionReduced } from '@/lib/face/v3/motion'
+import { MOTION_ATTR, MOTION_FRAME_MS, isMotionReduced, motionFrameDelay } from '@/lib/face/v3/motion'
 
 const STATIC_MAX_DPR = 1.5
 const MOTION_DPR = 1
 const MAX_PIXELS = 4_000_000
-const FRAME_MS = 1000 / 30
+const FRAME_MS = MOTION_FRAME_MS
 
 function densityFor(w: number, h: number, maxDpr: number): number {
   // Also cap the bitmap at ~4 MP (C02-9): an unusually tall element (e.g. a full-page capture) must not
@@ -130,6 +130,10 @@ export function ThresholdCanvas({ className }: { className?: string }) {
     let timer = 0
     const loop = (now: number) => {
       raf = 0
+      // FINAL-02B J04 (OBS-KRM): the budget runs from the REAL paint start. `now` is the frame's begin time,
+      // which can precede this callback (and even its request) by up to one frame; budgeting from it let the
+      // loop request ~40 frames/s instead of ~30 (FINAL-02B J03 report).
+      const paintStartedAt = performance.now()
       // Advance by real elapsed time (clamped) so drift speed is frame-rate independent.
       t += last ? Math.min(now - last, 100) / 1000 : 0
       last = now
@@ -137,7 +141,7 @@ export function ThresholdCanvas({ className }: { className?: string }) {
       timer = window.setTimeout(() => {
         timer = 0
         raf = requestAnimationFrame(loop)
-      }, Math.max(0, FRAME_MS - (performance.now() - now)))
+      }, motionFrameDelay(paintStartedAt, performance.now(), FRAME_MS))
     }
     const stop = () => {
       if (raf) cancelAnimationFrame(raf)
