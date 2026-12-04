@@ -1,0 +1,145 @@
+{
+ "source": "STUDIOK-FACE-FINAL-ASSET-01 v0.1.0 01-ASSET-ELIGIBILITY-MATRIX.json (zip sha256 recorded in FINAL-03 K13 evidence)",
+ "schema": "studiok.face-final-asset-01.matrix/v1",
+ "note": "Identifiers and measurements only (no media). Read-only copy for the Face gate conformance test (FINAL-03 K16).",
+ "livingForestCandidates": [
+  {
+   "candidateId": "LF-C1",
+   "assetVersionId": "74f73440-1420-4de6-af32-6fd45397b70a",
+   "binarySha256": "4c495982fb310c69254f8963aec96ef2d9728cb29360b242d135d7a36e5c4fe5",
+   "width": 1672,
+   "height": 941,
+   "dispositionFace": "RESTRICTED",
+   "renditions": [
+    {
+     "kind": "preview_thumbnail",
+     "width": 480,
+     "sha256": "9c0311d96f6003732c7e1bc5c9aa0fb7f75fc03b175295c5a9b03a2e25e71331"
+    }
+   ],
+   "c2paSignatureVerified": false
+  },
+  {
+   "candidateId": "LF-C2",
+   "assetVersionId": "f6fb2f30-0b28-4bf1-98ec-8db1a9153b88",
+   "binarySha256": "cece02d2f68b8a9fd3df5c90ac566ba81039c36f31a36520d74a2538ebf6f819",
+   "width": 1672,
+   "height": 941,
+   "dispositionFace": "RESTRICTED",
+   "renditions": [
+    {
+     "kind": "preview_thumbnail",
+     "width": 480,
+     "sha256": "29e09345e8944a30bc6f163610b101c710a1b3d41c6164da07412d1fefc7b138"
+    }
+   ],
+   "c2paSignatureVerified": false
+  },
+  {
+   "candidateId": "LF-C3",
+   "assetVersionId": "d60ad743-98a2-4b5a-b538-8e4d63e6741e",
+   "binarySha256": "f5829cb8e7aacf7543c32ff4db49a17a70046bacc734b65c2736f56c608fb31b",
+   "width": 1671,
+   "height": 941,
+   "dispositionFace": "RESTRICTED",
+   "renditions": [
+    {
+     "kind": "preview_thumbnail",
+     "width": 480,
+     "sha256": "5520b6a2b006e7aa8444444c420979266681a21ba47038cc899cd0ebde042365"
+    }
+   ],
+   "c2paSignatureVerified": false
+  },
+  {
+   "candidateId": "LF-C4",
+   "assetVersionId": "f349c8db-de74-4ab1-bc47-9a23ea346c84",
+   "binarySha256": "ec668bc0c19b7354b7d0065f199bbfb753b875394ed0adddf3a5ebb0bacbc748",
+   "width": 1918,
+   "height": 820,
+   "dispositionFace": "RESTRICTED",
+   "renditions": [
+    {
+     "kind": "preview_thumbnail",
+     "width": 480,
+     "sha256": "9b72dd40906f581307584c4f7161f2be9378856cd044b3c0435a1be320ee5de4"
+    }
+   ],
+   "c2paSignatureVerified": false
+  },
+  {
+   "candidateId": "LF-C5",
+   "assetVersionId": "272ce73e-ce15-41d6-8f55-b052b12eb095",
+   "binarySha256": "b67bd51051227c303094b1ac5f5c3c545dd887db0a890f942336b067a07f8115",
+   "width": 1672,
+   "height": 941,
+   "dispositionFace": "REJECTED",
+   "renditions": [
+    {
+     "kind": "preview_thumbnail",
+     "width": 480,
+     "sha256": "50aa1e7b35184372fe64639af342a3bedb3ba456f6a10eb956a4e32dd7377ba6"
+    }
+   ],
+   "c2paSignatureVerified": false
+  },
+  {
+   "candidateId": "LF-C6",
+   "assetVersionId": "e8b8427c-4821-4f01-b656-dcf1161a4f75",
+   "binarySha256": "97d5a99c9d6db1f70aa6852a2646409720886eab272486191bd3de3899c83d5f",
+   "width": 1672,
+   "height": 941,
+   "dispositionFace": "REJECTED",
+   "renditions": [
+    {
+     "kind": "preview_thumbnail",
+     "width": 480,
+     "sha256": "578a5c7d792ae12cfc80818759ef3290fc94c992327f18d91c8acfe4c4e2b857"
+    }
+   ],
+   "c2paSignatureVerified": false
+  }
+ ],
+ "otherWorlds": [
+  {
+   "requirementId": "AVK-FACE-REQ-W05",
+   "candidates": 3,
+   "assetVersions": 0
+  },
+  {
+   "requirementId": "AVK-FACE-REQ-W02",
+   "candidates": 0,
+   "assetVersions": 0
+  },
+  {
+   "requirementId": "AVK-FACE-REQ-W03",
+   "candidates": 1,
+   "assetVersions": 1
+  },
+  {
+   "requirementId": "AVK-FACE-REQ-W11",
+   "candidates": 0,
+   "assetVersions": 0
+  },
+  {
+   "requirementId": "AVK-FACE-REQ-W13",
+   "candidates": 0,
+   "assetVersions": 0
+  },
+  {
+   "requirementId": "AVK-FACE-REQ-WATER-001",
+   "candidates": 0,
+   "assetVersions": 0
+  },
+  {
+   "requirementId": "AVK-FACE-REQ-WATER-002",
+   "candidates": 0,
+   "assetVersions": 0
+  },
+  {
+   "requirementId": "AVK-FACE-REQ-WATER-003",
+   "candidates": 0,
+   "assetVersions": 0
+  }
+ ]
+}

@@ -56,12 +56,23 @@ export interface PlacementProjection extends Omit<VerifiedAssetProjection, 'rend
 export type ClearanceRefusal =
   | 'unknown-placement' | 'missing' | 'wrong-requirement' | 'base-gate' | 'no-clearance' | 'wrong-channel'
   | 'placement-not-cleared' | 'asset-version-mismatch' | 'digest-missing' | 'digest-altered' | 'revoked'
-  | 'wrong-use' | 'receipt-mismatch' | 'validity-invalid' | 'not-yet-valid' | 'expired'
+  | 'wrong-use' | 'receipt-mismatch' | 'validity-invalid' | 'not-yet-valid' | 'expired' | 'below-minimum-width'
 
 export type ClearanceDecision = { readonly ok: true } | { readonly ok: false; readonly reason: ClearanceRefusal }
 
 const SHA = /^[0-9a-f]{64}$/
 const no = (reason: ClearanceRefusal): ClearanceDecision => ({ ok: false, reason })
+
+/** Largest minimum rendition width over the placement's breakpoints (0 for an unknown placement). */
+export function requiredRenditionWidth(placementId: string): number {
+  const pl = placementFor(placementId)
+  return pl ? Math.max(...Object.values(pl.crops).map((c) => c.minRenditionWidth)) : 0
+}
+
+function maxRenditionWidth(p: PlacementProjection): number {
+  const ws = (p.renditions ?? []).map((r) => r?.width).filter((w): w is number => Number.isInteger(w))
+  return ws.length ? Math.max(...ws) : 0
+}
 
 export function evaluatePlacementClearance(
   placementId: string,
@@ -99,6 +110,11 @@ export function evaluatePlacementClearance(
     if (typeof recorded !== 'string' || !SHA.test(recorded)) return no('digest-missing')
     if (recorded !== sha) return no('digest-altered')
   }
+  // FINAL-03 K14 (ED-K14-1, strengthening only): the widest cleared rendition must reach the placement's largest
+  // minimum rendition width (mediaPlacement.ts, measured frames; the same minima StudioK FACE-FINAL-ASSET-01 S20
+  // measured candidates against). Necessary, not sufficient: crop fit also depends on the master's aspect, which
+  // StudioK checks before clearance. Without declared renditions the width is unknown, so the placement is refused.
+  if (maxRenditionWidth(p) < requiredRenditionWidth(placementId)) return no('below-minimum-width')
   return { ok: true }
 }
 

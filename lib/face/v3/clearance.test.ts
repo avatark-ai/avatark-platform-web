@@ -5,19 +5,20 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { evaluatePlacementClearance, FACE_CLEARANCE_CHANNEL, FACE_CLEARANCE_USE, presentPlacement, REVOKED_ASSET_VERSIONS, REVOKED_RECEIPT_IDS, type PlacementProjection } from './clearance.ts'
+import { evaluatePlacementClearance, FACE_CLEARANCE_CHANNEL, FACE_CLEARANCE_USE, presentPlacement, requiredRenditionWidth, REVOKED_ASSET_VERSIONS, REVOKED_RECEIPT_IDS, type PlacementProjection } from './clearance.ts'
 import { MEDIA_PLACEMENTS, placementFor } from './mediaPlacement.ts'
 import { TRUSTED_MEDIA_ORIGINS } from './assets.ts'
 
 const O = 'https://media.example.test'
-const D1 = 'a'.repeat(64); const D2 = 'b'.repeat(64); const D3 = 'c'.repeat(64)
+const D1 = 'a'.repeat(64); const D2 = 'b'.repeat(64); const D3 = 'c'.repeat(64); const D4 = 'd'.repeat(64)
 const good = (): PlacementProjection => ({
   requirementId: 'AVK-FACE-REQ-W01', assetVersionId: 'AV-1', clearanceReceiptId: 'CR-1',
   clearanceReceiptVerified: true, publicWebApproved: true, publicationVerified: true, revoked: false,
   mediaUrl: `${O}/w01.jpg`, mediaSha256: D1, altText: 'Forest at dawn',
-  renditions: [{ width: 780, url: `${O}/w01-780.jpg`, sha256: D2 }, { width: 1560, url: `${O}/w01-1560.jpg`, sha256: D3 }],
+  // FINAL-03 K14: a 2880 rendition added so the synthetic hero meets the placement minimum (ED-K14-1).
+  renditions: [{ width: 780, url: `${O}/w01-780.jpg`, sha256: D2 }, { width: 1560, url: `${O}/w01-1560.jpg`, sha256: D3 }, { width: 2880, url: `${O}/w01-2880.jpg`, sha256: D4 }],
   clearance: { channel: FACE_CLEARANCE_CHANNEL, use: 'consumer', receiptId: 'CR-1', validity: { notBefore: '2026-01-01T00:00:00Z', notAfter: '2027-01-01T00:00:00Z' }, placementIds: ['PL-HOME-HERO-W01'], assetVersionId: 'AV-1',
-    renditionDigests: { [`${O}/w01.jpg`]: D1, [`${O}/w01-780.jpg`]: D2, [`${O}/w01-1560.jpg`]: D3 } },
+    renditionDigests: { [`${O}/w01.jpg`]: D1, [`${O}/w01-780.jpg`]: D2, [`${O}/w01-1560.jpg`]: D3, [`${O}/w01-2880.jpg`]: D4 } },
 })
 const AT = Date.parse('2026-12-04T00:00:00Z') // fixed evaluation time inside the synthetic window
 const why = (p: PlacementProjection | null, pl = 'PL-HOME-HERO-W01', origins = [O], rev: string[] = [], opts: { at?: number; revokedReceipts?: string[] } = {}) => {
@@ -172,4 +173,43 @@ test('CL-J12: media security matrix (missing approval, wrong channel/placement/v
   }
   // The synthetic receipt passes only with the synthetic test origin; with this build's real allowlist it never renders.
   assert.equal(presentPlacement('PL-HOME-HERO-W01', g, TRUSTED_MEDIA_ORIGINS, AT).kind, 'placeholder')
+})
+
+test('CL-K14: the widest cleared rendition must reach the placement minimum (hero 2880, cards/Water/spotlight-desktop 1280, Engine/spotlight-tablet 1536)', () => {
+  assert.equal(requiredRenditionWidth('PL-HOME-HERO-W01'), 2880)
+  assert.equal(requiredRenditionWidth('PL-CARD-W02'), 1280)
+  assert.equal(requiredRenditionWidth('PL-IDEAS-ENGINE-W13'), 1536)
+  assert.equal(requiredRenditionWidth('PL-HOME-SPOTLIGHT-W05'), 1536)
+  assert.equal(requiredRenditionWidth('PL-ATLAS-WATER-003'), 1280)
+  const g = good(); const r = g.renditions!
+  assert.equal(why({ ...g, renditions: [r[0]!, r[1]!] }), 'below-minimum-width') // 1560 < 2880, everything else valid
+  assert.equal(why({ ...g, renditions: undefined }), 'below-minimum-width') // width unknown: refused
+  assert.equal(why({ ...g, renditions: [{ ...r[2]!, width: 2879 }] }), 'below-minimum-width')
+  assert.equal(why({ ...g, renditions: [r[2]!] }), 'ok')
+})
+
+test('CL-K16: the actual StudioK FACE-FINAL-ASSET-01 records (0 eligible) are refused for every placement, with the reason that blocks them', () => {
+  const h = JSON.parse(readFileSync(join(process.cwd(), 'lib/face/v3/fixtures/studiok-face-final-asset-01.json'), 'utf8'))
+  assert.equal(h.livingForestCandidates.length, 6)
+  assert.deepEqual(h.livingForestCandidates.map((c: { dispositionFace: string }) => c.dispositionFace), ['RESTRICTED', 'RESTRICTED', 'RESTRICTED', 'RESTRICTED', 'REJECTED', 'REJECTED'])
+  for (const c of h.livingForestCandidates) {
+    // As handed off: a registered AssetVersion with no receipt, no publication, no Face rendition, no trusted origin.
+    const asIs: PlacementProjection = { requirementId: 'AVK-FACE-REQ-W01', assetVersionId: c.assetVersionId, clearanceReceiptVerified: false, publicWebApproved: false, publicationVerified: false, revoked: false, altText: c.candidateId }
+    for (const pl of MEDIA_PLACEMENTS) {
+      assert.notEqual(why(asIs, pl.placementId, [...TRUSTED_MEDIA_ORIGINS]), 'ok')
+      assert.equal(presentPlacement(pl.placementId, asIs, TRUSTED_MEDIA_ORIGINS, AT).kind, 'placeholder')
+    }
+    assert.equal(why(asIs, 'PL-HOME-HERO-W01'), 'base-gate')
+    // Even granting every authority that does not exist (trusted signer, receipt, publication, origin), the receipt-v1
+    // channels cannot name Face, and the masters (1672 / 1671 / 1918 wide) are below the hero minimum.
+    const granted = (channel: string): PlacementProjection => ({ ...good(), assetVersionId: c.assetVersionId, mediaSha256: c.binarySha256,
+      renditions: [{ width: c.width, url: `${O}/m.png`, sha256: c.binarySha256 }],
+      clearance: { ...good().clearance!, channel, assetVersionId: c.assetVersionId, renditionDigests: { [`${O}/w01.jpg`]: c.binarySha256, [`${O}/m.png`]: c.binarySha256 } } })
+    for (const ch of ['WorldK', 'CinemaK', 'StreamK']) assert.equal(why(granted(ch)), 'wrong-channel', `${c.candidateId} ${ch}`)
+    assert.equal(why(granted(FACE_CLEARANCE_CHANNEL)), 'below-minimum-width', c.candidateId)
+    // the 480 px Asset Library thumbnail is not a Face rendition either
+    assert.ok(c.renditions.every((r: { width: number }) => r.width < 780))
+  }
+  // other worlds: no AssetVersion exists except the W03 reference (registered under W01, not a W03 asset)
+  assert.deepEqual(h.otherWorlds.filter((o: { assetVersions: number }) => o.assetVersions > 0).map((o: { requirementId: string }) => o.requirementId), ['AVK-FACE-REQ-W03'])
 })
