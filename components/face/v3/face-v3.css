@@ -137,3 +137,12 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
   .face .face-spotlight > .face-v3-asset > .face-art { aspect-ratio: auto; height: 100%; min-height: 18rem; }
 }
 .face .face-spotlight > .face-v3-asset > .face-v3-asset__caption { padding: 8px 16px 12px; }
+
+/* AVK-FACE-V3-FINAL-02B J08 (demonstrated, 390 px, maximum scroll): the fixed mobile bottom bar (64 px + 1 px border)
+   covered the footer's last line ("Public access is not yet available.", top 792 vs bar top 779). .face-main reserved
+   space for the bar, but the footer renders after main with only 32 px of bottom padding. The footer now reserves the
+   bar height as well. (The bar appearing mid-page in full-page captures is a capture artifact: Chromium paints a fixed
+   element at its first-viewport position; it never covered content in the live viewport except this footer line.) */
+@media (max-width: 767px) {
+  .face .face-footer { padding-bottom: calc(var(--face-bottom-bar-h, 64px) + 1px + 32px); }
+}
