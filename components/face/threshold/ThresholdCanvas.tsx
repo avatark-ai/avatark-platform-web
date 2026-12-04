@@ -128,20 +128,22 @@ export function ThresholdCanvas({ className }: { className?: string }) {
     // budget with a timer, then ask for the next animation frame. (A loop that requested every vsync and
     // skipped half still made the browser produce and composite a frame each time -- VP01-D profile.)
     let timer = 0
+    let requestedAt = -Infinity // real time the pending loop frame was requested
     const loop = (now: number) => {
       raf = 0
-      // FINAL-02B J04 (OBS-KRM): the budget runs from the REAL paint start. `now` is the frame's begin time,
-      // which can precede this callback (and even its request) by up to one frame; budgeting from it let the
-      // loop request ~40 frames/s instead of ~30 (FINAL-02B J03 report).
-      const paintStartedAt = performance.now()
+      // FINAL-02B J04 (OBS-KRM): `now` is the frame's begin time, which can precede even this frame's request
+      // by up to one frame; the budget is anchored at the later of the two (motionFrameDelay), so a stale
+      // timestamp no longer shortens the wait (~40 requests/s before; FINAL-02B J03 report).
+      const anchorRequestedAt = requestedAt
       // Advance by real elapsed time (clamped) so drift speed is frame-rate independent.
       t += last ? Math.min(now - last, 100) / 1000 : 0
       last = now
       paintMotion(mctx, w, h, t)
       timer = window.setTimeout(() => {
         timer = 0
+        requestedAt = performance.now()
         raf = requestAnimationFrame(loop)
-      }, motionFrameDelay(paintStartedAt, performance.now(), FRAME_MS))
+      }, motionFrameDelay(now, anchorRequestedAt, performance.now(), FRAME_MS))
     }
     const stop = () => {
       if (raf) cancelAnimationFrame(raf)
@@ -152,6 +154,7 @@ export function ThresholdCanvas({ className }: { className?: string }) {
     }
     const start = () => {
       if (raf || timer || !ready || reduced() || !visible || document.hidden) return
+      requestedAt = performance.now()
       raf = requestAnimationFrame(loop)
     }
     const repaint = (force: boolean) => {

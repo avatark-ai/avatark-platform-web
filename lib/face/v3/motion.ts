@@ -22,12 +22,15 @@ export const MOTION_FRAME_MS = 1000 / 30
 
 /**
  * AVK-FACE-V3-FINAL-02B J04 (OBS-KRM): how long to wait before requesting the next animation frame.
- * Measured from the REAL paint start (performance.now() at callback entry), never from the rAF timestamp:
- * Chromium may run a callback requested mid-frame within the current frame and pass that frame's begin time,
- * up to one frame earlier than the request. Budgeting from it shortened every other wait (~40 requests/s).
- * Measured from the real paint start, consecutive requests are at least MOTION_FRAME_MS apart (<= 30/s).
+ * Chromium may run a callback requested mid-frame within the current frame and pass that frame's BEGIN time,
+ * which can precede the request itself by up to one frame. Budgeting from that stale timestamp cut every other
+ * wait short (~40 requests/s instead of ~30). The budget is therefore anchored at the LATER of the frame
+ * timestamp and the moment the frame was requested: a stale timestamp can no longer shorten the wait, while a
+ * normal (vsync-aligned) timestamp keeps the original ~30 fps cadence. (Anchoring at the callback's own start
+ * instead -- iteration 1, cacea19 -- made requests just miss the next vsync and dropped the cadence to ~22 fps.)
  */
-export function motionFrameDelay(paintStartedAt: number, nowReal: number, frameMs: number = MOTION_FRAME_MS): number {
-  if (!Number.isFinite(paintStartedAt) || !Number.isFinite(nowReal)) return frameMs
-  return Math.min(frameMs, Math.max(0, frameMs - (nowReal - paintStartedAt)))
+export function motionFrameDelay(frameTimestamp: number, requestedAt: number, nowReal: number, frameMs: number = MOTION_FRAME_MS): number {
+  const anchor = Math.max(Number.isFinite(frameTimestamp) ? frameTimestamp : -Infinity, Number.isFinite(requestedAt) ? requestedAt : -Infinity)
+  if (!Number.isFinite(anchor) || !Number.isFinite(nowReal)) return frameMs
+  return Math.min(frameMs, Math.max(0, frameMs - (nowReal - anchor)))
 }
