@@ -90,7 +90,8 @@ check('H-6a', 'book: frozen title + "Manuscript In Development" + source notice;
 check('H-6b', 'Living Engine: five stages, Execution and Independent Evaluation inactive, no residuals', (ideas.match(/Inactive\./g) ?? []).length === 2 && !/0\.000|residual/i.test(ideas))
 check('H-6c', 'Water Across Civilizations: three domains with classifications, all Planned Content', ['Afsluitdijk, Netherlands', 'Colorado River, United States', 'Kalpasar, India', 'Proposed Infrastructure'].every((t) => ideas.includes(t)))
 check('H-6d', 'seven Applied Explorations by frozen title', ['The Future of Water', 'Energy Beneath Our Feet', 'The Living Dairy', 'The Physics of Music', 'The Cost of an Answer', 'Human Becoming', 'Collective Futures'].every((t) => ideas.includes(t)))
-check('H-6e', 'every image surface is a labelled placeholder (no cleared StudioK asset); no <img>', (ideas.match(/Illustrative placeholder/g) ?? []).length === 3 && !/<img\b/.test(pages['/ideas'].html))
+// FINAL-02B J11 (AC-J11-3): /ideas has four gated placements (3 Water + Engine W13); exact count kept.
+check('H-6e', 'every image surface is a labelled placeholder (no cleared StudioK asset); no <img>', (ideas.match(/Illustrative placeholder/g) ?? []).length === 4 && !/<img\b/.test(pages['/ideas'].html))
 check('H-6f', 'Colorado River links to Living Frontier (resolved by slug, not G05 number)', hrefs(pages['/ideas'].html).includes('/worlds/living-frontier'))
 
 // H-7 Ecosystem + My Journey
