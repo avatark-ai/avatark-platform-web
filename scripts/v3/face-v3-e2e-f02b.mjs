@@ -1,6 +1,6 @@
 // AVK-FACE-V3-FINAL-02B: browser qualification for J05-J22 (complements f02a and the V3 suites; replaces nothing).
 //   FACE_E2E_MODULES=/path/node_modules node scripts/v3/face-v3-e2e-f02b.mjs <base> [out.json] [sections]
-// sections: editorial,status,visual,media,watch,transitions,passport,widths (default all). Loopback consumer build only.
+// sections: editorial,status,visual,media,transitions,watch,worldk,identity,widths (default all). Loopback consumer build only.
 // Check ids use the B- prefix (FINAL-02B) so they cannot collide with f02a (F-) or decision ids. Automated evidence only.
 import { createRequire } from 'node:module'
 import { writeFileSync } from 'node:fs'
@@ -12,7 +12,7 @@ const req = createRequire(join(MODULES, 'noop.js'))
 const { chromium } = req('playwright')
 const [BASE, OUT, SEC] = process.argv.slice(2)
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(BASE ?? '')) { console.error('loopback base required'); process.exit(2) }
-const sections = new Set((SEC || 'editorial,status,visual,media,transitions,watch,passport,widths').split(','))
+const sections = new Set((SEC || 'editorial,status,visual,media,transitions,watch,worldk,identity,widths').split(','))
 const results = []
 const check = (id, name, ok, detail = {}) => { results.push({ id, name, ok: Boolean(ok), detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}  ${name}${ok ? '' : '  -> ' + JSON.stringify(detail).slice(0, 600)}`) }
 const browser = await chromium.launch()
@@ -183,7 +183,60 @@ if (sections.has('watch')) {
   }
 }
 
-// SECTIONS passport, widths are appended by later FINAL-02B assignments.
+// ---------- J17: WorldK destination reconciliation (read-only; no entry activated) ----------
+// Expected labels come from the J17 reconciliation with WorldK's portal registry (PREVIEW -> Protected Preview,
+// COMING_SOON -> Planned Content); evidence/J17-worldk-reconciliation.json.
+const WORLD_SLUGS = ['living-forest', 'living-vrindavan', 'living-sea', 'living-stillness', 'living-symphony', 'living-stage', 'living-forge', 'living-frontier', 'living-orchestra', 'living-oasis', 'living-civilization', 'living-kinship', 'living-engine', 'living-way', 'living-sun']
+const PREVIEW = new Set(['living-forest', 'living-sea'])
+if (sections.has('worldk')) {
+  const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 } })
+  const bad = []
+  for (const slug of WORLD_SLUGS) {
+    const res = await page.goto(`${BASE}/worlds/${slug}`, { waitUntil: 'domcontentloaded' })
+    const r = await page.evaluate(() => ({ badge: document.querySelector('main .face-badge')?.textContent.trim(), off: [...document.querySelectorAll('main a[href]')].map((a) => a.href).filter((h) => new URL(h).origin !== location.origin), entry: [...document.querySelectorAll('main a[href]')].map((a) => a.getAttribute('href')).filter((h) => /\/(enter|arrival|living-worlds)\b/.test(h)) }))
+    const want = PREVIEW.has(slug) ? 'Protected Preview' : 'Planned Content'
+    if (res.status() !== 200 || r.badge !== want || r.off.length || r.entry.length) bad.push({ slug, status: res.status(), ...r, want })
+  }
+  check('B-K1', 'known slugs: all 15 world pages 200 with the availability WorldK reconciles to, no WorldK or off-origin link, no entry control', bad.length === 0, { bad })
+  const denied = []
+  for (const u of ['/worlds/living-nowhere', '/worlds/LIVING-FOREST', '/worlds/living-forest/enter', '/worlds/living-forest/arrival/golden-river-valley', '/worlds/living-sea/threshold', '/living-worlds/living-forest', '/enter/living-forest']) {
+    const res = await page.goto(BASE + u, { waitUntil: 'domcontentloaded' })
+    if (res.status() !== 404 || new URL(page.url()).origin !== new URL(BASE).origin) denied.push({ u, status: res.status(), at: page.url() })
+  }
+  check('B-K2', 'unknown, case-variant and unauthorized entry paths (enter, arrival, WorldK gateway) are 404 on origin', denied.length === 0, { denied })
+  await page.goto(`${BASE}/worlds/living-forest?enter=1&token=x&returnTo=https%3A%2F%2Fevil.test`, { waitUntil: 'domcontentloaded' })
+  const u = new URL(page.url())
+  check('B-K3', 'entry/return parameters on a world page are dropped by a same-origin canonical redirect', u.origin === new URL(BASE).origin && u.pathname === '/worlds/living-forest' && u.search === '', { at: page.url() })
+  await page.goto(`${BASE}/worlds/living-forest/threshold`, { waitUntil: 'networkidle' })
+  const t = await page.evaluate(() => ({ text: document.querySelector('main')?.textContent.replace(/\s+/g, ' ') ?? '', back: [...document.querySelectorAll('main a[href]')].map((a) => a.getAttribute('href')) }))
+  check('B-K4', 'threshold: discovery only, entry stated as not open, and a same-origin way back to discovery', /not open to visitors yet/i.test(t.text) && t.back.some((h) => h === '/worlds' || h === '/worlds/living-forest') && t.back.every((h) => h.startsWith('/') || h.startsWith('#')), { back: t.back })
+  await ctx.close()
+}
+
+// ---------- J18/J20: identity compatibility and cross-platform security (anonymous build; synthetic personas are unit-tested) ----------
+if (sections.has('identity')) {
+  const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 } })
+  const reqs = []; const setCookies = []
+  page.on('request', (r) => reqs.push(r.url()))
+  page.on('response', async (r) => { const sc = (await r.allHeaders())['set-cookie']; if (sc) setCookies.push({ url: r.url(), sc: sc.replace(/=[^;]*;/, '=<v>;') }) })
+  for (const r of ROUTES) await page.goto(BASE + r, { waitUntil: 'networkidle' })
+  const store = await page.evaluate(() => ({ ls: localStorage.length, ss: sessionStorage.length, cookie: document.cookie }))
+  check('B-I1', `anonymous journey over ${ROUTES.length} routes: no cookie set, no localStorage/sessionStorage, nothing persisted`, setCookies.length === 0 && store.ls === 0 && store.ss === 0 && store.cookie === '', { setCookies, store })
+  const offReq = reqs.filter((u) => new URL(u).origin !== new URL(BASE).origin)
+  const credReq = reqs.filter((u) => CRED.test(u) || /manuscript|chapter-text|passport-summary/i.test(u))
+  check('B-I2', 'no request leaves origin; no request URL carries a token, code, session, manuscript or passport payload', offReq.length === 0 && credReq.length === 0, { offReq: offReq.slice(0, 5), credReq: credReq.slice(0, 5) })
+  await page.goto(BASE + '/my-journey', { waitUntil: 'networkidle' })
+  const mj = await page.evaluate(() => ({ forms: document.querySelectorAll('main form, main input[type=password], main input[type=email]').length, status: [...document.querySelectorAll('main .face-v3-status')].map((e) => e.dataset.capabilityState) }))
+  check('B-I3', 'My Journey (anonymous): no sign-in form or credential field; sign-in shown as an unavailable status (no competing provider in Face)', mj.forms === 0 && mj.status.includes('unavailable'), mj)
+  const probe = async (path) => { const r = await page.request.get(BASE + path, { maxRedirects: 0 }); return { status: r.status(), location: r.headers()['location'] ?? null, setCookie: r.headers()['set-cookie'] ?? null } }
+  const start = await probe('/auth/broker/start?next=https%3A%2F%2Fevil.test')
+  const cb = await probe('/auth/broker/callback?code=c0de&state=s')
+  const legacy = [await probe('/auth/sign-in'), await probe('/auth/callback')]
+  check('B-I4', 'broker closed: start answers 503 with no cookie and ignores next; callback only clears the transaction cookie and returns home; Platform sign-in routes not re-exposed', start.status === 503 && !start.setCookie && cb.status === 303 && new URL(cb.location, BASE).origin === new URL(BASE).origin && new URL(cb.location, BASE).pathname === '/' && /Max-Age=0/.test(cb.setCookie ?? '') && legacy.every((x) => x.status === 404), { start, cb, legacy })
+  await ctx.close()
+}
+
+// SECTIONS widths are appended by later FINAL-02B assignments.
 
 await browser.close()
 const passed = results.filter((r) => r.ok).length
