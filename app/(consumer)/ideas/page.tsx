@@ -11,6 +11,7 @@ import { PLANNED_CONTENT } from '@/lib/book/availabilityLabels'
 import { presentPlacement } from '@/lib/face/v3/clearance'
 import { UnavailableState } from '@/components/face/v3/BoundaryStates'
 import { AssetFrame } from '@/components/face/v3/AssetFrame'
+import { WorldArt } from '@/components/face/worlds/WorldArt'
 import { LabelGuide } from '@/components/face/v3/LabelGuide'
 
 // AVK-FACE-V3-ENG-01 (V10): Ideas & Research. A READ-ONLY presentation seam for G-BOOK (Session B) and
@@ -126,14 +127,20 @@ export default function IdeasPage() {
         <div className="face-container" style={{ display: 'grid', gap: 16 }}>
           <p className="face-v3-kicker">Computational Laboratory · Principal Scientific &amp; Industrial Demonstrator</p>
           <h2 id="engine-title" className="face-h2">{engine.name}</h2>
-          <ol className="face-v3-stages" aria-label={`${engine.name} stages`}>
-            {ENGINE_STAGES.map((s) => (
-              <li key={s.n} className={`face-v3-stage${s.n >= 4 ? ' face-v3-stage--inactive' : ''}`}>
-                <span className="face-v3-stage__n" aria-hidden="true">{s.n}</span>
-                <span><strong>{s.name}</strong><br /><span className="face-v3-item__meta">{s.state}</span></span>
-              </li>
-            ))}
-          </ol>
+          {/* FINAL-02B J11: the Engine media slot (P1) renders only through the placement clearance gate. */}
+          <div className="face-v3-engine">
+            <AssetFrame presentation={presentPlacement('PL-IDEAS-ENGINE-W13')} fallbackLabel={engine.name}>
+              <WorldArt code={engine.code} showCode={false} />
+            </AssetFrame>
+            <ol className="face-v3-stages" aria-label={`${engine.name} stages`}>
+              {ENGINE_STAGES.map((s) => (
+                <li key={s.n} className={`face-v3-stage${s.n >= 4 ? ' face-v3-stage--inactive' : ''}`}>
+                  <span className="face-v3-stage__n" aria-hidden="true">{s.n}</span>
+                  <span><strong>{s.name}</strong><br /><span className="face-v3-item__meta">{s.state}</span></span>
+                </li>
+              ))}
+            </ol>
+          </div>
           <div><Link className="face-btn face-btn--ghost" href={`/worlds/${engine.slug}`}>Explore {engine.name}</Link></div>
         </div>
       </section>

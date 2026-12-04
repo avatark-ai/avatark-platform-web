@@ -146,3 +146,11 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 @media (max-width: 767px) {
   .face .face-footer { padding-bottom: calc(var(--face-bottom-bar-h, 64px) + 1px + 32px); }
 }
+
+/* AVK-FACE-V3-FINAL-02B J11: P1 placements wired through the clearance gate.
+   Featured cards: the placeholder caption aligns with the card body. Engine: the media slot sits beside the stages
+   from 900 px; stacked on smaller screens. */
+.face .face-card > .face-v3-asset { gap: 0; }
+.face .face-card > .face-v3-asset > .face-v3-asset__caption { padding: 8px 20px 0; }
+.face .face-v3-engine { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 900px) { .face .face-v3-engine { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; } }

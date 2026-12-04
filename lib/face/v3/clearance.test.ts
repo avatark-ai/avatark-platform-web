@@ -126,3 +126,16 @@ test('CL-J10-4: validity window: not yet valid, expired (boundary exclusive), ma
   // presentPlacement honours the same window: an expired clearance degrades to the labelled placeholder
   assert.equal(presentPlacement('PL-HOME-HERO-W01', good(), [O], Date.parse('2027-06-01T00:00:00Z')).kind, 'placeholder')
 })
+
+test('CL-J11: every defined priority placement is wired through presentPlacement on its surface (none defined but unrendered)', () => {
+  const root = process.cwd()
+  const home = readFileSync(join(root, 'components/face/home/ConsumerHomePage.tsx'), 'utf8')
+  const ideas = readFileSync(join(root, 'app/(consumer)/ideas/page.tsx'), 'utf8')
+  const card = readFileSync(join(root, 'components/face/worlds/WorldCard.tsx'), 'utf8')
+  assert.match(home, /placementId=\{placementFor\(`PL-CARD-\$\{w\.code\}`\) \? `PL-CARD-\$\{w\.code\}` : undefined\}/)
+  assert.match(card, /presentPlacement\(placementId\)/)
+  assert.doesNotMatch(card, /presentAsset\(/)
+  assert.match(ideas, /presentPlacement\('PL-IDEAS-ENGINE-W13'\)/)
+  const kinds = new Set(MEDIA_PLACEMENTS.map((p) => p.placementId.replace(/-W\d+$|-\d+$/, '')))
+  assert.deepEqual([...kinds].sort(), ['PL-ATLAS-WATER', 'PL-CARD', 'PL-HOME-HERO', 'PL-HOME-SPOTLIGHT', 'PL-IDEAS-ENGINE'])
+})
