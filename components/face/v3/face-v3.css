@@ -117,3 +117,10 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 .face .face-v3-destination { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 16px; border: 1px solid var(--face-line-strong); border-radius: 12px; background: var(--face-glass); min-width: 0; }
 .face .face-v3-destination__name { font-weight: 600; color: var(--face-ivory); overflow-wrap: anywhere; }
 .face .face-v3-book-subtitle { font-style: italic; }
+
+/* AVK-FACE-V3-FINAL-02B J07 (OD-J08): informational capability status. Text, not a control: no border box, no
+   pointer affordance, no not-allowed cursor; a small ring marks it as status rather than an action. */
+.face .face-v3-status { display: inline-flex; align-items: center; gap: 10px; margin: 0; min-height: 44px; color: var(--face-ivory); opacity: 0.86; font-size: 0.95rem; line-height: 1.4; cursor: default; }
+.face .face-v3-status__mark { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; }
+.face .face-v3-status--planned .face-v3-status__mark { color: var(--face-amber); }
+.face .face-v3-status--restricted .face-v3-status__mark, .face .face-v3-status--unavailable .face-v3-status__mark { border-style: dashed; }

@@ -2,6 +2,7 @@
 //   A. Continue My Journey   B. My Places   C. My Memories & Discoveries   D. Discover Next
 // Server component; no client state and no browser storage of any kind.
 import Link from 'next/link'
+import { StatusNote } from '@/components/face/v3/StatusNote'
 import type { PassportView } from '@/lib/face/passport/model'
 import { worldByCode } from '@/lib/face/registry/catalogue'
 import { worldView } from '@/lib/face/registry/view'
@@ -30,7 +31,7 @@ function SignInAction({ signInHref }: { signInHref: string | null }) {
   return signInHref ? (
     <a className="face-btn face-btn--primary" href={signInHref}>Sign in with AvatarK Identity</a>
   ) : (
-    <span className="face-btn" aria-disabled="true">Sign-in is not available in this build</span>
+    <StatusNote state="unavailable">Sign-in is not available in this build</StatusNote>
   )
 }
 

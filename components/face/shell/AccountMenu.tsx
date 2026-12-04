@@ -3,6 +3,7 @@
 // AVK-FACE-V2-C02-3: account entry point (disclosure pattern). Escape closes and returns focus to the
 // button; an outside click closes. No form, no credentials: sign-in is handed to AvatarK Identity.
 import { useEffect, useId, useRef, useState } from 'react'
+import { StatusNote } from '@/components/face/v3/StatusNote'
 import { usePathname } from 'next/navigation'
 import { FUTURE_ACCOUNT_SECTIONS, type ShellAccount } from '@/lib/face/identity/shellAccount'
 import { IconExternal, IconUser } from '../icons'
@@ -82,7 +83,7 @@ export function AccountMenu({ account }: { account: ShellAccount }) {
                   Continue to AvatarK Identity
                 </a>
               ) : (
-                <span className="face-btn" aria-disabled="true">Sign-in is not available in this build</span>
+                <StatusNote state="unavailable">Sign-in is not available in this build</StatusNote>
               )}
             </div>
           </>

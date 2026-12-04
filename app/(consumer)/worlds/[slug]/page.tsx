@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { StatusNote } from '@/components/face/v3/StatusNote'
+import { worldEntryState } from '@/lib/face/v3/capabilityStatus'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { guardConsumerSegment } from '@/lib/release/guards'
@@ -122,7 +124,7 @@ export default async function WorldDetailPage({ params }: Params) {
             {v.launchable && v.enterHref ? (
               <a className="face-btn face-btn--primary" href={v.enterHref} rel="noopener">Enter {world.name}</a>
             ) : (
-              <span className="face-btn" aria-disabled="true">{faceCopy.notOpenAction}</span>
+              <StatusNote state={worldEntryState(v.availabilityLabel)}>{faceCopy.notOpenAction}</StatusNote>
             )}
             {THRESHOLD_WORLD_SLUGS.includes(world.slug) ? (
               <Link className="face-btn face-btn--ghost" href={`/worlds/${world.slug}/threshold`}>Step to the threshold</Link>
