@@ -12,7 +12,7 @@ const req = createRequire(join(MODULES, 'noop.js'))
 const { chromium } = req('playwright')
 const [BASE, OUT, SEC] = process.argv.slice(2)
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(BASE ?? '')) { console.error('loopback base required'); process.exit(2) }
-const sections = new Set((SEC || 'editorial,status,visual,media,watch,transitions,passport,widths').split(','))
+const sections = new Set((SEC || 'editorial,status,visual,media,transitions,watch,passport,widths').split(','))
 const results = []
 const check = (id, name, ok, detail = {}) => { results.push({ id, name, ok: Boolean(ok), detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}  ${name}${ok ? '' : '  -> ' + JSON.stringify(detail).slice(0, 600)}`) }
 const browser = await chromium.launch()
@@ -134,7 +134,56 @@ if (sections.has('media')) {
   }
 }
 
-// SECTIONS watch, transitions, passport, widths are appended by later FINAL-02B assignments.
+// ---------- J15: cinematic transition compatibility (K-XLINK: no outbound product link is activated) ----------
+const CRED = /[?&#](token|access_token|id_token|refresh_token|code|session|sid|key|apikey|password|secret|auth)=/i
+const ROUTES = ['/', '/worlds', '/worlds/living-forest', '/worlds/living-forest/threshold', '/worlds/living-symphony', '/ideas', '/platforms', '/my-journey', '/watch', '/discover']
+if (sections.has('transitions')) {
+  const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 } })
+  const off = []; const cred = []
+  for (const r of ROUTES) {
+    const res = await page.goto(BASE + r, { waitUntil: 'networkidle' })
+    const inv = await page.evaluate(() => [...document.querySelectorAll('a[href], form[action], iframe[src], video, audio, source[src]')].map((e) => e.getAttribute('href') ?? e.getAttribute('action') ?? e.getAttribute('src') ?? e.tagName))
+    for (const h of inv) { const u = new URL(h, BASE + r); if (u.origin !== new URL(BASE).origin) off.push({ r, h }); if (CRED.test(h)) cred.push({ r, h }) }
+    if (res.status() !== 200) off.push({ r, status: res.status() })
+  }
+  check('B-T1', `outbound inventory over ${ROUTES.length} routes: no CinemaK, StreamK, WorldK or other off-origin link, form, frame or media source`, off.length === 0, { off })
+  check('B-T2', 'no URL on any visited route carries a credential, token, code or session parameter', cred.length === 0, { cred })
+  // inbound: a visitor returning from CinemaK/StreamK (or any referrer) with hostile parameters
+  const hostile = '?src=cinemak&c=lf-premiere&returnTo=https%3A%2F%2Fevil.test%2Fx&next=%2F%2Fevil.test&redirect=https://evil.test&token=sk-secret-1&access_token=at-secret-2&code=c0de'
+  const hops = []; const onResp = (x) => { if (x.request().isNavigationRequest() && x.request().frame() === page.mainFrame()) hops.push([x.status(), x.url()]) }
+  page.on('response', onResp)
+  const res = await page.goto(BASE + '/go/living-forest' + hostile, { waitUntil: 'networkidle' })
+  page.off('response', onResp)
+  const html = await page.content(); const url = new URL(page.url())
+  const hrefs = await page.locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+  // The proxy canonicalises /go with a same-origin 307 that drops every non-allowlisted parameter (proxy.ts).
+  check('B-T3', 'return path: /go/<world> with hostile return/redirect/token params: every hop same-origin, final URL and page carry none of them, links stay internal', res.status() === 200 && hops.every(([, u]) => new URL(u).origin === new URL(BASE).origin) && url.pathname === '/go/living-forest' && !/returnTo|next=|redirect=|token|code=/.test(url.search) && !/evil\.test|sk-secret|at-secret|c0de/.test(html) && hrefs.every((h) => (h.startsWith('/') && !h.startsWith('//')) || /^#[a-z-]+$/.test(h)), { hops, final: url.href, leaked: (html.match(/evil\.test|sk-secret|at-secret|c0de/g) ?? []).slice(0, 3) })
+  const note = (await page.locator('.face-threshold, main').first().textContent() ?? '').replace(/\s+/g, ' ')
+  check('B-T4', 'an unlisted referrer (cinemak) is shown generically, not trusted as a source; the world destination is the same-origin threshold', /a shared link/.test(note) || /You arrived from a shared link/.test(html), { note: note.slice(0, 160) })
+  const nf = await page.goto(BASE + '/go/living-nowhere?src=streamk', { waitUntil: 'networkidle' })
+  check('B-T5', 'unknown destination: /go/<unknown> is 404 with no redirect', nf.status() === 404 && new URL(page.url()).pathname === '/go/living-nowhere', { status: nf.status() })
+  await ctx.close()
+}
+
+// ---------- J16: Watch (desktop and mobile) ----------
+if (sections.has('watch')) {
+  for (const w of [390, 1440]) {
+    const { ctx, page } = await newPage({ viewport: { width: w, height: 900 } })
+    await page.goto(BASE + '/watch', { waitUntil: 'networkidle' })
+    const r = await page.evaluate(() => {
+      const list = document.querySelector('section[aria-labelledby="watch-list-title"]')
+      const cards = list ? [...list.querySelectorAll('article')].map((a) => ({ title: a.querySelector('h3')?.textContent.trim(), status: a.querySelector('.face-badge')?.textContent.trim(), links: a.querySelectorAll('a').length, labelled: a.getAttribute('aria-labelledby') === a.querySelector('h3')?.id })) : []
+      return { cards, media: document.querySelectorAll('main img, main video, main iframe, main audio').length, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, text: list?.textContent ?? '' }
+    })
+    const titles = r.cards.map((c) => c.title)
+    check('B-W1', `@${w} Watch lists exactly the 4 governed Adhi Yogi-family titles (preserved), each labelled by its heading with an honest status`, JSON.stringify(titles) === JSON.stringify(['Adhi Yogi — Origin', 'Adhi Yogi — Remembrance', 'Adhi Yogi — Alignment', 'Adhi Yogi']) && r.cards.every((c) => c.labelled && /^(In development|Not available to watch yet)$/.test(c.status)), { cards: r.cards })
+    check('B-W2', `@${w} unavailable playback and missing posters: no play control, link, image, video or frame on any card; no Living Forest/Symphony film fabricated`, r.cards.every((c) => c.links === 0) && r.media === 0 && !/cinemak-lf-film|Living Forest|Living Symphony|Between Heartbeats/.test(r.text), { media: r.media })
+    check('B-W3', `@${w} no horizontal overflow`, r.overflow <= 0, { overflow: r.overflow })
+    await ctx.close()
+  }
+}
+
+// SECTIONS passport, widths are appended by later FINAL-02B assignments.
 
 await browser.close()
 const passed = results.filter((r) => r.ok).length
