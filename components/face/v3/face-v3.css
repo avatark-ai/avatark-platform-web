@@ -124,3 +124,16 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 .face .face-v3-status__mark { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; }
 .face .face-v3-status--planned .face-v3-status__mark { color: var(--face-amber); }
 .face .face-v3-status--restricted .face-v3-status__mark, .face .face-v3-status--unavailable .face-v3-status__mark { border-style: dashed; }
+
+/* AVK-FACE-V3-FINAL-02B J08 (demonstrated defects, measured):
+   1. Cards in a stretched grid row (e.g. Water domains) distributed the extra height into their auto rows; the 16:9
+      placeholder art then grew from the stretched row height and overflowed its figure by 7 px, misaligning the
+      headings across cards. Rows now pack to the top; spare height stays at the bottom of the card.
+   2. Homepage spotlight (two columns, >= 900 px): the figure stretches to the copy column but the 16:10 art kept its
+      own height, leaving a ~100 px blank band above the caption. The art now fills the column; the caption is inset. */
+.face .face-v3-item { align-content: start; }
+@media (min-width: 900px) {
+  .face .face-spotlight > .face-v3-asset { grid-template-rows: minmax(0, 1fr) auto; gap: 0; }
+  .face .face-spotlight > .face-v3-asset > .face-art { aspect-ratio: auto; height: 100%; min-height: 18rem; }
+}
+.face .face-spotlight > .face-v3-asset > .face-v3-asset__caption { padding: 8px 16px 12px; }
