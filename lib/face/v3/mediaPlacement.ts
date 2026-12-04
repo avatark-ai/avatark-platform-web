@@ -34,19 +34,31 @@ const req = (id: string) => {
   if (!ASSET_REQUIREMENTS.some((r) => r.requirementId === id)) throw new Error(`unknown G05 requirement ${id}`)
   return id
 }
-const card = (focal = '50% 50%') => ({ desktop: crop('4 / 3', focal, 1280), tablet: crop('4 / 3', focal, 1024), mobile: crop('4 / 3', focal, 780) })
+// FINAL-02B J11: guidance corrected to the frames the build actually renders (measured at the reference viewports
+// 390x844 / 768x1024 / 1440x900, evidence J11-placement-frames.json). FINAL-02A's 4:3 / 21:9 values described no
+// rendered frame (deviation 18-40 %), so renditions manufactured to them would have been cropped unpredictably.
+// Rule: minRenditionWidth >= 2 x the measured CSS width (high-density screens), never below 780.
+const frame = (aspect: string, focal: string, minRenditionWidth: number) => crop(aspect, focal, minRenditionWidth)
+/** World-art frames are 16:10 (.face-art). */
+const card = (focal = '50% 50%') => ({ desktop: frame('16 / 10', focal, 1280), tablet: frame('16 / 10', focal, 1024), mobile: frame('16 / 10', focal, 780) })
+/** Water domain placeholders are 16:9 (.face-v3-asset__art). */
+const wide = (focal = '50% 50%') => ({ desktop: frame('16 / 9', focal, 1280), tablet: frame('16 / 9', focal, 1024), mobile: frame('16 / 9', focal, 780) })
 
 /** Directive priority order: Forest hero, Symphony, Vrindavan, Sea, Civilization, Engine, Water Across Civilizations. */
 export const MEDIA_PLACEMENTS: readonly MediaPlacement[] = Object.freeze([
   { placementId: 'PL-HOME-HERO-W01', requirementId: req('AVK-FACE-REQ-W01'), surface: 'Homepage hero (full bleed)', route: '/', textOverlay: true,
-    crops: { desktop: crop('21 / 9', '50% 60%', 2560), tablet: crop('4 / 3', '50% 60%', 1536), mobile: crop('3 / 4', '45% 60%', 780) } },
-  { placementId: 'PL-HOME-SPOTLIGHT-W05', requirementId: req('AVK-FACE-REQ-W05'), surface: 'Homepage Living Symphony spotlight', route: '/', textOverlay: false, crops: card() },
+    // Full bleed, object-fit: cover; the frame follows the viewport, so these are the reference-viewport aspects.
+    crops: { desktop: crop('16 / 9', '50% 60%', 2880), tablet: crop('1 / 1', '50% 60%', 1536), mobile: crop('9 / 20', '45% 60%', 780) } },
+  { placementId: 'PL-HOME-SPOTLIGHT-W05', requirementId: req('AVK-FACE-REQ-W05'), surface: 'Homepage Living Symphony spotlight', route: '/', textOverlay: false,
+    // >= 900 px the art fills the column beside the copy (FINAL-02B J08), so its aspect follows the copy height.
+    crops: { desktop: frame('11 / 10', '50% 50%', 1280), tablet: frame('16 / 10', '50% 50%', 1536), mobile: frame('16 / 10', '50% 50%', 780) } },
   { placementId: 'PL-CARD-W02', requirementId: req('AVK-FACE-REQ-W02'), surface: 'Featured world card', route: '/', textOverlay: false, crops: card() },
   { placementId: 'PL-CARD-W03', requirementId: req('AVK-FACE-REQ-W03'), surface: 'Featured world card', route: '/', textOverlay: false, crops: card() },
   { placementId: 'PL-CARD-W11', requirementId: req('AVK-FACE-REQ-W11'), surface: 'Featured world card', route: '/', textOverlay: false, crops: card() },
-  { placementId: 'PL-IDEAS-ENGINE-W13', requirementId: req('AVK-FACE-REQ-W13'), surface: 'Computational Laboratory / Living Engine', route: '/ideas', textOverlay: false, crops: card() },
+  { placementId: 'PL-IDEAS-ENGINE-W13', requirementId: req('AVK-FACE-REQ-W13'), surface: 'Computational Laboratory / Living Engine', route: '/ideas', textOverlay: false,
+    crops: { desktop: frame('16 / 10', '50% 50%', 1280), tablet: frame('16 / 10', '50% 50%', 1536), mobile: frame('16 / 10', '50% 50%', 780) } },
   ...(['001', '002', '003'] as const).map((n) => ({
-    placementId: `PL-ATLAS-WATER-${n}`, requirementId: req(`AVK-FACE-REQ-WATER-${n}`), surface: 'Scientific Atlas · Water Across Civilizations domain', route: '/ideas', textOverlay: false, crops: card(),
+    placementId: `PL-ATLAS-WATER-${n}`, requirementId: req(`AVK-FACE-REQ-WATER-${n}`), surface: 'Scientific Atlas · Water Across Civilizations domain', route: '/ideas', textOverlay: false, crops: wide(),
   })),
 ].map((p) => Object.freeze(p)))
 

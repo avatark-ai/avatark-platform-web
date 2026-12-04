@@ -25,7 +25,7 @@ test('MP-2: every placement has desktop/tablet/mobile crops; the hero carries te
     assert.match(p.crops[bp].aspect, /^\d+ \/ \d+$/); assert.match(p.crops[bp].focal, /^\d+% \d+%$/); assert.ok(p.crops[bp].minRenditionWidth >= 780)
   }
   const hero = placementFor('PL-HOME-HERO-W01')!
-  assert.equal(hero.textOverlay, true); assert.equal(hero.crops.desktop.minRenditionWidth, 2560)
+  assert.equal(hero.textOverlay, true); assert.equal(hero.crops.desktop.minRenditionWidth, 2880) // FINAL-02B J11: 2 x 1440 CSS px (was 2560, below its own rule)
   assert.equal(placementFor('nope'), null)
 })
 
@@ -52,5 +52,29 @@ test('MP-4: renditions are validated fail-closed and produce a srcset only when 
   ]) {
     assert.equal(isApprovedAsset({ ...base, renditions: bad }, T), false, JSON.stringify(bad))
     assert.equal(presentAsset('AVK-FACE-REQ-W01', { ...base, renditions: bad }, T).kind, 'placeholder')
+  }
+})
+
+// AVK-FACE-V3-FINAL-02B J11: the guidance must describe the frames the build renders. Reference measurements (CSS px,
+// Chromium, c58323d, evidence J11-placement-frames.json); the browser suite f02b B-M3 re-measures them live.
+const MEASURED: Record<string, Record<'mobile' | 'tablet' | 'desktop', [number, number]>> = {
+  'PL-HOME-HERO-W01': { mobile: [390, 867], tablet: [768, 738], desktop: [1440, 828] },
+  'PL-HOME-SPOTLIGHT-W05': { mobile: [356, 223], tablet: [702, 439], desktop: [615, 560] },
+  'PL-CARD-W02': { mobile: [356, 223], tablet: [222, 139], desktop: [387, 242] },
+  'PL-CARD-W03': { mobile: [356, 223], tablet: [222, 139], desktop: [387, 242] },
+  'PL-CARD-W11': { mobile: [356, 223], tablet: [222, 139], desktop: [387, 242] },
+  'PL-IDEAS-ENGINE-W13': { mobile: [358, 224], tablet: [704, 440], desktop: [490, 306] },
+  'PL-ATLAS-WATER-001': { mobile: [324, 182], tablet: [312, 176], desktop: [358, 201] },
+  'PL-ATLAS-WATER-002': { mobile: [324, 182], tablet: [312, 176], desktop: [358, 201] },
+  'PL-ATLAS-WATER-003': { mobile: [324, 182], tablet: [312, 176], desktop: [358, 201] },
+}
+test('MP-J11: every crop aspect is within 6 % of the measured frame, and every minimum rendition covers 2x its CSS width', () => {
+  assert.deepEqual(Object.keys(MEASURED).sort(), MEDIA_PLACEMENTS.map((p) => p.placementId).sort())
+  for (const p of MEDIA_PLACEMENTS) for (const bp of ['mobile', 'tablet', 'desktop'] as const) {
+    const [w, h] = MEASURED[p.placementId][bp]
+    const [a, b] = p.crops[bp].aspect.split('/').map(Number)
+    const dev = Math.abs((w / h) / (a / b) - 1)
+    assert.ok(dev <= 0.06, `${p.placementId} ${bp}: guidance ${p.crops[bp].aspect} vs measured ${w}x${h} (${(dev * 100).toFixed(1)} %)`)
+    assert.ok(p.crops[bp].minRenditionWidth >= 2 * w, `${p.placementId} ${bp}: min rendition ${p.crops[bp].minRenditionWidth} < 2 x ${w}`)
   }
 })
