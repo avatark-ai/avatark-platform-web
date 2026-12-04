@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { evaluatePlacementClearance, FACE_CLEARANCE_CHANNEL, presentPlacement, REVOKED_ASSET_VERSIONS, type PlacementProjection } from './clearance.ts'
+import { evaluatePlacementClearance, FACE_CLEARANCE_CHANNEL, FACE_CLEARANCE_USE, presentPlacement, REVOKED_ASSET_VERSIONS, REVOKED_RECEIPT_IDS, type PlacementProjection } from './clearance.ts'
 import { MEDIA_PLACEMENTS } from './mediaPlacement.ts'
 import { TRUSTED_MEDIA_ORIGINS } from './assets.ts'
 
@@ -16,11 +16,12 @@ const good = (): PlacementProjection => ({
   clearanceReceiptVerified: true, publicWebApproved: true, publicationVerified: true, revoked: false,
   mediaUrl: `${O}/w01.jpg`, mediaSha256: D1, altText: 'Forest at dawn',
   renditions: [{ width: 780, url: `${O}/w01-780.jpg`, sha256: D2 }, { width: 1560, url: `${O}/w01-1560.jpg`, sha256: D3 }],
-  clearance: { channel: FACE_CLEARANCE_CHANNEL, placementIds: ['PL-HOME-HERO-W01'], assetVersionId: 'AV-1',
+  clearance: { channel: FACE_CLEARANCE_CHANNEL, use: 'consumer', receiptId: 'CR-1', validity: { notBefore: '2026-01-01T00:00:00Z', notAfter: '2027-01-01T00:00:00Z' }, placementIds: ['PL-HOME-HERO-W01'], assetVersionId: 'AV-1',
     renditionDigests: { [`${O}/w01.jpg`]: D1, [`${O}/w01-780.jpg`]: D2, [`${O}/w01-1560.jpg`]: D3 } },
 })
-const why = (p: PlacementProjection | null, pl = 'PL-HOME-HERO-W01', origins = [O], rev: string[] = []) => {
-  const d = evaluatePlacementClearance(pl, p, origins, rev); return d.ok ? 'ok' : d.reason
+const AT = Date.parse('2026-12-04T00:00:00Z') // fixed evaluation time inside the synthetic window
+const why = (p: PlacementProjection | null, pl = 'PL-HOME-HERO-W01', origins = [O], rev: string[] = [], opts: { at?: number; revokedReceipts?: string[] } = {}) => {
+  const d = evaluatePlacementClearance(pl, p, origins, rev, { at: AT, ...opts }); return d.ok ? 'ok' : d.reason
 }
 
 test('CL-0: this build trusts no origin and has revoked nothing, so every placement is a placeholder', () => {
@@ -33,7 +34,7 @@ test('CL-0: this build trusts no origin and has revoked nothing, so every placem
 
 test('CL-1: a complete Face clearance for the exact placement, version and digests is the only passing shape', () => {
   assert.equal(why(good()), 'ok')
-  const pres = presentPlacement('PL-HOME-HERO-W01', good(), [O])
+  const pres = presentPlacement('PL-HOME-HERO-W01', good(), [O], AT)
   assert.equal(pres.kind, 'approved')
 })
 
@@ -92,4 +93,36 @@ test('CL-9: every rendered placement goes through presentPlacement (no surface b
   assert.match(home, /presentPlacement\(heroPlacement\.placementId\)/)
   assert.match(home, /presentPlacement\('PL-HOME-SPOTLIGHT-W05'\)/)
   assert.match(ideas, /presentPlacement\(`PL-ATLAS-WATER-\$\{d\.atlasId\.slice\(-3\)\}`\)/)
+})
+
+// AVK-FACE-V3-FINAL-02B J10: convergence with studiok.clearance-receipt.v1 (use, receipt binding, receipt revocation, validity).
+test('CL-J10-1: only the StudioK `consumer` use authorises Face; internal_review, preview or anything else is refused', () => {
+  assert.equal(FACE_CLEARANCE_USE, 'consumer')
+  for (const use of ['internal_review', 'preview', 'Consumer', '', 'consumer ']) assert.equal(why({ ...good(), clearance: { ...good().clearance!, use } }), 'wrong-use', use)
+})
+
+test('CL-J10-2: the clearance must name the exact verified receipt; a missing, empty or different receipt id is refused', () => {
+  assert.equal(why({ ...good(), clearance: { ...good().clearance!, receiptId: 'CR-2' } }), 'receipt-mismatch')
+  assert.equal(why({ ...good(), clearance: { ...good().clearance!, receiptId: '' }, clearanceReceiptId: '' }), 'base-gate') // empty ids already fail the base gate
+  assert.equal(why({ ...good(), clearance: { ...good().clearance!, receiptId: undefined as unknown as string } }), 'receipt-mismatch')
+})
+
+test('CL-J10-3: a revoked receipt is refused even when the version is not revoked; this build revokes nothing', () => {
+  assert.deepEqual([...REVOKED_RECEIPT_IDS], [])
+  assert.equal(why(good(), 'PL-HOME-HERO-W01', [O], [], { revokedReceipts: ['CR-1'] }), 'revoked')
+  assert.equal(why(good(), 'PL-HOME-HERO-W01', [O], [], { revokedReceipts: ['CR-9'] }), 'ok')
+})
+
+test('CL-J10-4: validity window: not yet valid, expired (boundary exclusive), malformed or inverted windows are refused', () => {
+  const w = (notBefore: string, notAfter: string) => ({ ...good(), clearance: { ...good().clearance!, validity: { notBefore, notAfter } } })
+  assert.equal(why(w('2026-12-05T00:00:00Z', '2027-01-01T00:00:00Z')), 'not-yet-valid')
+  assert.equal(why(w('2026-01-01T00:00:00Z', '2026-12-03T23:59:59Z')), 'expired')
+  assert.equal(why(w('2026-01-01T00:00:00Z', '2026-12-04T00:00:00Z')), 'expired')
+  assert.equal(why(w('2026-12-04T00:00:00Z', '2027-01-01T00:00:00Z')), 'ok')
+  assert.equal(why(w('not a date', '2027-01-01T00:00:00Z')), 'validity-invalid')
+  assert.equal(why(w('2027-01-01T00:00:00Z', '2026-01-01T00:00:00Z')), 'validity-invalid')
+  assert.equal(why({ ...good(), clearance: { ...good().clearance!, validity: undefined as unknown as { notBefore: string; notAfter: string } } }), 'validity-invalid')
+  assert.equal(why(good(), 'PL-HOME-HERO-W01', [O], [], { at: NaN }), 'validity-invalid')
+  // presentPlacement honours the same window: an expired clearance degrades to the labelled placeholder
+  assert.equal(presentPlacement('PL-HOME-HERO-W01', good(), [O], Date.parse('2027-06-01T00:00:00Z')).kind, 'placeholder')
 })
