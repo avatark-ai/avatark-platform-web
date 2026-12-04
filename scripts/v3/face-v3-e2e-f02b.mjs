@@ -97,7 +97,44 @@ if (sections.has('visual')) {
   await m.ctx.close()
 }
 
-// SECTIONS media, watch, transitions, passport, widths are appended by later FINAL-02B assignments.
+// ---------- J11/J12: placements (honest fallback; no media is cleared) ----------
+if (sections.has('media')) {
+  const { MEDIA_PLACEMENTS } = await import(new URL('../../lib/face/v3/mediaPlacement.ts', import.meta.url).href)
+  for (const [bp, w, h] of [['mobile', 390, 844], ['tablet', 768, 1024], ['desktop', 1440, 900]]) {
+    const { ctx, page } = await newPage({ viewport: { width: w, height: h } })
+    const external = []
+    page.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol !== 'data:') external.push(r.url()) })
+    const rows = []
+    for (const route of ['/', '/ideas']) {
+      await page.goto(BASE + route, { waitUntil: 'networkidle' })
+      for (const pl of MEDIA_PLACEMENTS.filter((x) => x.route === route)) {
+        const m = await page.evaluate((rid) => {
+          const f = [...document.querySelectorAll(`figure[data-requirement="${rid}"]`)]
+          if (f.length !== 1) return { n: f.length }
+          const fig = f[0]; const art = fig.classList.contains('face-v3-asset--hero') ? fig : (fig.querySelector('.face-art, .face-v3-asset__art') ?? fig)
+          const r = art.getBoundingClientRect(); const cap = fig.querySelector('figcaption')
+          return { n: 1, w: r.width, h: r.height, img: fig.querySelectorAll('img').length, cap: cap?.textContent.trim() ?? null, artHidden: (() => { const d = [...fig.querySelectorAll('canvas, .face-art, .face-v3-asset__art')]; return d.length > 0 && d.every((e) => e.getAttribute('aria-hidden') === 'true') ? 'true' : JSON.stringify(d.map((e) => e.getAttribute('aria-hidden'))) })() }
+        }, pl.requirementId)
+        const [a, b] = pl.crops[bp].aspect.split('/').map(Number)
+        rows.push({ id: pl.placementId, ...m, guide: pl.crops[bp].aspect, dev: m.n === 1 ? Math.abs((m.w / m.h) / (a / b) - 1) : null, min2x: m.n === 1 ? pl.crops[bp].minRenditionWidth >= 2 * Math.round(m.w) : null })
+      }
+    }
+    check('B-M1', `@${w} all ${MEDIA_PLACEMENTS.length} priority placements render once through the gate as the labelled placeholder (no <img>, decorative art hidden)`, rows.length === MEDIA_PLACEMENTS.length && rows.every((r) => r.n === 1 && r.img === 0 && r.cap === 'Illustrative placeholder image.' && r.artHidden === 'true'), { bad: rows.filter((r) => !(r.n === 1 && r.img === 0 && r.cap === 'Illustrative placeholder image.' && r.artHidden === 'true')) })
+    check('B-M2', `@${w} (${bp}) crop guidance matches every rendered frame within 6 % and min rendition covers 2x CSS width`, rows.every((r) => r.dev !== null && r.dev <= 0.06 && r.min2x), { bad: rows.filter((r) => !(r.dev <= 0.06 && r.min2x)).map((r) => ({ id: r.id, guide: r.guide, w: Math.round(r.w), h: Math.round(r.h), dev: r.dev })) })
+    check('B-M3', `@${w} no request leaves loopback (no stock, CDN or untrusted media origin)`, external.length === 0, { external: external.slice(0, 5) })
+    await ctx.close()
+  }
+  // reduced motion: the hero canvas never animates; animated otherwise (decorative only)
+  for (const rm of ['reduce', 'no-preference']) {
+    const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: rm })
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' }); await page.waitForTimeout(400)
+    const motion = await page.evaluate(() => [...document.querySelectorAll('canvas')].map((c) => c.dataset.motion))
+    check('B-M4', `reduced-motion=${rm}: hero canvases are ${rm === 'reduce' ? 'static' : 'animated'} and decorative`, motion.length > 0 && motion.every((m) => m === (rm === 'reduce' ? 'static' : 'animated')), { motion })
+    await ctx.close()
+  }
+}
+
+// SECTIONS watch, transitions, passport, widths are appended by later FINAL-02B assignments.
 
 await browser.close()
 const passed = results.filter((r) => r.ok).length

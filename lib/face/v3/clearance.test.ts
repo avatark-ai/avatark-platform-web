@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { evaluatePlacementClearance, FACE_CLEARANCE_CHANNEL, FACE_CLEARANCE_USE, presentPlacement, REVOKED_ASSET_VERSIONS, REVOKED_RECEIPT_IDS, type PlacementProjection } from './clearance.ts'
-import { MEDIA_PLACEMENTS } from './mediaPlacement.ts'
+import { MEDIA_PLACEMENTS, placementFor } from './mediaPlacement.ts'
 import { TRUSTED_MEDIA_ORIGINS } from './assets.ts'
 
 const O = 'https://media.example.test'
@@ -138,4 +138,37 @@ test('CL-J11: every defined priority placement is wired through presentPlacement
   assert.match(ideas, /presentPlacement\('PL-IDEAS-ENGINE-W13'\)/)
   const kinds = new Set(MEDIA_PLACEMENTS.map((p) => p.placementId.replace(/-W\d+$|-\d+$/, '')))
   assert.deepEqual([...kinds].sort(), ['PL-ATLAS-WATER', 'PL-CARD', 'PL-HOME-HERO', 'PL-HOME-SPOTLIGHT', 'PL-IDEAS-ENGINE'])
+})
+
+// AVK-FACE-V3-FINAL-02B J12: the directive's media-security matrix, one row per case, each mapped to the exact
+// refusal (or, for the synthetic receipt, to the single passing shape). Each row is also a presentPlacement check:
+// every refusal degrades to the labelled placeholder. No actual Face receipt exists on the host (J09), so the
+// "actual receipt" row cannot be executed and is recorded as BLOCKED in 07-MEDIA-INTEGRATION-REGISTER.
+test('CL-J12: media security matrix (missing approval, wrong channel/placement/version, altered digest, revoked, untrusted origin, no publication authority, valid synthetic receipt)', () => {
+  const g = good(); const c = g.clearance!
+  const rows: [string, PlacementProjection | null, string, string[], { revokedReceipts?: string[] }, string][] = [
+    ['missing approval (no projection)', null, 'PL-HOME-HERO-W01', [O], {}, 'missing'],
+    ['missing approval (no clearance)', { ...g, clearance: undefined }, 'PL-HOME-HERO-W01', [O], {}, 'no-clearance'],
+    ['missing approval (receipt unverified)', { ...g, clearanceReceiptVerified: false }, 'PL-HOME-HERO-W01', [O], {}, 'base-gate'],
+    ['wrong channel (CinemaK)', { ...g, clearance: { ...c, channel: 'CinemaK' } }, 'PL-HOME-HERO-W01', [O], {}, 'wrong-channel'],
+    ['wrong channel (StreamK)', { ...g, clearance: { ...c, channel: 'StreamK' } }, 'PL-HOME-HERO-W01', [O], {}, 'wrong-channel'],
+    ['wrong placement', g, 'PL-CARD-W02', [O], {}, 'wrong-requirement'],
+    ['wrong placement (same requirement, placement not granted)', { ...g, clearance: { ...c, placementIds: ['PL-HOME-SPOTLIGHT-W05'] } }, 'PL-HOME-HERO-W01', [O], {}, 'placement-not-cleared'],
+    ['wrong AssetVersion', { ...g, clearance: { ...c, assetVersionId: 'AV-2' } }, 'PL-HOME-HERO-W01', [O], {}, 'asset-version-mismatch'],
+    ['altered digest', { ...g, mediaSha256: 'f'.repeat(64) }, 'PL-HOME-HERO-W01', [O], {}, 'digest-altered'],
+    ['revoked (projection flag)', { ...g, revoked: true }, 'PL-HOME-HERO-W01', [O], {}, 'base-gate'],
+    ['revoked (host receipt list)', g, 'PL-HOME-HERO-W01', [O], { revokedReceipts: ['CR-1'] }, 'revoked'],
+    ['untrusted origin', g, 'PL-HOME-HERO-W01', ['https://cdn.example.test'], {}, 'base-gate'],
+    ['missing publication authority', { ...g, publicationVerified: false }, 'PL-HOME-HERO-W01', [O], {}, 'base-gate'],
+    ['missing public-web approval', { ...g, publicWebApproved: false }, 'PL-HOME-HERO-W01', [O], {}, 'base-gate'],
+    ['valid synthetic receipt (test-only origin)', g, 'PL-HOME-HERO-W01', [O], {}, 'ok'],
+  ]
+  for (const [name, p, pl, origins, opts, expected] of rows) {
+    assert.equal(why(p, pl, origins, [], opts), expected, name)
+    // presentPlacement consults the build's own (empty) revocation lists, so rows that inject a host list are
+    // evaluator-only; every other refusal must also degrade to the placeholder at the presentation layer.
+    if (expected !== 'ok' && placementFor(pl) && !opts.revokedReceipts) assert.equal(presentPlacement(pl, p, origins, AT).kind, 'placeholder', name)
+  }
+  // The synthetic receipt passes only with the synthetic test origin; with this build's real allowlist it never renders.
+  assert.equal(presentPlacement('PL-HOME-HERO-W01', g, TRUSTED_MEDIA_ORIGINS, AT).kind, 'placeholder')
 })
