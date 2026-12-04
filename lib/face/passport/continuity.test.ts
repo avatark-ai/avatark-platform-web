@@ -3,7 +3,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { buildDomainAvailability, continueTo, JOURNEY_DOMAINS, resolveContinuity, type ContinuityContext, type JourneyAnchor } from './continuity.ts'
+import { BROKER_INTEGRATION_ENABLED } from '../identity/broker.ts'
+import { buildDomainAvailability, CONTINUITY_COPY, continueTo, JOURNEY_DOMAINS, resolveContinuity, type ContinuityContext, type JourneyAnchor } from './continuity.ts'
 
 const ALL_ON = { worlds: true, reading: true, investigations: true, experiences: true } as const
 const forest: JourneyAnchor = { domain: 'worlds', ref: 'pp-1', label: 'Living Forest', destination: '/worlds/living-forest' }
@@ -76,9 +77,40 @@ test('PC-9: expired and restricted (not-permitted) principals see no data in any
   for (const v of resolveContinuity(ctx({ state: 'not-permitted' }))) assert.equal(v.state, 'restricted')
 })
 
-test('PC-10: no storage, network, persistence or client use; not rendered anywhere yet (owner copy pending)', () => {
-  const src = readFileSync(join(process.cwd(), 'lib/face/passport/continuity.ts'), 'utf8').replace(/^\s*\/\/.*$/gm, '')
-  assert.doesNotMatch(src, /localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|'use client'|writeFile|process\.env/)
-  const pages = ['app/(consumer)/my-journey/page.tsx', 'components/face/passport/Passport.tsx'].map((p) => readFileSync(join(process.cwd(), p), 'utf8'))
-  for (const p of pages) assert.doesNotMatch(p, /passport\/continuity/)
+test('PC-10: no storage, network, persistence or client use in the model or its presentation; rendered on My Journey only (FINAL-03 AC-K09-1)', () => {
+  const strip = (p: string) => readFileSync(join(process.cwd(), p), 'utf8').replace(/^\s*\/\/.*$/gm, '')
+  for (const p of ['lib/face/passport/continuity.ts', 'components/face/passport/Continuity.tsx']) {
+    assert.doesNotMatch(strip(p), /localStorage|sessionStorage|indexedDB|document\.cookie|cookies\(|fetch\(|XMLHttpRequest|'use client'|writeFile|process\.env|useState|useEffect/)
+  }
+  const page = strip('app/(consumer)/my-journey/page.tsx')
+  assert.match(page, /<Continuity views=\{continuity\} \/>/)
+  // wiring: availability from the closed broker constant, no consent record, no source connected
+  assert.match(page, /resolveContinuity\(\{ state: view\.state, consent: 'unknown', available: buildDomainAvailability\(BROKER_INTEGRATION_ENABLED\), sources: \{\} \}\)/)
+  assert.doesNotMatch(strip('components/face/passport/Passport.tsx'), /passport\/continuity/)
+})
+
+test('PC-11: owner-approved copy (CD-J19-1), exact', () => {
+  assert.deepEqual({ ...CONTINUITY_COPY }, {
+    heading: 'One continuing journey.',
+    supporting: 'Your worlds, discoveries, reading and experiences — connected as your journey unfolds.',
+    unavailable: 'Personal continuity not yet enabled.',
+  })
+  assert.deepEqual(JOURNEY_DOMAINS.map((d) => [d.name, d.description]), [
+    ['My Worlds', 'Return to worlds and places that become meaningful to you.'],
+    ['My Reading', 'Continue your intellectual journey through the Book.'],
+    ['My Investigations', 'Revisit scientific questions, discoveries and explorations.'],
+    ['My Experiences', 'Return to cinematic and creative experiences.'],
+  ])
+})
+
+test('PC-12: with the broker closed every principal state resolves to unavailable in all four domains, even if a source supplied data', () => {
+  const closed = buildDomainAvailability(BROKER_INTEGRATION_ENABLED)
+  assert.equal(BROKER_INTEGRATION_ENABLED, false)
+  for (const state of ['anonymous', 'authenticated-empty', 'returning', 'expired', 'projection-unavailable', 'not-permitted'] as const) {
+    for (const consent of ['granted', 'absent', 'unknown'] as const) {
+      const v = resolveContinuity(ctx({ state, consent, available: closed }))
+      assert.deepEqual(v.map((x) => x.state), ['unavailable', 'unavailable', 'unavailable', 'unavailable'], `${state}/${consent}`)
+      assert.ok(v.every((x) => !('anchors' in x)))
+    }
+  }
 })

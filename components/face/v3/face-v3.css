@@ -154,3 +154,13 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 .face .face-card > .face-v3-asset > .face-v3-asset__caption { padding: 8px 20px 0; }
 .face .face-v3-engine { display: grid; gap: 16px; align-items: start; }
 @media (min-width: 900px) { .face .face-v3-engine { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; } }
+
+/* AVK-FACE-V3-FINAL-03 K09: Living Passport continuity (four domains, one journey). */
+.face .face-continuity { display: grid; gap: 20px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--face-line); }
+.face .face-continuity__head { display: grid; gap: 8px; max-width: 720px; }
+.face .face-continuity__domains { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .face .face-continuity__domains { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .face .face-continuity__domains { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.face .face-continuity__domain { display: grid; gap: 10px; align-content: start; padding: 20px; border: 1px solid var(--face-line); border-radius: var(--face-radius-lg); background: rgba(12, 21, 18, 0.5); }
+.face .face-continuity__name { font-family: var(--face-font-serif), Georgia, serif; font-weight: 500; font-size: 1.25rem; line-height: 1.25; }
+.face .face-continuity__entries { display: grid; gap: 8px; }

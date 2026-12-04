@@ -1,7 +1,8 @@
 // AVK-FACE-V3-FINAL-02B J19: Living Passport continuity -- ONE continuing journey across four domains.
-// Pure engineering model; node --test safe. Not rendered: the consumer presentation of the four domains needs owner
-// copy (FINAL-02B 05-DECISION-REGISTER, OD-J19-1). Nothing here reads or writes storage, calls a network, or
-// persists anything.
+// Pure model; node --test safe. Nothing here reads or writes storage, calls a network, or persists anything.
+// AVK-FACE-V3-FINAL-03 K09 (owner CD-J19-1): presented on My Journey (components/face/passport/Continuity.tsx) with the
+// approved copy below. A domain whose source is not connected in this build shows the approved unavailable status for
+// every visitor (checked before the principal state: nothing is enabled, so nothing else is true).
 //
 //   My Worlds          <- Platform Passport summary (PassportSummaryV0: continue + places), via the Identity broker
 //   My Reading         <- the Book reader (G-BOOK)                 -- unavailable in Face (bookDiscovery 'my-reading')
@@ -31,16 +32,25 @@ export type JourneyDomain = 'worlds' | 'reading' | 'investigations' | 'experienc
 export interface JourneyDomainSpec {
   readonly id: JourneyDomain
   readonly name: string
+  /** Owner-approved description (CD-J19-1). */
+  readonly description: string
   /** The single system of record for this domain. */
   readonly source: 'platform-passport' | 'book-reader' | 'scientific-atlas' | 'cinemak-streamk-history'
 }
 
 export const JOURNEY_DOMAINS: readonly JourneyDomainSpec[] = Object.freeze([
-  { id: 'worlds', name: 'My Worlds', source: 'platform-passport' },
-  { id: 'reading', name: 'My Reading', source: 'book-reader' },
-  { id: 'investigations', name: 'My Investigations', source: 'scientific-atlas' },
-  { id: 'experiences', name: 'My Experiences', source: 'cinemak-streamk-history' },
+  { id: 'worlds', name: 'My Worlds', description: 'Return to worlds and places that become meaningful to you.', source: 'platform-passport' },
+  { id: 'reading', name: 'My Reading', description: 'Continue your intellectual journey through the Book.', source: 'book-reader' },
+  { id: 'investigations', name: 'My Investigations', description: 'Revisit scientific questions, discoveries and explorations.', source: 'scientific-atlas' },
+  { id: 'experiences', name: 'My Experiences', description: 'Return to cinematic and creative experiences.', source: 'cinemak-streamk-history' },
 ].map((d) => Object.freeze(d)) as JourneyDomainSpec[])
+
+/** Owner-approved presentation copy (FINAL-03 CD-J19-1). */
+export const CONTINUITY_COPY = Object.freeze({
+  heading: 'One continuing journey.',
+  supporting: 'Your worlds, discoveries, reading and experiences — connected as your journey unfolds.',
+  unavailable: 'Personal continuity not yet enabled.',
+})
 
 /** Whether each domain's source is connected in this build. Derived from build constants, never from data. */
 export function buildDomainAvailability(brokerConnected: boolean): Readonly<Record<JourneyDomain, boolean>> {
@@ -101,10 +111,11 @@ function resolveAnchor(a: JourneyAnchor): ResolvedAnchor {
 
 function resolveDomain(spec: JourneyDomainSpec, ctx: ContinuityContext): DomainView {
   const domain = spec.id
+  // FINAL-03 K09: a source that is not connected in this build is unavailable for everyone (no data either way).
+  if (!ctx.available[domain]) return { domain, state: 'unavailable' }
   if (ctx.state === 'anonymous') return { domain, state: 'discovery' }
   if (ctx.state === 'expired') return { domain, state: 'expired' }
   if (ctx.state === 'not-permitted') return { domain, state: 'restricted' }
-  if (!ctx.available[domain]) return { domain, state: 'unavailable' }
   if (ctx.consent !== 'granted') return { domain, state: 'consent-required' }
   if (ctx.state === 'projection-unavailable') return { domain, state: 'storage-failed' }
   const src = ctx.sources[domain]
