@@ -51,12 +51,13 @@ if (MODE === 'persona') {
   const persona = ARG
   const EXPECT = {
     // journey: per-visitor journey data (visits, places); name: the signed-in display name in the greeting.
-    anonymous: { h1: 'One continuing journey', areas: 4, account: false, journey: false, name: false },
+    // FINAL-03A A02 (AC-A02-1, owner OD-K31-2): the no-greeting h1 is "My Journey"; exact equality kept.
+    anonymous: { h1: 'My Journey', areas: 4, account: false, journey: false, name: false },
     'authenticated-empty': { h1: /^Welcome back/, areas: 4, account: true, journey: false, name: true },
     returning: { h1: /^Welcome back/, areas: 4, account: true, journey: true, name: true },
-    expired: { h1: 'One continuing journey', areas: 0, account: false, journey: false, name: false },
-    'projection-unavailable': { h1: /^Welcome back|One continuing journey/, areas: 4, account: false, journey: false, name: false },
-    'not-permitted': { h1: /^Welcome back|One continuing journey/, areas: 4, account: false, journey: false, name: false },
+    expired: { h1: 'My Journey', areas: 0, account: false, journey: false, name: false },
+    'projection-unavailable': { h1: /^(Welcome back(, Sample traveller)?|My Journey)$/, areas: 4, account: false, journey: false, name: false },
+    'not-permitted': { h1: /^(Welcome back(, Sample traveller)?|My Journey)$/, areas: 4, account: false, journey: false, name: false },
   }[persona]
   if (!EXPECT) { console.error('unknown persona'); process.exit(2) }
   for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
@@ -68,6 +69,9 @@ if (MODE === 'persona') {
     check('P-1', `${tag}: /my-journey 200, private, no-store, noindex`, res.status() === 200 && /private/.test(cc) && /no-store/.test(cc) && /noindex/.test((await page.locator('meta[name="robots"]').getAttribute('content')) ?? ''), { status: res.status(), cc })
     const h1 = (await page.locator('h1').innerText()).trim()
     check('P-2', `${tag}: heading matches state`, typeof EXPECT.h1 === 'string' ? h1 === EXPECT.h1 : EXPECT.h1.test(h1), { h1 })
+    // FINAL-03A A02: the approved phrase is a heading exactly once (the continuity h2), never the page h1.
+    const phrase = await page.locator('main :is(h1,h2,h3,h4)', { hasText: /^\s*One continuing journey\.?\s*$/ }).evaluateAll((hs) => hs.map((h) => h.tagName))
+    check('P-2b', `${tag}: "One continuing journey." is exactly one heading, the continuity h2`, JSON.stringify(phrase) === JSON.stringify(['H2']) && !/One continuing journey/.test(h1), { phrase, h1 })
     const areas = await page.locator('.face-passport__area header h2').allInnerTexts()
     const want = ['Continue My Journey', 'My Places', 'My Memories & Discoveries', 'Discover Next']
     check('P-3', `${tag}: Passport areas A-D ${EXPECT.areas ? 'present in order' : 'withheld'}`, EXPECT.areas ? JSON.stringify(areas) === JSON.stringify(want) : areas.length === 0, { areas })

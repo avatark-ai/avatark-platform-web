@@ -11,6 +11,8 @@ import { BROKER_INTEGRATION_ENABLED } from '@/lib/face/identity/broker'
 
 // AVK-FACE-V2-C02-7: My Journey -> Living Passport. Always rendered per request (never cached or
 // prerendered); a summary is read ONLY for an authenticated principal (never anonymous, never expired).
+// FINAL-03A A02 (owner OD-K31-2): the approved phrase "One continuing journey." appears once, as the continuity
+// section's h2; the page h1 without a greeting is the page's own name, "My Journey" (no repeated heading).
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
   return { title: 'My Journey — AvatarK', robots: { index: false, follow: false } }
@@ -34,7 +36,7 @@ export default async function MyJourneyPage() {
           <h1 className="face-h1">
             {view.state === 'returning' || view.state === 'authenticated-empty'
               ? `Welcome back${principal.state === 'authenticated' && principal.displayName ? `, ${principal.displayName}` : ''}`
-              : 'One continuing journey'}
+              : 'My Journey'}
           </h1>
           <p className="face-lede">Where you have been, what you keep, and where to go next across the Living Worlds.</p>
         </div>

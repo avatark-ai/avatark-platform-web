@@ -114,3 +114,10 @@ test('PC-12: with the broker closed every principal state resolves to unavailabl
     }
   }
 })
+
+test('PC-13: no repeated My Journey heading (FINAL-03A A02, owner OD-K31-2): the page h1 never uses the continuity phrase', () => {
+  const page = readFileSync(join(process.cwd(), 'app/(consumer)/my-journey/page.tsx'), 'utf8').replace(/^\s*\/\/.*$/gm, '')
+  assert.doesNotMatch(page, /One continuing journey/)
+  assert.match(page, /: 'My Journey'\}/)
+  assert.equal(CONTINUITY_COPY.heading, 'One continuing journey.')
+})

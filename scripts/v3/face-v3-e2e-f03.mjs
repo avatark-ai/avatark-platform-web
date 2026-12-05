@@ -48,6 +48,9 @@ if (sections.has('passport')) {
   check('Q-P4', 'nothing in the section is actionable (no link, button or focus stop): no fabricated continue/resume', m && m.actionable === 0, { actionable: m?.actionable })
   const hi = m ? m.headings.findIndex((h) => h === 'H2:' + HEADING) : -1
   check('Q-P5', 'heading structure: the section is an h2 after the page h1, each domain an h3 inside it', m && m.headings[0]?.startsWith('H1:') && hi > 0 && DOMAINS.every(([n], i) => m.headings[hi + 1 + i] === 'H3:' + n), { headings: m?.headings })
+  // FINAL-03A A02 (owner OD-K31-2): no repeated heading; the phrase is a heading once, the continuity h2.
+  const ph = m ? m.headings.filter((h) => /One continuing journey/.test(h)) : []
+  check('Q-P11', 'no repeated heading: "One continuing journey." is exactly one heading (h2); the page h1 is not the phrase', m && JSON.stringify(ph) === JSON.stringify(['H2:' + HEADING]) && /^H1:(My Journey|Welcome back(, Sample traveller)?)$/.test(m.headings[0]), { headings: m?.headings })
   const tree = await page.locator(S).ariaSnapshot()
   check('Q-P6', 'accessibility tree: named region-like section with a 4-item list; each status read as text', /heading "One continuing journey\." \[level=2\]/.test(tree) && (tree.match(/- listitem/g) ?? []).length === 4 && (tree.match(/Personal continuity not yet enabled\./g) ?? []).length === 4, { tree: tree.slice(0, 500) })
   const store = await page.evaluate(() => ({ ls: localStorage.length, ss: sessionStorage.length, ck: document.cookie }))
