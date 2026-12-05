@@ -1,6 +1,6 @@
 // AVK-FACE-V3-FINAL-03: browser qualification for K09-K27 (complements f02a/f02b and the V3 suites; replaces nothing).
 //   FACE_E2E_MODULES=/path/node_modules node scripts/v3/face-v3-e2e-f03.mjs <base> [out.json] [sections]
-// sections: passport (default all). Loopback consumer build only. Check ids use the Q- prefix (FINAL-03).
+// sections: passport,discovery (default all). Loopback consumer build only. Check ids use the Q- prefix (FINAL-03).
 // Automated evidence only (Chromium); not WCAG conformance, not a screen-reader or physical-device test.
 import { createRequire } from 'node:module'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -13,7 +13,7 @@ const { chromium } = req('playwright')
 const AXE = readFileSync(req.resolve('axe-core/axe.min.js'), 'utf8')
 const [BASE, OUT, SEC] = process.argv.slice(2)
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(BASE ?? '')) { console.error('loopback base required'); process.exit(2) }
-const ALL = 'passport'
+const ALL = 'passport,discovery'
 const sections = new Set((SEC || ALL).split(','))
 const results = []
 const check = (id, name, ok, detail = {}) => { results.push({ id, name, ok: Boolean(ok), detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}  ${name}${ok ? '' : '  -> ' + JSON.stringify(detail).slice(0, 600)}`) }
@@ -72,6 +72,52 @@ if (sections.has('passport')) {
     await c2.close()
   }
   check('Q-P10', 'responsive 320-1920: 1 / 2 / 4 domains per row (<768 / 768-1279 / >=1280), no overflow or clipping, axe WCAG 2.2 A/AA 0 on /my-journey', cols.every((c) => c.perRow === c.want && c.out === 0 && c.overflow <= 0 && c.ax.length === 0), { cols })
+}
+
+// ---------- K21-K24: Book and Science discovery preserved; cross-pillar navigation (no restricted binding) ----------
+if (sections.has('discovery')) {
+  const { ctx, page } = await newPage({ viewport: { width: 1440, height: 900 } })
+  const reqs = []
+  page.on('request', (r) => reqs.push(r.url()))
+  await page.goto(BASE + '/ideas', { waitUntil: 'networkidle' })
+  const d = await page.evaluate(() => {
+    const t = (e) => (e?.textContent ?? '').replace(/\s+/g, ' ').trim()
+    const sec = (id) => document.querySelector(`section[aria-labelledby="${id}"]`)
+    const book = sec('book-title'), water = sec('water-title')
+    const order = [...document.querySelectorAll('main section[aria-labelledby]')].map((s) => s.getAttribute('aria-labelledby'))
+    const qual = water?.querySelector('[data-copy="OD-J03-qualification"]')
+    const waterRest = water ? t(water).replace(t(qual), '') : ''
+    return {
+      order,
+      bookTitle: t(book?.querySelector('#book-title')), bookText: t(book),
+      bookDest: [...(book?.querySelectorAll('li.face-v3-destination') ?? [])].map((li) => [t(li.querySelector('.face-v3-destination__name')), t(li.querySelector('.face-v3-badge'))]),
+      bookLinks: book ? book.querySelectorAll('a[href]').length : -1, excerpts: book ? book.querySelectorAll('blockquote').length : -1,
+      sciDest: [...(sec('science-title')?.querySelectorAll('li.face-v3-destination') ?? [])].map((li) => [t(li.querySelector('.face-v3-destination__name')), t(li.querySelector('.face-v3-badge'))]),
+      kicker: t(water?.querySelector('.face-v3-kicker')), qual: t(qual),
+      domains: [...(water?.querySelectorAll(':scope .face-v3-list > li') ?? [])].map((li) => [t(li.querySelector('h3')), t(li.querySelector('h3 + .face-v3-item__meta')), t(li.querySelector('h3 ~ p.face-body'))]),
+      waterRest,
+      exps: sec('exp-title') ? sec('exp-title').querySelectorAll('li.face-v3-item').length : 0,
+      mainLinks: [...document.querySelectorAll('main a[href]')].map((a) => a.getAttribute('href')),
+    }
+  })
+  check('Q-D1', 'K21 Book discovery preserved: title, Manuscript In Development, five destinations with honest states, no excerpt, no link, no manuscript request', d.bookTitle === 'The Architecture of Adaptive Becoming' && /Manuscript In Development/.test(d.bookText) && JSON.stringify(d.bookDest) === JSON.stringify([['The Book', 'Manuscript In Development'], ['Read', 'Unavailable'], ['Living Companion', 'Unavailable'], ['Learning & Research', 'Planned Content'], ['My Reading', 'Unavailable']]) && d.excerpts === 0 && d.bookLinks === 0 && !reqs.some((u) => /manuscript|chapter|\/book\/|g-book/i.test(new URL(u).pathname)), { bookDest: d.bookDest, excerpts: d.excerpts, bookLinks: d.bookLinks })
+  check('Q-D2', 'K22 Scientific Atlas placement and taxonomy: Book → Scientific Intelligence → Water (Scientific Atlas · EXP-01) → Living Engine → Applied Explorations; five science destinations; seven explorations', JSON.stringify(d.order) === JSON.stringify(['book-title', 'science-title', 'water-title', 'engine-title', 'exp-title']) && d.kicker === 'Scientific Atlas · EXP-01 · The Future of Water' && JSON.stringify(d.sciDest) === JSON.stringify([['Scientific Atlas', 'Planned Content'], ['Physical Systems Explorer', 'Unavailable'], ['Computational Laboratory', 'Planned Content'], ['Evidence Library', 'Unavailable'], ['My Investigations', 'Unavailable']]) && d.exps === 7, { order: d.order, kicker: d.kicker, sciDest: d.sciDest, exps: d.exps })
+  check('Q-D3', 'K23 Water Across Civilizations: Afsluitdijk and Colorado existing, Kalpasar the only proposed; qualification verbatim', JSON.stringify(d.domains) === JSON.stringify([['Afsluitdijk, Netherlands', 'Historical & Existing Infrastructure', 'Existing Netherlands infrastructure.'], ['Colorado River, United States', 'Existing Basin Infrastructure', 'Existing United States basin and infrastructure.'], ['Kalpasar, India', 'Proposed Infrastructure', 'Proposed Gulf of Khambhat infrastructure.']]) && d.qual === 'A comparative research exploration of existing and proposed infrastructure. No institutional partnership or direct historical causality is implied.', { domains: d.domains, qual: d.qual })
+  check('Q-D4', 'K23 no unsupported claim in the Water section outside the qualification: no partnership, causality, lineage, completion or numeric result', !/partner|collaborat|in association|led to|caused|causal|inspired|lineage|completed|operational|validated|\d+(\.\d+)?\s?(%|km|m³|GW|MW)/i.test(d.waterRest), { waterRest: d.waterRest.slice(0, 400) })
+  const pills = d.mainLinks.filter((h) => h.startsWith('/worlds/'))
+  const bad = d.mainLinks.filter((h) => !/^\/worlds\/living-[a-z]+$/.test(h))
+  const statuses = []
+  for (const h of [...new Set(pills)]) statuses.push([h, (await page.request.get(BASE + h, { maxRedirects: 0 })).status()])
+  check('Q-D5', 'K24 /ideas links only to the four connected same-origin world pages (Sea, Frontier, Civilization, Engine), each 200 (no restricted manuscript, no external scientific artifact)', bad.length === 0 && JSON.stringify(statuses.map(([h]) => h).sort()) === JSON.stringify(['/worlds/living-civilization', '/worlds/living-engine', '/worlds/living-frontier', '/worlds/living-sea']) && statuses.every(([, s]) => s === 200), { bad, statuses })
+  const hops = []
+  for (const [label, path] of [['Discover', '/'], ['Living Worlds', '/worlds'], ['Ideas & Research', '/ideas'], ['Ecosystem', '/platforms'], ['My Journey', '/my-journey']]) {
+    await page.goto(BASE + '/ideas', { waitUntil: 'networkidle' })
+    await page.locator('header nav').getByRole('link', { name: label, exact: true }).first().click()
+    await page.waitForFunction((p) => location.pathname === p, path, { timeout: 10000 }).catch(() => {})
+    hops.push([label, new URL(page.url()).pathname, await page.locator('h1').count()])
+  }
+  check('Q-D6', 'K24 cross-pillar navigation from Ideas & Research reaches all five destinations, each with one h1', hops.every(([l, p, h], i) => p === ['/', '/worlds', '/ideas', '/platforms', '/my-journey'][i] && h === 1), { hops })
+  await ctx.close()
 }
 
 await browser.close()
