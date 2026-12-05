@@ -95,6 +95,18 @@ const streamkStatus = (s: FaceWatchItem['state']): WatchCardStatus => s
 const cinemakStatus = (i: FaceWatchItem): WatchCardStatus =>
   i.destination ? 'LISTED' : i.sourceAvailability === 'available' ? 'NOT_YET_WATCHABLE' : 'IN_DEVELOPMENT'
 
+/**
+ * FINAL-03 K18 (owner CD-WATCH-ORDER): Living Forest first, Living Symphony second, then every other eligible record
+ * in source order. Applied only to cards that survived reconciliation (eligibility is never changed by ordering), and
+ * keyed only on the world id the source itself declared (Face never infers a world). Stable.
+ */
+export const WATCH_WORLD_PRIORITY: readonly string[] = Object.freeze(['living-forest', 'living-symphony'])
+
+export function orderByWorldPriority<T>(items: readonly T[], worldOf: (item: T) => string | null): T[] {
+  const rank = (t: T) => { const i = WATCH_WORLD_PRIORITY.indexOf(worldOf(t) ?? ''); return i < 0 ? WATCH_WORLD_PRIORITY.length : i }
+  return items.map((t, i) => [t, i] as const).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([t]) => t)
+}
+
 export function reconcileWatch(
   streamkDoc: Record<string, unknown>,
   cinemakDoc: Record<string, unknown>,
@@ -173,16 +185,18 @@ export function reconcileWatch(
   }
 
   const paired = new Set(pairOf.values())
-  const cards: WatchCard[] = []
+  const ranked: { card: WatchCard; world: string | null }[] = []
   for (const s of sk.items) {
     const p = s.streamkProgramId!
     if (withheld.has(`sk:${p}`)) continue
     const ref = pairOf.get(p) ?? null
-    cards.push(card(s, `streamk:${p}`, streamkStatus(s.state), ref, ref ? byRef.get(ref) ?? null : null, linkAllowlist))
+    const film = ref ? byRef.get(ref) ?? null : null
+    ranked.push({ card: card(s, `streamk:${p}`, streamkStatus(s.state), ref, film, linkAllowlist), world: film?.relatedWorldId ?? s.relatedWorldId })
   }
   for (const c of ck.items) {
     if (withheld.has(`ck:${c.cinemakRef}`) || paired.has(c.cinemakRef!)) continue
-    cards.push(card(c, c.cinemakRef!, cinemakStatus(c), c.cinemakRef, c, linkAllowlist))
+    ranked.push({ card: card(c, c.cinemakRef!, cinemakStatus(c), c.cinemakRef, c, linkAllowlist), world: c.relatedWorldId })
   }
+  const cards: WatchCard[] = orderByWorldPriority(ranked, (r) => r.world).map((r) => r.card)
   return { cards, matched, conflicts, rejected: { streamk: sk.rejected.length, cinemak: ck.rejected.length } }
 }
