@@ -116,7 +116,7 @@ if (sections.has('discovery')) {
     await page.waitForFunction((p) => location.pathname === p, path, { timeout: 10000 }).catch(() => {})
     hops.push([label, new URL(page.url()).pathname, await page.locator('h1').count()])
   }
-  check('Q-D6', 'K24 cross-pillar navigation from Ideas & Research reaches all five destinations, each with one h1', hops.every(([l, p, h], i) => p === ['/', '/worlds', '/ideas', '/platforms', '/my-journey'][i] && h === 1), { hops })
+  check('Q-D6', 'K24 cross-pillar navigation from Ideas & Research reaches all five destinations, each with one h1', hops.every(([, p, h], i) => p === ['/', '/worlds', '/ideas', '/platforms', '/my-journey'][i] && h === 1), { hops })
   await ctx.close()
 }
 
