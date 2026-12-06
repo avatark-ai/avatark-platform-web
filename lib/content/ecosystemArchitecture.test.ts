@@ -117,14 +117,21 @@ test('T-8 Discover Echo targets the #echo panel', () => {
 // entry). Restoring the 3f073a3 row must reproduce the 3f073a3 bytes, so everything else stays pinned.
 const E04_ARENAK_OLD_ROW = "  { id: 'arenak', url: 'https://arenak.ai', classification: 'VERIFIED_PUBLIC', basis: 'HTTPS 200 via www redirect; public landing, no auth wall; registry public / coming online' },\n"
 
-test('T-9 product destination restrictions: 3f073a3 except the E04-5 ArenaK row; X-1 set', () => {
-  const src = read('lib', 'release', 'productDestinations.ts')
+// AVK-FACE-V3-FINAL-03C A08 (owner OD-A05-1) rebaseline: the only further approved change is the ALWAYS_PLAIN_TEXT block
+// (two comment lines + PrometheusK and StreamK added). Restoring both original blocks must reproduce the 3f073a3 bytes.
+const A08_PLAIN_OLD = "// Products that must render as plain text regardless of any audit result.\nconst ALWAYS_PLAIN_TEXT = new Set(['studiok'])\n"
+const A08_PLAIN_NEW = "// Products that must render as plain text regardless of any audit result.\n// AVK-FACE-V3-FINAL-03C A08 (owner OD-A05-1, extending OD-K31-1): PrometheusK and StreamK also stay plain text until a\n// fresh destination verification and integrated approval. Their 2026-11-05 audit rows above are kept unchanged as history.\nconst ALWAYS_PLAIN_TEXT = new Set(['studiok', 'prometheusk', 'streamk'])\n"
+
+test('T-9 product destination restrictions: 3f073a3 except the E04-5 ArenaK row and the FINAL-03C A08 block; X-1 set', () => {
+  const full = read('lib', 'release', 'productDestinations.ts')
+  assert.equal(full.split(A08_PLAIN_NEW).length, 2, 'A08 block present exactly once')
+  const src = full.replace(A08_PLAIN_NEW, A08_PLAIN_OLD)
   const a = src.indexOf('  // AVK-ECOSYSTEM-04-PREVIEW (E04-5)')
   const b = src.indexOf('\n', src.indexOf("{ id: 'arenak'", a)) + 1
   assert.ok(a > 0 && b > a)
   assert.equal(src.slice(a, b).split('\n').length - 1, 4, 'three comment lines + one row')
   assert.equal(sha(src.slice(0, a) + E04_ARENAK_OLD_ROW + src.slice(b)), 'bdb6adfd31ded7aae3153ece47f3f7cfe8bdcad99a30efac107be70b219e2fd5')
-  assert.deepEqual([...SCOPE_I_CLICKABLE_PRODUCT_URLS.keys()].sort(), ['prometheusk', 'streamk'])
+  assert.deepEqual([...SCOPE_I_CLICKABLE_PRODUCT_URLS.keys()].sort(), [])
 })
 
 test('T-10 (02R) EC-10 inert pill and EC-09 sit inside the WorldK panel, below its action; Echo panel has neither', () => {

@@ -37,7 +37,9 @@ export const X1_DESTINATION_AUDIT: readonly DestinationAudit[] = [
 ]
 
 // Products that must render as plain text regardless of any audit result.
-const ALWAYS_PLAIN_TEXT = new Set(['studiok'])
+// AVK-FACE-V3-FINAL-03C A08 (owner OD-A05-1, extending OD-K31-1): PrometheusK and StreamK also stay plain text until a
+// fresh destination verification and integrated approval. Their 2026-11-05 audit rows above are kept unchanged as history.
+const ALWAYS_PLAIN_TEXT = new Set(['studiok', 'prometheusk', 'streamk'])
 
 export const SCOPE_I_CLICKABLE_PRODUCT_URLS: ReadonlyMap<string, string> = new Map(
   X1_DESTINATION_AUDIT.filter((d) => d.classification === 'VERIFIED_PUBLIC' && !ALWAYS_PLAIN_TEXT.has(d.id)).map((d) => [d.id, d.url]),
