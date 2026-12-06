@@ -51,6 +51,13 @@ export const PUBLIC_DISCOVERY_INDEXABLE_HOSTS: readonly string[] = Object.freeze
 // the R1 Preview branch alias (stable prefix only, as for FACE_BRANCH_ALIAS below).
 const PROJECT_PRODUCTION_ALIASES = new Set(['avatark-platform-web.vercel.app', 'avatark-platform-web-avatark.vercel.app'])
 const R1_BRANCH_ALIAS = /^avatark-platform-web-git-release-avatark-face-v3-r1[a-z0-9-]*\.vercel\.app$/
+/**
+ * AVK-FACE-V3-HOSTED-PREVIEW-02 (HP-F1): Vercel generates per-deployment hostnames for this project with the project
+ * name TRUNCATED to `avatark-platform` (observed: avatark-platform-p7fi69pjr-avatark.vercel.app, dpl_Foj4YD9w), which
+ * DEPLOYMENT_URL above never matches. This narrow, project- and team-specific form is admitted ONLY as the
+ * deployment's own verified identity (isVerifiedOwnDeploymentHost) -- never as a free-standing allowlist entry.
+ */
+export const PUBLIC_DISCOVERY_DEPLOYMENT_HOST = /^avatark-platform-[a-z0-9]{9}-avatark\.vercel\.app$/
 /** Env that would contradict the R1 contract. Values are never read beyond "unset / 'false'". */
 export const PUBLIC_DISCOVERY_MUST_BE_UNSET = Object.freeze(['FACE_FIXTURE_PERSONA', 'SUPABASE_SERVICE_ROLE_KEY', 'ONBOARDING_RECEIPT_SECRET'])
 export const PUBLIC_DISCOVERY_MUST_BE_OFF = Object.freeze(['NEXT_PUBLIC_ACCOUNT_MOUNT_ENABLED', 'NEXT_PUBLIC_INSTITUTIONAL_SIGNIN_ENABLED', 'NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED'])
@@ -84,6 +91,19 @@ export function isAllowedPublicDiscoveryHost(host: string | null | undefined): b
   if (LOOPBACK_HOST.test(h)) return true
   if (PUBLIC_DISCOVERY_HOSTS.includes(h)) return true
   return PROJECT_PRODUCTION_ALIASES.has(h) || DEPLOYMENT_URL.test(h) || R1_BRANCH_ALIAS.test(h)
+}
+
+/**
+ * HOSTED-PREVIEW-02 (HP03): true only when `host` is THIS deployment's own generated URL: `VERCEL=1`, the
+ * platform-set system variable `VERCEL_URL` (never request-derived) has the narrow PUBLIC_DISCOVERY_DEPLOYMENT_HOST
+ * form, and `host` equals it exactly after the shared normalisation. Another deployment's URL, any other
+ * *.vercel.app host, and every host when VERCEL_URL is absent or malformed are refused.
+ */
+export function isVerifiedOwnDeploymentHost(host: string | null | undefined, env: ServingEnv): boolean {
+  if (env.VERCEL !== '1') return false
+  const own = normHost(env.VERCEL_URL)
+  const h = normHost(host)
+  return own !== null && h !== null && PUBLIC_DISCOVERY_DEPLOYMENT_HOST.test(own) && h === own
 }
 
 /** True only for the apex: every other admitted host (next.*, www, *.vercel.app, loopback) is served noindex. */
@@ -123,7 +143,9 @@ export function consumerServingRefusal(
     const envRefusal = publicDiscoveryEnvRefusal(env)
     if (envRefusal) return envRefusal
     const givenPd = hosts.filter((h): h is string => h !== null && h !== undefined)
-    if (givenPd.length === 0 || !givenPd.every(isAllowedPublicDiscoveryHost)) return 'host-not-allowed'
+    // HOSTED-PREVIEW-02: a host passes if it is on the public-discovery allowlist OR is this deployment's own verified
+    // generated URL. Every given host (Host and X-Forwarded-Host) must pass.
+    if (givenPd.length === 0 || !givenPd.every((h) => isAllowedPublicDiscoveryHost(h) || isVerifiedOwnDeploymentHost(h, env))) return 'host-not-allowed'
     return null
   }
   if (scope !== 'consumer-v2') return null
@@ -194,5 +216,8 @@ export function runtimeServingEnv(): ServingEnv {
     VERCEL_ENV: pick('VERCEL_ENV'),
     VERCEL_TARGET_ENV: pick('VERCEL_TARGET_ENV'),
     VERCEL_GIT_COMMIT_REF: pick('VERCEL_GIT_COMMIT_REF'),
+    // HOSTED-PREVIEW-02: the deployment's own generated hostname (Vercel system variable), used only by
+    // isVerifiedOwnDeploymentHost for the public-discovery scope.
+    VERCEL_URL: pick('VERCEL_URL'),
   }
 }

@@ -12,7 +12,8 @@ import { EXCLUDED_ROUTE_LIST } from './routeInventory.ts'
 import {
   FACE_PREVIEW_BRANCH, PUBLIC_DISCOVERY_HOSTS, PUBLIC_DISCOVERY_MUST_BE_OFF, PUBLIC_DISCOVERY_MUST_BE_UNSET,
   PUBLIC_DISCOVERY_PREVIEW_BRANCH, PUBLIC_DISCOVERY_PRODUCTION_BRANCH, consumerBuildRefusal, consumerServingRefusal,
-  isAllowedPublicDiscoveryHost, isIndexablePublicDiscoveryHost,
+  isAllowedPublicDiscoveryHost, isIndexablePublicDiscoveryHost, isVerifiedOwnDeploymentHost, PUBLIC_DISCOVERY_DEPLOYMENT_HOST,
+  runtimeServingEnv,
 } from './previewServing.ts'
 import { LEGACY_NOT_REDIRECTED, LEGACY_REDIRECTS, legacyRedirectFor } from './legacyContinuity.ts'
 import { PUBLIC_NOT_FOUND_HTML, legacyRedirectResponse, publicNotFoundResponse } from './denial.ts'
@@ -123,6 +124,84 @@ test('indexing: only the apex is indexable; every other admitted host is served 
   assert.equal(isIndexablePublicDiscoveryHost('Avatark.AI'), true)
   for (const h of ['www.avatark.ai', 'next.avatark.ai', 'avatark-platform-web.vercel.app', '127.0.0.1:3650', '', null]) assert.equal(isIndexablePublicDiscoveryHost(h), false, String(h))
   for (const h of PUBLIC_DISCOVERY_HOSTS) assert.equal(isAllowedPublicDiscoveryHost(h), true, h)
+})
+
+// --- AVK-FACE-V3-HOSTED-PREVIEW-02 (HP-F1): verified own-deployment host. AC-H*/NP-H* refer to
+// _claude_reports/AVK-FACE-V3-HOSTED-PREVIEW-02/01-HP01-HP04-REPRODUCTION-DESIGN-ACCEPTANCE.md (fixed before implementation).
+const OWN = 'avatark-platform-p7fi69pjr-avatark.vercel.app' // the real generated hostname of dpl_Foj4YD9w (HP02)
+const PREV_OWN = { ...PREV, VERCEL_URL: OWN }
+const PROD_OWN = { ...PROD, VERCEL_URL: OWN }
+const R1_ALIAS = 'avatark-platform-web-git-release-avatark-face-v3-r1-avatark.vercel.app'
+const PREVIEW_CV2 = { VERCEL: '1', VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: FACE_PREVIEW_BRANCH }
+
+test('AC-H1/AC-H2: the deployment answers on its own Vercel-generated (truncated-name) URL in Preview and Production', () => {
+  assert.equal(consumerServingRefusal(PD, PREV_OWN, [OWN]), null)
+  assert.equal(consumerServingRefusal(PD, PROD_OWN, [OWN]), null)
+  assert.equal(consumerServingRefusal(PD, PREV_OWN, [OWN, OWN]), null, 'Host + identical X-Forwarded-Host')
+  assert.equal(consumerServingRefusal(PD, PREV_OWN, ['AVATARK-PLATFORM-P7FI69PJR-AVATARK.VERCEL.APP']), null, 'case-insensitive like every host')
+  assert.equal(isVerifiedOwnDeploymentHost(OWN, PREV_OWN), true)
+})
+
+test('AC-H3: branch alias, custom domains and loopback decisions are unchanged by VERCEL_URL', () => {
+  for (const env of [PREV, PREV_OWN]) assert.equal(consumerServingRefusal(PD, env, [R1_ALIAS]), null)
+  for (const env of [PROD, PROD_OWN]) for (const h of PUBLIC_DISCOVERY_HOSTS) assert.equal(consumerServingRefusal(PD, env, [h]), null, h)
+  assert.equal(consumerServingRefusal(PD, {}, ['127.0.0.1:3650']), null)
+  assert.equal(isAllowedPublicDiscoveryHost(OWN), false, 'never a free-standing allowlist entry')
+})
+
+test('NP-H1/NP-H4: without a platform VERCEL_URL (or with VERCEL != 1) the generated host is refused', () => {
+  assert.equal(consumerServingRefusal(PD, PREV, [OWN]), 'host-not-allowed', 'VERCEL_URL unset')
+  assert.equal(consumerServingRefusal(PD, PROD, [OWN]), 'host-not-allowed')
+  assert.equal(isVerifiedOwnDeploymentHost(OWN, { VERCEL_URL: OWN }), false, 'VERCEL unset')
+  assert.equal(isVerifiedOwnDeploymentHost(OWN, { VERCEL: 'true', VERCEL_URL: OWN }), false, 'VERCEL must be exactly 1')
+  assert.equal(consumerServingRefusal(PD, { VERCEL_URL: OWN }, [OWN]), 'host-not-allowed', 'local run with a stray VERCEL_URL')
+  assert.equal(consumerServingRefusal(PD, { VERCEL_ENV: 'preview', VERCEL_URL: OWN }, [OWN]), 'malformed-runtime')
+})
+
+test('NP-H2: another deployment of the same project is refused (identity is exact, not a pattern)', () => {
+  for (const other of ['avatark-platform-9orug29iv-avatark.vercel.app', 'avatark-platform-kw8r37zqt-avatark.vercel.app', 'avatark-platform-p7fi69pjs-avatark.vercel.app'])
+    assert.equal(consumerServingRefusal(PD, PREV_OWN, [other]), 'host-not-allowed', other)
+})
+
+test('NP-H3: a VERCEL_URL outside the narrow project/team form never admits anything', () => {
+  for (const bad of ['evil.example', 'avatark-platform-p7fi69pjr-evil.vercel.app', 'x.avatark-platform-p7fi69pjr-avatark.vercel.app',
+    'avatark-platform-p7fi69pj-avatark.vercel.app', 'avatark-platform-p7fi69pjrr-avatark.vercel.app', 'avatark-platform-p7fi_9pjr-avatark.vercel.app',
+    'avatark-platform-p7fi69pjr-avatark.vercel.app.evil.example', 'avatark-platform-p7fi69pjr-avatark.vercel.app:443', 'other-project-p7fi69pjr-avatark.vercel.app', '']) {
+    assert.equal(PUBLIC_DISCOVERY_DEPLOYMENT_HOST.test(bad), false, bad)
+    assert.equal(consumerServingRefusal(PD, { ...PREV, VERCEL_URL: bad }, [bad]), 'host-not-allowed', `VERCEL_URL=${bad}`)
+  }
+})
+
+test('NP-H5/NP-H6: every given host must pass; port, trailing-dot and padded variants are not the identity', () => {
+  assert.equal(consumerServingRefusal(PD, PREV_OWN, [OWN, 'evil.example']), 'host-not-allowed')
+  assert.equal(consumerServingRefusal(PD, PREV_OWN, [OWN, 'avatark-platform-9orug29iv-avatark.vercel.app']), 'host-not-allowed')
+  assert.equal(consumerServingRefusal(PD, PREV_OWN, [R1_ALIAS, 'evil.example']), 'host-not-allowed')
+  for (const v of [`${OWN}:443`, `${OWN}.`, `${OWN}x`, `x${OWN}`]) assert.equal(consumerServingRefusal(PD, PREV_OWN, [v]), 'host-not-allowed', v)
+  assert.equal(consumerServingRefusal(PD, PREV_OWN, [`  ${OWN}  `]), null, 'whitespace trimmed by the shared normalisation, then identical')
+})
+
+test('NP-H7: consumer-v2 and institutional decisions are unchanged (VERCEL_URL is public-discovery only)', () => {
+  assert.equal(consumerServingRefusal(CV2, { ...PREVIEW_CV2, VERCEL_URL: OWN }, [OWN]), 'host-not-allowed')
+  assert.equal(consumerServingRefusal(CV2, { ...PROD, VERCEL_URL: OWN }, [OWN]), 'production-runtime')
+  assert.equal(consumerServingRefusal('institutional', PROD_OWN, ['anything']), null)
+  assert.equal(consumerServingRefusal('platform', PROD_OWN, ['anything']), null)
+})
+
+test('NP-H8/NP-H9: build admission ignores VERCEL_URL; the deployment host is never indexable', () => {
+  assert.equal(isIndexablePublicDiscoveryHost(OWN), false)
+  const src = readFileSync(join(root, 'lib/release/previewServing.ts'), 'utf8')
+  const build = src.slice(src.indexOf('export function consumerBuildRefusal'))
+  assert.ok(!/VERCEL_URL|isVerifiedOwnDeploymentHost/.test(build.slice(0, build.indexOf('\n}\n'))), 'build admission does not consult VERCEL_URL')
+})
+
+test('HP03: runtimeServingEnv reads VERCEL_URL from the platform environment only', () => {
+  const saved = process.env.VERCEL_URL
+  try {
+    process.env.VERCEL_URL = OWN
+    assert.equal(runtimeServingEnv().VERCEL_URL, OWN)
+    delete process.env.VERCEL_URL
+    assert.equal(runtimeServingEnv().VERCEL_URL, undefined)
+  } finally { if (saved === undefined) delete process.env.VERCEL_URL; else process.env.VERCEL_URL = saved }
 })
 
 // --- Build-time admission (consumerBuildRefusal via scripts/assert-release-target.ts) ---
