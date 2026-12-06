@@ -18,9 +18,14 @@ import { CONSUMER_URLS, PUBLIC_DISCOVERY_URLS } from './consumerRoutes.ts'
 // Identity broker routes), with its own production admission contract (lib/release/previewServing.ts). It is
 // a separate scope so that 'consumer-v2' keeps every protected-preview refusal it has and 'institutional'
 // keeps every byte.
+//
+// AVK-FACE-V3-PRD-READY-02 (PR54): THIS commit is the R1 release candidate and sets the constant to
+// 'public-discovery'. Building it is still fail-closed: scripts/assert-release-target.ts refuses any hosted
+// target other than the Production branch / the R1 Preview branch, and any conflicting configuration. No
+// deployment is authorised by this commit (public NO-GO stands).
 export type ReleaseScope = 'institutional' | 'consumer-v2' | 'public-discovery' | 'platform'
 
-export const RELEASE_SCOPE: ReleaseScope = 'institutional'
+export const RELEASE_SCOPE: ReleaseScope = 'public-discovery'
 
 /**
  * True in every deny-by-default public-face scope: 'institutional' and 'consumer-v2'. In both, the V1-I

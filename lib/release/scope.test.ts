@@ -10,9 +10,12 @@ const NF = { kind: 'DENY', status: 404 }
 const NA = { kind: 'DENY', status: 405 }
 const concrete = (pattern: string) => pattern.replace(/\[[^\]]+\]/g, 'sample-1')
 
-test('scope is the institutional code constant', () => {
-  assert.equal(RELEASE_SCOPE, 'institutional')
+// AVK-FACE-V3-PRD-READY-02 (PR54): the candidate's code constant is 'public-discovery' (OD-PR-1: institutional plus
+// governed discovery). It still carries the V1-I institutional behaviour (isInstitutionalScope is true).
+test('scope is the public-discovery code constant (institutional behaviour retained)', () => {
+  assert.equal(RELEASE_SCOPE, 'public-discovery')
   assert.equal(isInstitutionalScope(), true)
+  assert.equal(isInstitutionalScope('institutional'), true)
 })
 
 test('frozen inventory: exactly 25 institutional URLs and the exact 12 Canon plate slugs', () => {
@@ -43,7 +46,13 @@ test('T1b: unknown paths, unknown plate slugs and normalisation tricks are denie
     '/%61dmin', '/ecosyste%6D', '//admin', '/admin.png', '/admin/', '/auth', '/auth/', '/file.svg', '/next.svg',
     '/sitemap.xml', '/.well-known/x', '/_next/static/../../admin', '/index', '/page', '',
   ]
-  for (const p of unknown) assert.deepEqual(decideRequest('GET', p), NF, JSON.stringify(p))
+  // AVK-FACE-V3-PRD-READY-02: pinned to the institutional scope explicitly (the code constant is now 'public-discovery').
+  for (const p of unknown) assert.deepEqual(decideRequest('GET', p, 'institutional'), NF, JSON.stringify(p))
+  // public-discovery serves exactly one extra resource from this list (/sitemap.xml); everything else stays 404.
+  for (const p of unknown) {
+    const expected = p === '/sitemap.xml' ? ALLOW : NF
+    assert.deepEqual(decideRequest('GET', p, 'public-discovery'), expected, `public-discovery ${JSON.stringify(p)}`)
+  }
 })
 
 test('T1c: unsupported methods on allowed paths are 405, including Server Action POSTs', () => {
