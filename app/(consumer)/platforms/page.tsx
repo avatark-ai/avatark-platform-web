@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { guardConsumerSegment } from '@/lib/release/guards'
 import { ECOSYSTEM_COPY, V3_PATHWAYS, V3_PILLARS } from '@/lib/face/v3/copy'
+import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
 // AVK-FACE-V3-ENG-01 (V08) / FINAL-02A H11: the consumer "Ecosystem" primary destination. Shows ONLY the four DT4 pillars and
 // their platforms exactly as frozen in G05 §1.2 item 3, plus the four visitor pathways (CPY-PATH-01). No
@@ -9,7 +10,7 @@ import { ECOSYSTEM_COPY, V3_PATHWAYS, V3_PILLARS } from '@/lib/face/v3/copy'
 // full institutional overview is the protected V1-I `/ecosystem` page, linked same-origin and unchanged.
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
-  return { title: 'Ecosystem — AvatarK', description: ECOSYSTEM_COPY.supporting }
+  return withFaceOpenGraph('/platforms', { title: 'Ecosystem — AvatarK', description: ECOSYSTEM_COPY.supporting })
 }
 
 export default function PlatformsPage() {

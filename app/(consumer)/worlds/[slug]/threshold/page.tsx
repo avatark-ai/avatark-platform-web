@@ -4,6 +4,7 @@ import { guardConsumerSegment } from '@/lib/release/guards'
 import { worldBySlug } from '@/lib/face/registry/catalogue'
 import { THRESHOLD_WORLD_SLUGS } from '@/lib/face/threshold'
 import { Threshold } from '@/components/face/threshold/Threshold'
+import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
 // AVK-FACE-V2-C02-5: cinematic threshold. Only worlds with an approved threshold (Living Forest) have one;
 // every other slug is 404 here and denied by the proxy allowlist.
@@ -18,7 +19,7 @@ type Params = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   guardConsumerSegment()
   const world = worldBySlug((await params).slug)
-  return world ? { title: `${world.name} threshold — AvatarK` } : {}
+  return world ? withFaceOpenGraph(`/worlds/${world.slug}/threshold`, { title: `${world.name} threshold — AvatarK` }) : {}
 }
 
 export default async function ThresholdPage({ params }: Params) {

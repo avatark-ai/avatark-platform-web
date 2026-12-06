@@ -1,11 +1,23 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { updateSession } from '@/lib/supabase/proxy'
-import { RELEASE_SCOPE, decideRequest, isConsumerV2Scope, isInstitutionalScope } from '@/lib/release/scope'
+import { RELEASE_SCOPE, decideRequest, isInstitutionalScope, isPublicDiscoveryScope, servesFaceConsumer } from '@/lib/release/scope'
 import { isConsumerCspPath } from '@/lib/release/consumerRoutes'
-import { CONSUMER_CSP } from '@/lib/release/securityHeaders'
-import { denialResponse } from '@/lib/release/denial'
+import { CONSUMER_CSP, INSTITUTIONAL_CSP_ENFORCED } from '@/lib/release/securityHeaders'
+import { denialResponse, legacyRedirectResponse, publicNotFoundResponse } from '@/lib/release/denial'
+import { legacyRedirectFor } from '@/lib/release/legacyContinuity'
+import { canonicalLinkHeader } from '@/lib/release/publicDiscovery'
 import { canonicalConsumerUrl } from '@/lib/face/queryPolicy'
-import { consumerServingRefusal, refusalResponse, runtimeServingEnv } from '@/lib/release/previewServing'
+import { consumerServingRefusal, isIndexablePublicDiscoveryHost, refusalResponse, runtimeServingEnv } from '@/lib/release/previewServing'
+
+// AVK-FACE-V3-PRD-READY-02 (PR45): public-discovery representation headers on every served page -- noindex on every
+// host except the apex (protected review, staging and next.avatark.ai stay out of indexes) and the HTTP canonical
+// Link for indexable pages (keeps the V1-I HTML byte-identical).
+function withPublicDiscoveryHeaders(res: NextResponse, request: NextRequest): NextResponse {
+  if (!isIndexablePublicDiscoveryHost(request.headers.get('host'))) res.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  const link = canonicalLinkHeader(request.nextUrl.pathname)
+  if (link) res.headers.set('Link', link)
+  return res
+}
 
 // AVK-PROD-03A (C2/C3, L1): deny-by-default allowlist, evaluated first on every request.
 // In the institutional scope an allowed request passes straight through: no Supabase session
@@ -19,11 +31,20 @@ export async function proxy(request: NextRequest) {
     return refusalResponse()
   }
   if (isInstitutionalScope()) {
+    // AVK-FACE-V3-PRD-READY-02 (PR38/PR39): public-discovery only -- legacy avatark.ai paths redirect to FIXED internal
+    // targets (never carrying the path, query or token) before the allowlist decision. GET/HEAD only.
+    if (isPublicDiscoveryScope() && (request.method === 'GET' || request.method === 'HEAD')) {
+      const legacy = legacyRedirectFor(request.nextUrl.pathname)
+      if (legacy) return legacyRedirectResponse(legacy.target, legacy.status)
+    }
     const decision = decideRequest(request.method, request.nextUrl.pathname)
-    if (decision.kind === 'DENY') return denialResponse(decision.status)
-    // AVK-FACE-V2-C02-9: consumer-v2 only -- enforce the consumer CSP on Face V2 pages. The institutional
-    // scope (default) and every V1-I page keep exactly the existing report-only policy.
-    if (isConsumerV2Scope() && isConsumerCspPath(request.nextUrl.pathname)) {
+    if (decision.kind === 'DENY') {
+      // PR46: the public-discovery 404 is a branded static page; every other scope keeps the plain-text denial.
+      return decision.status === 404 && isPublicDiscoveryScope() ? publicNotFoundResponse() : denialResponse(decision.status)
+    }
+    // AVK-FACE-V2-C02-9: Face consumer scopes only -- enforce the consumer CSP on Face pages. The institutional
+    // scope (default) and every V1-I page keep exactly the existing report-only policy (outside public-discovery).
+    if (servesFaceConsumer() && isConsumerCspPath(request.nextUrl.pathname)) {
       // AVK-FACE-V2-VP01-K: Face pages accept only their own query keys; anything else (identity-like
       // values included) is redirected to the canonical URL before any render (lib/face/queryPolicy.ts).
       const canonical = canonicalConsumerUrl(request.nextUrl.pathname, request.nextUrl.search, isConsumerCspPath, request.headers)
@@ -34,7 +55,13 @@ export async function proxy(request: NextRequest) {
       }
       const res = NextResponse.next()
       res.headers.set('Content-Security-Policy', CONSUMER_CSP)
-      return res
+      return isPublicDiscoveryScope() ? withPublicDiscoveryHeaders(res, request) : res
+    }
+    if (isPublicDiscoveryScope()) {
+      // PR44 (OD-PR-6): public-discovery enforces the V1-I policy on the institutional pages too.
+      const res = NextResponse.next()
+      res.headers.set('Content-Security-Policy', INSTITUTIONAL_CSP_ENFORCED)
+      return withPublicDiscoveryHeaders(res, request)
     }
     return NextResponse.next()
   }

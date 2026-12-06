@@ -13,7 +13,12 @@
 //   * build time: on Vercel, a consumer-v2 build fails unless it is a Preview build of exactly
 //     FACE_PREVIEW_BRANCH. A merge of the scope commit into the Production branch (or any other branch) fails.
 //
-// Inert in every other scope: 'institutional' and 'platform' always get null (V1 parity is unaffected).
+// Inert in 'institutional' and 'platform': they always get null (V1 parity is unaffected).
+//
+// AVK-FACE-V3-PRD-READY-02 (OD-PR-1): 'public-discovery' has its OWN admission contract, evaluated by the same two
+// functions (so the proxy's first statement is unchanged). It may serve Production, but only on an explicit host
+// allowlist, only from the Production branch or the R1 Preview branch, and its build refuses any conflicting
+// configuration (fixture identity, broker, account mount, sign-in, secrets) or any malformed Vercel environment.
 // Pure module (no next/* imports) so it loads under `node --test` and inside proxy.ts alike.
 import type { ReleaseScope } from './scope.ts'
 import { SECURITY_HEADERS } from './securityHeaders.ts'
@@ -34,11 +39,29 @@ const DEPLOYMENT_URL = /^avatark-platform-web-[a-z0-9]{9}-avatark\.vercel\.app$/
 
 export type ServingEnv = Readonly<Record<string, string | undefined>>
 
+// --- public-discovery (Face V3 R1) admission constants. Code constants, never environment variables. ---
+/** The Vercel Production branch of this project (unchanged hosted configuration, recorded 2026-11-24). */
+export const PUBLIC_DISCOVERY_PRODUCTION_BRANCH = 'platform/foundation-20260714'
+/** The only branch whose Vercel Preview may build the public-discovery scope (owner-confirmable name). */
+export const PUBLIC_DISCOVERY_PREVIEW_BRANCH = 'release/avatark-face-v3-r1'
+/** Custom domains the R1 release may answer on. Indexable: only the apex (see PUBLIC_DISCOVERY_INDEXABLE_HOSTS). */
+export const PUBLIC_DISCOVERY_HOSTS: readonly string[] = Object.freeze(['avatark.ai', 'www.avatark.ai', 'next.avatark.ai'])
+export const PUBLIC_DISCOVERY_INDEXABLE_HOSTS: readonly string[] = Object.freeze(['avatark.ai'])
+// This project's own Vercel hosts (SSO-protected; always noindex): the production aliases, per-deployment URLs and
+// the R1 Preview branch alias (stable prefix only, as for FACE_BRANCH_ALIAS below).
+const PROJECT_PRODUCTION_ALIASES = new Set(['avatark-platform-web.vercel.app', 'avatark-platform-web-avatark.vercel.app'])
+const R1_BRANCH_ALIAS = /^avatark-platform-web-git-release-avatark-face-v3-r1[a-z0-9-]*\.vercel\.app$/
+/** Env that would contradict the R1 contract. Values are never read beyond "unset / 'false'". */
+export const PUBLIC_DISCOVERY_MUST_BE_UNSET = Object.freeze(['FACE_FIXTURE_PERSONA', 'SUPABASE_SERVICE_ROLE_KEY', 'ONBOARDING_RECEIPT_SECRET'])
+export const PUBLIC_DISCOVERY_MUST_BE_OFF = Object.freeze(['NEXT_PUBLIC_ACCOUNT_MOUNT_ENABLED', 'NEXT_PUBLIC_INSTITUTIONAL_SIGNIN_ENABLED', 'NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED'])
+
 export type RefusalReason =
   | 'production-runtime'
   | 'vercel-non-preview-runtime'
   | 'vercel-wrong-branch'
   | 'host-not-allowed'
+  | 'vercel-unsupported-runtime'
+  | 'malformed-runtime'
 
 export function isAllowedPreviewHost(host: string | null | undefined): boolean {
   if (!host) return false
@@ -48,8 +71,47 @@ export function isAllowedPreviewHost(host: string | null | undefined): boolean {
   return FACE_BRANCH_ALIAS.test(h) || DEPLOYMENT_URL.test(h)
 }
 
+const normHost = (host: string | null | undefined): string | null => {
+  if (!host) return null
+  const h = host.trim().toLowerCase()
+  return h.length === 0 || h.length > 253 ? null : h
+}
+
+/** public-discovery host allowlist: loopback, the three custom domains, this project's own *.vercel.app hosts. */
+export function isAllowedPublicDiscoveryHost(host: string | null | undefined): boolean {
+  const h = normHost(host)
+  if (!h) return false
+  if (LOOPBACK_HOST.test(h)) return true
+  if (PUBLIC_DISCOVERY_HOSTS.includes(h)) return true
+  return PROJECT_PRODUCTION_ALIASES.has(h) || DEPLOYMENT_URL.test(h) || R1_BRANCH_ALIAS.test(h)
+}
+
+/** True only for the apex: every other admitted host (next.*, www, *.vercel.app, loopback) is served noindex. */
+export function isIndexablePublicDiscoveryHost(host: string | null | undefined): boolean {
+  const h = normHost(host)
+  return h !== null && PUBLIC_DISCOVERY_INDEXABLE_HOSTS.includes(h)
+}
+
+/** Shared public-discovery environment rule (runtime and build): null = admissible. */
+function publicDiscoveryEnvRefusal(env: ServingEnv): RefusalReason | null {
+  if (!env.VERCEL) {
+    // Local certification only: a Vercel environment name without VERCEL is a malformed configuration.
+    return env.VERCEL_ENV !== undefined || env.VERCEL_TARGET_ENV !== undefined ? 'malformed-runtime' : null
+  }
+  if (env.VERCEL_TARGET_ENV !== undefined && env.VERCEL_TARGET_ENV !== env.VERCEL_ENV) return 'vercel-unsupported-runtime'
+  if (env.VERCEL_ENV === 'production') {
+    if (env.VERCEL_GIT_COMMIT_REF !== undefined && env.VERCEL_GIT_COMMIT_REF !== PUBLIC_DISCOVERY_PRODUCTION_BRANCH) return 'vercel-wrong-branch'
+    return null
+  }
+  if (env.VERCEL_ENV === 'preview') {
+    if (env.VERCEL_GIT_COMMIT_REF !== undefined && env.VERCEL_GIT_COMMIT_REF !== PUBLIC_DISCOVERY_PREVIEW_BRANCH) return 'vercel-wrong-branch'
+    return null
+  }
+  return 'vercel-unsupported-runtime'
+}
+
 /**
- * Runtime decision for one request. null = serve normally. Only 'consumer-v2' can ever be refused.
+ * Runtime decision for one request. null = serve normally. Only 'consumer-v2' and 'public-discovery' can ever be refused.
  * `hosts` are the request's Host and, when present, X-Forwarded-Host: every one given must be allowed.
  */
 export function consumerServingRefusal(
@@ -57,6 +119,13 @@ export function consumerServingRefusal(
   env: ServingEnv,
   hosts: ReadonlyArray<string | null | undefined>,
 ): RefusalReason | null {
+  if (scope === 'public-discovery') {
+    const envRefusal = publicDiscoveryEnvRefusal(env)
+    if (envRefusal) return envRefusal
+    const givenPd = hosts.filter((h): h is string => h !== null && h !== undefined)
+    if (givenPd.length === 0 || !givenPd.every(isAllowedPublicDiscoveryHost)) return 'host-not-allowed'
+    return null
+  }
   if (scope !== 'consumer-v2') return null
   if (env.VERCEL_ENV === 'production' || env.VERCEL_TARGET_ENV === 'production') return 'production-runtime'
   if (env.VERCEL) {
@@ -73,7 +142,27 @@ export function consumerServingRefusal(
  * Build-time decision (scripts/assert-release-target.ts). null = build may proceed. Off Vercel (local
  * certification) a consumer-v2 build is allowed: it can then serve loopback hosts only (runtime rule).
  */
-export function consumerBuildRefusal(scope: ReleaseScope, env: ServingEnv): string | null {
+export interface CodeFlags {
+  readonly fixtureIdentityEnabled: boolean
+  readonly brokerIntegrationEnabled: boolean
+}
+
+export function consumerBuildRefusal(scope: ReleaseScope, env: ServingEnv, flags?: CodeFlags): string | null {
+  if (scope === 'public-discovery') {
+    // Fail closed when the caller cannot vouch for the code constants.
+    if (!flags) return 'public-discovery build requires the identity code flags'
+    if (flags.fixtureIdentityEnabled) return 'public-discovery never builds with fixture identity enabled'
+    if (flags.brokerIntegrationEnabled) return 'public-discovery never builds with the Identity broker enabled'
+    for (const k of PUBLIC_DISCOVERY_MUST_BE_UNSET) if (env[k] !== undefined) return `public-discovery conflicting configuration: ${k} must be unset`
+    for (const k of PUBLIC_DISCOVERY_MUST_BE_OFF) if (env[k] !== undefined && env[k] !== 'false') return `public-discovery conflicting configuration: ${k} must be unset or false`
+    const r = publicDiscoveryEnvRefusal(env)
+    if (r === 'malformed-runtime') return 'public-discovery malformed environment: VERCEL_ENV/VERCEL_TARGET_ENV without VERCEL'
+    if (r === 'vercel-unsupported-runtime') return 'public-discovery builds on Vercel only for production or preview'
+    if (r === 'vercel-wrong-branch') return 'public-discovery builds only on the Production branch (production) or the R1 branch (preview)'
+    // Vercel always exposes the branch at build time; a hosted build without it cannot be admitted.
+    if (env.VERCEL && env.VERCEL_GIT_COMMIT_REF === undefined) return 'public-discovery hosted build without a branch'
+    return null
+  }
   if (scope !== 'consumer-v2') return null
   if (env.VERCEL_ENV === 'production' || env.VERCEL_TARGET_ENV === 'production') return 'consumer-v2 scope must never build for Production'
   if (!env.VERCEL) return null

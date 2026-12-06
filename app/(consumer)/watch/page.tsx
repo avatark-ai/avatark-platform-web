@@ -4,12 +4,13 @@ import { faceCopy } from '@/lib/face/content/faceCopy'
 import { ComingSoonDestination } from '@/components/face/home/ComingSoonDestination'
 import { WatchCatalogue } from '@/components/face/watch/WatchCatalogue'
 import { WATCH_CATALOGUE } from '@/lib/face/catalog/snapshot'
+import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
 // AVK-FACE-V2-C02-5 / C03-0: Watch. Lists the titles reconciled from the certified CinemaK and StreamK
 // catalogues (lib/face/catalog); with no title it falls back to the honest empty state.
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
-  return { title: 'Watch — AvatarK', description: 'Stories and films from the Living Worlds.' }
+  return withFaceOpenGraph('/watch', { title: 'Watch — AvatarK', description: 'Stories and films from the Living Worlds.' })
 }
 
 export default function WatchPage() {

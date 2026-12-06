@@ -11,12 +11,14 @@ import { getCanonContent } from '@/lib/content/foundation'
 import { resolveSite } from '@/lib/sites/resolveSite'
 import { EchoLanding } from '@/components/echo/landing/EchoLanding'
 // AVK-FACE-V2-C02-5 (owner OD-04): in the consumer-v2 scope `/` is the Face V2 consumer homepage; in the
-// institutional scope (the default) this file renders exactly the V1-I homepage below.
-import { isConsumerV2Scope } from '@/lib/release/scope'
+// institutional scope (the default) this file renders exactly the V1-I homepage below. AVK-FACE-V3-PRD-READY-02:
+// the public-discovery scope serves the same consumer homepage (servesFaceConsumer).
+import { servesFaceConsumer } from '@/lib/release/scope'
 import { ConsumerHomePage, consumerHomeMetadata } from '@/components/face/home/ConsumerHomePage'
+import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
 export async function generateMetadata(): Promise<Metadata> {
-  if (isConsumerV2Scope()) return consumerHomeMetadata
+  if (servesFaceConsumer()) return withFaceOpenGraph('/', consumerHomeMetadata)
   const site = await resolveSite()
   if (site === 'echo') {
     return {
@@ -33,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  if (isConsumerV2Scope()) return <ConsumerHomePage />
+  if (servesFaceConsumer()) return <ConsumerHomePage />
   const site = await resolveSite()
   if (site === 'echo') {
     return <EchoLanding />

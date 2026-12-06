@@ -82,7 +82,9 @@ test('every consumer page guards its component and generateMetadata as the first
       assert.ok(handlers.length > 0, `${r}: route.ts must export function-declared method handlers`)
       for (const x of handlers) {
         if (x.name.startsWith('default')) continue
-        assert.equal(x.firstStatement, 'const blocked = blockNonConsumerRoute()', `${r} ${x.name}`)
+        // AVK-FACE-V3-PRD-READY-02: the Identity broker handlers are protected-preview-only (blockNonBrokerScope).
+        const guard = r.startsWith('/auth/broker/') ? 'blockNonBrokerScope' : 'blockNonConsumerRoute'
+        assert.equal(x.firstStatement, `const blocked = ${guard}()`, `${r} ${x.name}`)
         assert.equal(x.secondStatement, 'if (blocked) return blocked', `${r} ${x.name}`)
       }
     }
@@ -115,5 +117,5 @@ test('X-1: only `/` and exact consumer URLs get the enforced CSP; V1-I pages nev
   for (const u of CONSUMER_URLS) assert.equal(isConsumerCspPath(u), true, u)
   for (const u of INSTITUTIONAL_URLS.filter((x) => x !== '/')) assert.equal(isConsumerCspPath(u), false, u)
   const proxy = readFileSync(join(process.cwd(), 'proxy.ts'), 'utf8')
-  assert.match(proxy, /if \(isConsumerV2Scope\(\) && isConsumerCspPath\(request\.nextUrl\.pathname\)\)/)
+  assert.match(proxy, /if \(servesFaceConsumer\(\) && isConsumerCspPath\(request\.nextUrl\.pathname\)\)/)
 })

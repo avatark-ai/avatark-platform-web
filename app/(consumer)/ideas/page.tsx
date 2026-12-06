@@ -13,6 +13,7 @@ import { UnavailableState } from '@/components/face/v3/BoundaryStates'
 import { AssetFrame } from '@/components/face/v3/AssetFrame'
 import { WorldArt } from '@/components/face/worlds/WorldArt'
 import { LabelGuide } from '@/components/face/v3/LabelGuide'
+import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
 // AVK-FACE-V3-ENG-01 (V10): Ideas & Research. A READ-ONLY presentation seam for G-BOOK (Session B) and
 // G-SCIENCE (DT4I).
@@ -22,7 +23,7 @@ import { LabelGuide } from '@/components/face/v3/LabelGuide'
 // a link, because none exists as a route. Nothing is bound, run or claimed.
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
-  return { title: 'Ideas & Research — AvatarK', description: `${BOOK_TITLE}, the Scientific Atlas, Water Across Civilizations and the Applied Explorations.` }
+  return withFaceOpenGraph('/ideas', { title: 'Ideas & Research — AvatarK', description: `${BOOK_TITLE}, the Scientific Atlas, Water Across Civilizations and the Applied Explorations.` })
 }
 
 const understand = V3_PATHWAYS.find((p) => p.label === 'Understand')!

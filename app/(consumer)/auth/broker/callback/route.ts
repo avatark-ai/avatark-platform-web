@@ -1,4 +1,4 @@
-import { blockNonConsumerRoute } from '@/lib/release/guards'
+import { blockNonBrokerScope } from '@/lib/release/guards'
 import { brokerConfig } from '@/lib/face/identity/broker'
 import { handleCallback } from '@/lib/face/identity/routes'
 
@@ -7,7 +7,7 @@ import { handleCallback } from '@/lib/face/identity/routes'
 export const dynamic = 'force-dynamic'
 
 export async function GET(request: Request) {
-  const blocked = blockNonConsumerRoute()
+  const blocked = blockNonBrokerScope()
   if (blocked) return blocked
   return handleCallback(request, brokerConfig())
 }

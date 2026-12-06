@@ -49,8 +49,11 @@ export const EXCLUDE_ROUTES = {
   roadmap: ['/roadmap'],
 } as const
 
-/** Framework routes: Next.js internals plus the favicon and robots.txt metadata routes. */
-export const FRAMEWORK_ROUTES = ['/_global-error', '/_not-found', '/favicon.ico', '/robots.txt'] as const
+/**
+ * Framework routes: Next.js internals plus the favicon, robots.txt and (AVK-FACE-V3-PRD-READY-02) sitemap.xml metadata
+ * routes. /sitemap.xml is allowlisted by the proxy in the public-discovery scope only and returns [] elsewhere (L2).
+ */
+export const FRAMEWORK_ROUTES = ['/_global-error', '/_not-found', '/favicon.ico', '/robots.txt', '/sitemap.xml'] as const
 
 export const EXCLUDED_ROUTE_LIST: readonly string[] = Object.values(EXCLUDE_ROUTES).flat()
 

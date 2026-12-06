@@ -6,13 +6,19 @@
 //
 // Pure module (no next/* imports) so it loads under `node --test` and inside proxy.ts alike.
 import { APPROVED_LEGAL_PATHS } from './legalGate.ts'
-import { CONSUMER_URLS } from './consumerRoutes.ts'
+import { CONSUMER_URLS, PUBLIC_DISCOVERY_URLS } from './consumerRoutes.ts'
 
 // AVK-FACE-V2-C02-1: a third scope, 'consumer-v2', adds the Face V2 consumer routes
 // (lib/release/consumerRoutes.ts) to the SAME deny-by-default allowlist. It is not a widening of the
 // institutional build: the default constant below stays 'institutional', and only the explicitly labelled
 // local owner-review commit (C02-R) may switch it.
-export type ReleaseScope = 'institutional' | 'consumer-v2' | 'platform'
+//
+// AVK-FACE-V3-PRD-READY-02 (owner OD-PR-1, AVK-CC-OWNER-AUTH-20261206-02): a fourth scope, 'public-discovery', is
+// the governed Face V3 R1 public release: the institutional pages plus the consumer DISCOVERY routes (never the
+// Identity broker routes), with its own production admission contract (lib/release/previewServing.ts). It is
+// a separate scope so that 'consumer-v2' keeps every protected-preview refusal it has and 'institutional'
+// keeps every byte.
+export type ReleaseScope = 'institutional' | 'consumer-v2' | 'public-discovery' | 'platform'
 
 export const RELEASE_SCOPE: ReleaseScope = 'institutional'
 
@@ -23,12 +29,22 @@ export const RELEASE_SCOPE: ReleaseScope = 'institutional'
  * lets scripts/v1-route-parity.mjs prove the 24 non-home V1-I URLs byte-identical in either scope.
  */
 export function isInstitutionalScope(scope: ReleaseScope = RELEASE_SCOPE): boolean {
-  return scope === 'institutional' || scope === 'consumer-v2'
+  return scope === 'institutional' || scope === 'consumer-v2' || scope === 'public-discovery'
 }
 
-/** True only in the Face V2 consumer scope: the consumer routes are served and `/` is the consumer home. */
+/** True only in the Face V2 consumer scope (protected preview). Gates the Identity broker routes. */
 export function isConsumerV2Scope(scope: ReleaseScope = RELEASE_SCOPE): boolean {
   return scope === 'consumer-v2'
+}
+
+/** True only in the governed Face V3 R1 public-discovery scope. */
+export function isPublicDiscoveryScope(scope: ReleaseScope = RELEASE_SCOPE): boolean {
+  return scope === 'public-discovery'
+}
+
+/** True where the Face consumer pages render and `/` is the consumer home: 'consumer-v2' and 'public-discovery'. */
+export function servesFaceConsumer(scope: ReleaseScope = RELEASE_SCOPE): boolean {
+  return scope === 'consumer-v2' || scope === 'public-discovery'
 }
 
 // The exact 12 Canon plate slugs (AVK-PROD-02R frozen inventory). Pinned here as a closed list;
@@ -80,6 +96,11 @@ const STATIC_ASSET_PREFIX = '/_next/static/'
 const ALLOWED = new Set<string>([...INSTITUTIONAL_URLS, ...APPROVED_LEGAL_PATHS, ...FRAMEWORK_PATHS])
 // AVK-FACE-V2-C02-1: consumer-v2 adds only exact consumer URLs; GET/HEAD-only applies to them too.
 const CONSUMER_ALLOWED = new Set<string>(CONSUMER_URLS)
+// AVK-FACE-V3-PRD-READY-02: public-discovery adds only the discovery subset of the consumer URLs (no broker
+// routes) and the public discovery resources below.
+const PUBLIC_DISCOVERY_ALLOWED = new Set<string>(PUBLIC_DISCOVERY_URLS)
+export const PUBLIC_DISCOVERY_RESOURCE_PATHS = ['/sitemap.xml'] as const
+const PUBLIC_DISCOVERY_RESOURCES = new Set<string>(PUBLIC_DISCOVERY_RESOURCE_PATHS)
 const ALLOWED_METHODS = new Set(['GET', 'HEAD'])
 
 export type RequestDecision =
@@ -98,6 +119,7 @@ export function decideRequest(method: string, pathname: string, scope: ReleaseSc
   const allowedPath =
     ALLOWED.has(pathname) ||
     (isConsumerV2Scope(scope) && CONSUMER_ALLOWED.has(pathname)) ||
+    (isPublicDiscoveryScope(scope) && (PUBLIC_DISCOVERY_ALLOWED.has(pathname) || PUBLIC_DISCOVERY_RESOURCES.has(pathname))) ||
     (pathname.startsWith(STATIC_ASSET_PREFIX) && !pathname.includes('..'))
   if (!allowedPath) return { kind: 'DENY', status: 404 }
   if (!ALLOWED_METHODS.has(method.toUpperCase())) return { kind: 'DENY', status: 405 }

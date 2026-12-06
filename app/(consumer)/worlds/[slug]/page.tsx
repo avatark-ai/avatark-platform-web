@@ -14,6 +14,7 @@ import { AvailabilityBadge, WorldCard } from '@/components/face/worlds/WorldCard
 import { WorldSwitcher } from '@/components/face/worlds/WorldSwitcher'
 import { WorldTabs } from '@/components/face/detail/WorldTabs'
 import { THRESHOLD_WORLD_SLUGS } from '@/lib/face/threshold'
+import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
 // AVK-FACE-V2-C02-4: reusable World Detail template for all 15 worlds (G05 D-5).
 // Exact slugs only: unknown slugs are 404 (dynamicParams = false; proxy allowlist also denies them).
@@ -30,10 +31,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const world = worldBySlug((await params).slug)
   if (!world) return {}
   const v = worldView(world.code)
-  return {
+  return withFaceOpenGraph(`/worlds/${world.slug}`, {
     title: `${world.name} — AvatarK Living Worlds`,
     description: v.summary ?? `${world.name}: ${v.availabilityLabel}.`,
-  }
+  })
 }
 
 export default async function WorldDetailPage({ params }: Params) {

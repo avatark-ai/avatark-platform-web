@@ -144,16 +144,20 @@ test('assert-release-target.ts: exit codes follow the committed scope (consumer-
       env: { PATH: process.env.PATH ?? '/usr/bin:/bin', ...env } as unknown as NodeJS.ProcessEnv,
       encoding: 'utf8',
     })
-  const cases: [Record<string, string>, boolean][] = [
-    [{}, true],
-    [{ VERCEL: '1', VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: FACE_PREVIEW_BRANCH }, true],
-    [{ VERCEL: '1', VERCEL_ENV: 'production', VERCEL_GIT_COMMIT_REF: 'platform/foundation-20260714' }, false],
-    [{ VERCEL: '1', VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'release/avatark-institutional-01' }, false],
+  // AVK-FACE-V3-PRD-READY-02: the third column is the expectation for a committed 'public-discovery' scope.
+  const cases: [Record<string, string>, boolean, boolean][] = [
+    [{}, true, true],
+    [{ VERCEL: '1', VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: FACE_PREVIEW_BRANCH }, true, false],
+    [{ VERCEL: '1', VERCEL_ENV: 'production', VERCEL_GIT_COMMIT_REF: 'platform/foundation-20260714' }, false, true],
+    [{ VERCEL: '1', VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'release/avatark-institutional-01' }, false, false],
+    [{ VERCEL: '1', VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'release/avatark-face-v3-r1' }, false, true],
+    [{ VERCEL_ENV: 'production' }, true, false],
+    [{ FACE_FIXTURE_PERSONA: 'returning' }, true, false],
   ]
-  for (const [env, okInConsumer] of cases) {
+  for (const [env, okInConsumer, okInPublicDiscovery] of cases) {
     const r = run(env)
-    const expectOk = RELEASE_SCOPE !== 'consumer-v2' || okInConsumer
+    const expectOk = RELEASE_SCOPE === 'consumer-v2' ? okInConsumer : RELEASE_SCOPE === 'public-discovery' ? okInPublicDiscovery : true
     assert.equal(r.status, expectOk ? 0 : 1, `${RELEASE_SCOPE} ${JSON.stringify(env)}: ${r.stdout}${r.stderr}`)
-    assert.doesNotMatch(r.stdout + r.stderr, /platform\/foundation|release\/avatark|preview\/avk/, 'never prints env values')
+    assert.doesNotMatch(r.stdout + r.stderr, /platform\/foundation|release\/avatark|preview\/avk|returning/, 'never prints env values')
   }
 })

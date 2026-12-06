@@ -57,9 +57,10 @@ test('K-QUERY: not applied to auth routes, RSC/prefetch requests, V1 pages or un
   assert.equal(c('/canon', '?token=x'), null)
 })
 
-test('K-QUERY: the proxy applies the policy only inside the consumer-v2 branch, before the CSP response', () => {
+// AVK-FACE-V3-PRD-READY-02: the consumer branch is now servesFaceConsumer() (consumer-v2 or public-discovery).
+test('K-QUERY: the proxy applies the policy only inside the Face consumer branch, before the CSP response', () => {
   const src = readFileSync(join(process.cwd(), 'proxy.ts'), 'utf8')
-  const branch = src.indexOf('if (isConsumerV2Scope() && isConsumerCspPath(')
+  const branch = src.indexOf('if (servesFaceConsumer() && isConsumerCspPath(')
   const call = src.indexOf('canonicalConsumerUrl(')
   const csp = src.indexOf("res.headers.set('Content-Security-Policy', CONSUMER_CSP)")
   assert.ok(branch > 0 && call > branch && csp > call)

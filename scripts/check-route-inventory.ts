@@ -36,7 +36,7 @@ export function checkInventory(routes: string[]): string[] {
   const problems: string[] = []
   const seen = new Set(routes)
   for (const r of routes) if (!classifyRoute(r)) problems.push(`UNCLASSIFIED route: ${r}`)
-  const expected = [...ALLOW_ROUTES, ...LEGAL_ROUTES, ...EXCLUDED_ROUTE_LIST, ...CONSUMER_ROUTES, '/favicon.ico', '/robots.txt']
+  const expected = [...ALLOW_ROUTES, ...LEGAL_ROUTES, ...EXCLUDED_ROUTE_LIST, ...CONSUMER_ROUTES, '/favicon.ico', '/robots.txt', '/sitemap.xml']
   for (const r of expected) if (!seen.has(r)) problems.push(`classified route missing from source: ${r}`)
   return problems
 }

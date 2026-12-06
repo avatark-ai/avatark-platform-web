@@ -16,16 +16,25 @@ export function blockExcludedRoute(): Response | null {
 }
 
 // AVK-FACE-V2-C02-1 (L2 for consumer routes): every Face V2 page, layout and Route Handler fails closed
-// unless the build is the 'consumer-v2' scope -- independently of the proxy allowlist (L1).
-import { isConsumerV2Scope } from './scope.ts'
+// unless the build serves the Face consumer pages ('consumer-v2' or, since AVK-FACE-V3-PRD-READY-02,
+// 'public-discovery') -- independently of the proxy allowlist (L1).
+import { isConsumerV2Scope, servesFaceConsumer } from './scope.ts'
 import { denialResponse } from './denial.ts'
 
 /** First statement of every consumer page component, generateMetadata and consumer segment layout. */
 export function guardConsumerSegment(): void {
-  if (!isConsumerV2Scope()) notFound()
+  if (!servesFaceConsumer()) notFound()
 }
 
 /** First statement of every consumer Route Handler: `const blocked = blockNonConsumerRoute(); if (blocked) return blocked`. */
 export function blockNonConsumerRoute(): Response | null {
+  return servesFaceConsumer() ? null : denialResponse(404)
+}
+
+/**
+ * AVK-FACE-V3-PRD-READY-02 (L2 for the Identity broker): first statement of the broker Route Handlers. The broker
+ * relying party belongs to the protected 'consumer-v2' preview only; 'public-discovery' (R1) answers 404.
+ */
+export function blockNonBrokerScope(): Response | null {
   return isConsumerV2Scope() ? null : denialResponse(404)
 }

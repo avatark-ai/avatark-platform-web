@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import { guardConsumerSegment } from '@/lib/release/guards'
 import { faceCopy } from '@/lib/face/content/faceCopy'
 import { ComingSoonDestination } from '@/components/face/home/ComingSoonDestination'
+import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
 // AVK-FACE-V2-C02-5: Play. No world or game is open to visitors, so no launch action exists anywhere.
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
-  return { title: 'Play — AvatarK', description: 'World journeys and games from AvatarK.' }
+  return withFaceOpenGraph('/play', { title: 'Play — AvatarK', description: 'World journeys and games from AvatarK.' })
 }
 
 export default function PlayPage() {

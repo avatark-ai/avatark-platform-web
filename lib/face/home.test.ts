@@ -9,13 +9,15 @@ import { CONSUMER_URLS } from '../release/consumerRoutes.ts'
 // AVK-FACE-V2-C02-5: OD-04 home branching, OD-06 Discover reservation, threshold scope.
 const root = process.cwd()
 
-test('OD-04: `/` renders the consumer home ONLY in consumer-v2; the institutional homepage path is untouched', () => {
+// AVK-FACE-V3-PRD-READY-02: the gate is servesFaceConsumer() (consumer-v2 or public-discovery); the institutional
+// scope still renders the V1-I homepage, and public-discovery adds OpenGraph through withFaceOpenGraph only.
+test('OD-04: `/` renders the consumer home ONLY in the Face consumer scopes; the institutional homepage path is untouched', () => {
   const src = readFileSync(join(root, 'app/page.tsx'), 'utf8')
   const t = guardTargets(src, 'app/page.tsx')
   const home = t.find((x) => x.name.startsWith('default'))
   const meta = t.find((x) => x.name === 'generateMetadata')
-  assert.equal(home?.firstStatement, 'if (isConsumerV2Scope()) return <ConsumerHomePage />')
-  assert.equal(meta?.firstStatement, 'if (isConsumerV2Scope()) return consumerHomeMetadata')
+  assert.equal(home?.firstStatement, 'if (servesFaceConsumer()) return <ConsumerHomePage />')
+  assert.equal(meta?.firstStatement, "if (servesFaceConsumer()) return withFaceOpenGraph('/', consumerHomeMetadata)")
   // The V1-I section order is unchanged (AVK-UNIFICATION-03B).
   assert.match(src, /<Hero \/>\s*<FeaturedExperiences \/>\s*<WhyAvatarK \/>\s*<CanonPreview content=\{canonContent\} \/>\s*<PillarsBand \/>\s*<EcosystemPreview \/>\s*<Question \/>/)
 })

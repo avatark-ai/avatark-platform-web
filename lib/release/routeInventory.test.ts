@@ -14,7 +14,8 @@ function routes(): string[] {
     for (const n of readdirSync(d)) {
       const p = join(d, n)
       if (statSync(p).isDirectory()) walk(p)
-      else if (/^(page\.tsx|route\.ts|robots\.ts|favicon\.ico)$/.test(n)) out.push(routeFromFile(appDir, p))
+      // AVK-FACE-V3-PRD-READY-02: + sitemap.ts (the public-discovery sitemap metadata route).
+      else if (/^(page\.tsx|route\.ts|robots\.ts|sitemap\.ts|favicon\.ico)$/.test(n)) out.push(routeFromFile(appDir, p))
     }
   }
   walk(appDir)
@@ -25,7 +26,8 @@ test('T2: class sizes are frozen at 14 allow / 59 exclude / 4 framework', () => 
   assert.equal(ALLOW_ROUTES.length, 14)
   assert.equal(EXCLUDED_ROUTE_LIST.length, 59)
   assert.equal(new Set(EXCLUDED_ROUTE_LIST).size, 59)
-  assert.equal(FRAMEWORK_ROUTES.length, 4)
+  // AVK-FACE-V3-PRD-READY-02: + /sitemap.xml (public-discovery only; proxy-denied in every other scope).
+  assert.equal(FRAMEWORK_ROUTES.length, 5)
   assert.deepEqual(Object.fromEntries(Object.entries(EXCLUDE_ROUTES).map(([k, v]) => [k, v.length])), {
     auth: 2, account: 4, admin: 17, identity: 2, onboarding: 1, developer: 2, integration: 1, echoApplication: 23, community: 6, roadmap: 1,
   })
@@ -33,8 +35,9 @@ test('T2: class sizes are frozen at 14 allow / 59 exclude / 4 framework', () => 
 
 test('T2: every source route is classified and every classified route exists', () => {
   const r = routes()
-  // 75 + /privacy, /terms, /contact (AVK-PROD-03C-02a, LEGAL class) + the Face V2 CONSUMER class (AVK-FACE-V2-C02).
-  assert.equal(r.length, 78 + CONSUMER_ROUTES.length)
+  // 75 + /privacy, /terms, /contact (AVK-PROD-03C-02a, LEGAL class) + the Face V2 CONSUMER class (AVK-FACE-V2-C02)
+  // + /sitemap.xml (AVK-FACE-V3-PRD-READY-02, FRAMEWORK class, public-discovery only).
+  assert.equal(r.length, 79 + CONSUMER_ROUTES.length)
   assert.deepEqual(checkInventory(r), [])
   assert.deepEqual(checkInventory([...r, '/new-unreviewed-route']), ['UNCLASSIFIED route: /new-unreviewed-route'])
 })

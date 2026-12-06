@@ -49,3 +49,8 @@ export const CONSUMER_CSP = [
   "form-action 'self'",
   "object-src 'none'",
 ].join('; ')
+
+// AVK-FACE-V3-PRD-READY-02 (PR44, OD-PR-6): in the public-discovery scope ONLY, the V1-I report-only policy is
+// also ENFORCED on the institutional pages (proxy.ts), after a local Chromium evaluation found no violation on
+// any served page (evidence PR44). The institutional and consumer-v2 scopes are unchanged (report-only there).
+export const INSTITUTIONAL_CSP_ENFORCED = CSP_REPORT_ONLY

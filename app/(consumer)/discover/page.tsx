@@ -8,13 +8,14 @@ import { faceCopy } from '@/lib/face/content/faceCopy'
 import { aboutNavItems } from '@/lib/face/navigation'
 import { UNIFICATION_COPY } from '@/lib/content/unificationCopy'
 import { WorldCard } from '@/components/face/worlds/WorldCard'
+import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
 // AVK-FACE-V2-C02-5 (owner OD-06): the Face V2 Discover destination. Everything listed exists: the world
 // directory (by interest), and AvatarK's published V1-I pages. The legacy Echo Discover page is preserved
 // at /echo/discover.
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
-  return { title: 'Discover — AvatarK', description: faceCopy.discoverIntro }
+  return withFaceOpenGraph('/discover', { title: 'Discover — AvatarK', description: faceCopy.discoverIntro })
 }
 
 export default function DiscoverPage() {

@@ -4,15 +4,16 @@ import { WORLD_VIEWS, parseDirectoryQuery } from '@/lib/face/registry/view'
 import { WorldDirectory } from '@/components/face/worlds/WorldDirectory'
 import { WorldSwitcher } from '@/components/face/worlds/WorldSwitcher'
 import { WorldCard } from '@/components/face/worlds/WorldCard'
+import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
 // AVK-FACE-V2-C02-4: the 15-world directory (G05 D-3). Names and status come from the WorldK catalogue
 // snapshot; descriptive copy only where owner-approved (OD-05).
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
-  return {
+  return withFaceOpenGraph('/worlds', {
     title: 'Living Worlds — AvatarK',
     description: 'Fifteen Living Worlds, from the Living Forest to the Living Sun. See what each one is and when it opens.',
-  }
+  })
 }
 
 export default async function WorldsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

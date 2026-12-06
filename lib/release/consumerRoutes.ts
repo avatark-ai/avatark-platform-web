@@ -28,6 +28,8 @@ export const CONSUMER_ROUTES: readonly string[] = Object.freeze([
   // AVK-FACE-V3-ENG-01: Face V3 primary destinations Ideas & Research and Ecosystem
   '/ideas',
   '/platforms',
+  // AVK-FACE-V3-PRD-READY-02 PR39: holding representation for legacy printed-code links (/enter/<token>)
+  '/entry',
 ])
 
 /** Every exact consumer URL the proxy may allow in consumer-v2 scope. */
@@ -44,7 +46,17 @@ export const CONSUMER_URLS: readonly string[] = Object.freeze([
   ...WORLD_SLUGS.map((s) => `/go/${s}`),
   '/ideas',
   '/platforms',
+  '/entry',
 ])
+
+/**
+ * AVK-FACE-V3-PRD-READY-02: consumer URLs that the public-discovery scope must NOT serve. The Identity broker
+ * relying-party handlers stay protected-preview-only (sign-in is not part of R1).
+ */
+export const PUBLIC_DISCOVERY_EXCLUDED_URLS: readonly string[] = Object.freeze(['/auth/broker/start', '/auth/broker/callback'])
+
+/** Every exact consumer URL the proxy may allow in public-discovery scope (the discovery subset). */
+export const PUBLIC_DISCOVERY_URLS: readonly string[] = Object.freeze(CONSUMER_URLS.filter((u) => !PUBLIC_DISCOVERY_EXCLUDED_URLS.includes(u)))
 
 const CONSUMER_URL_SET = new Set<string>(CONSUMER_URLS)
 
