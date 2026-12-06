@@ -34,9 +34,16 @@ export function publicNotFoundResponse(): Response {
   return new Response(PUBLIC_NOT_FOUND_HTML, { status: 404, headers })
 }
 
-/** PRD-READY-02 (PR38): a legacy redirect. Relative, FIXED Location (from lib/release/legacyContinuity.ts) only. */
-export function legacyRedirectResponse(target: string, status: 307 | 308): Response {
-  const headers = new Headers({ location: target, 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' })
+/**
+ * PRD-READY-02 (PR38): a legacy redirect to a FIXED internal path (from lib/release/legacyContinuity.ts).
+ * Next.js requires an absolute Location in proxy responses (relative values throw ERR_INVALID_URL -> 500, found in
+ * R4), so the target is resolved against the request's ORIGIN only: the request's path, query, fragment and any
+ * token are never carried. The proxy has already admitted the Host (consumerServingRefusal, its first statement).
+ */
+export function legacyRedirectResponse(target: string, status: 307 | 308, requestUrl: string | URL): Response {
+  if (!target.startsWith('/') || target.startsWith('//')) throw new Error('legacy redirect target must be an internal path')
+  const location = new URL(target, new URL(requestUrl).origin).href
+  const headers = new Headers({ location, 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' })
   for (const h of SECURITY_HEADERS) headers.set(h.key, h.value)
   return new Response(null, { status, headers })
 }

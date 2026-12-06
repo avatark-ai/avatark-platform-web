@@ -199,9 +199,16 @@ test('AC-6/RB-3: printed codes and organiser links go to /entry with 307; the to
   }
   for (const p of ['/enter', '/enter/', `/enter/${token}/x`, '/enter/a.b', `/enter/${'a'.repeat(129)}`, '/dashboard', '/ENTER/abc'])
     assert.equal(legacyRedirectFor(p), null, p)
-  const res = legacyRedirectResponse('/entry', 307)
+  // R4 fix: an absolute Location on the request ORIGIN only (Next.js rejects relative Locations in the proxy);
+  // the request path, query, fragment and token are never carried.
+  const res = legacyRedirectResponse('/entry', 307, `https://avatark.ai/enter/${token}?token=${token}&utm_source=qr#x`)
   assert.equal(res.status, 307)
-  assert.equal(res.headers.get('location'), '/entry')
+  assert.equal(res.headers.get('location'), 'https://avatark.ai/entry')
+  assert.ok(!res.headers.get('location')!.includes(token))
+  assert.equal(legacyRedirectResponse('/ideas', 307, new URL('http://127.0.0.1:3645/library/x?y=1')).headers.get('location'), 'http://127.0.0.1:3645/ideas')
+  for (const bad of ['entry', '//evil.example/x', 'https://evil.example/'])
+    assert.throws(() => legacyRedirectResponse(bad, 307, 'https://avatark.ai/'), /internal path/, bad)
+  assert.match(readFileSync(join(root, 'proxy.ts'), 'utf8'), /legacyRedirectResponse\(legacy\.target, legacy\.status, request\.nextUrl\)/)
   assert.equal(res.headers.get('cache-control'), 'private, no-store')
   for (const h of SECURITY_HEADERS) assert.equal(res.headers.get(h.key), h.value)
 })

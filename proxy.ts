@@ -35,7 +35,7 @@ export async function proxy(request: NextRequest) {
     // targets (never carrying the path, query or token) before the allowlist decision. GET/HEAD only.
     if (isPublicDiscoveryScope() && (request.method === 'GET' || request.method === 'HEAD')) {
       const legacy = legacyRedirectFor(request.nextUrl.pathname)
-      if (legacy) return legacyRedirectResponse(legacy.target, legacy.status)
+      if (legacy) return legacyRedirectResponse(legacy.target, legacy.status, request.nextUrl)
     }
     const decision = decideRequest(request.method, request.nextUrl.pathname)
     if (decision.kind === 'DENY') {

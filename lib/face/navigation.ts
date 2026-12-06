@@ -55,6 +55,9 @@ export function isFaceConsumerPath(pathname: string): boolean {
   return (
     PRIMARY_NAV.some((i) => i.match(pathname)) ||
     CONTEXTUAL_PATHWAYS.some((c) => under(c.href)(pathname)) ||
-    under('/auth/broker')(pathname)
+    under('/auth/broker')(pathname) ||
+    // AVK-FACE-V3-PRD-READY-02 (R4 finding): the /entry holding page is a Face consumer page. Without this the root
+    // EchoShell wrapped it in the legacy Echo header (links to /today, /auth/sign-in, /start, ...).
+    pathname === '/entry'
   )
 }

@@ -45,4 +45,8 @@ test('the Echo shell steps aside for every consumer path and only those', () => 
   for (const p of ['/', '/founder', '/echo/create', '/journey', '/my/journey', '/auth/sign-in', '/discovery', '/echo/discover']) {
     assert.equal(isFaceConsumerPath(p), false, p)
   }
+  // PRD-READY-02 (R4 finding): every consumer URL but '/' is a Face consumer path -- /entry was missed.
+  for (const u of CONSUMER_URLS) if (u !== '/') assert.equal(isFaceConsumerPath(u), true, u)
+  assert.equal(isFaceConsumerPath('/entry'), true)
+  for (const p of ['/enter/abc', '/entry/x', '/entryway', '/enter']) assert.equal(isFaceConsumerPath(p), false, p)
 })
