@@ -43,7 +43,18 @@ test('F2A-C4: four pillars with consumer names; Continuum under DT4C; WorldK is 
 
 test('F2A-C5: every pathway links to a same-origin Face destination', () => {
   assert.deepEqual(Object.keys(PATHWAY_HREFS).sort(), V3_PATHWAYS.map((p) => p.label).sort())
-  for (const h of Object.values(PATHWAY_HREFS)) assert.match(h, /^\/(worlds|ideas|platforms)$/)
+  // OWNER-REVIEW-01 OR17: Create -> Watch, Participate -> Play (no pathway loops back to the Ecosystem page).
+  for (const h of Object.values(PATHWAY_HREFS)) assert.match(h, /^\/(worlds|ideas|watch|play)$/)
+})
+
+test('OR17: every pillar and WorldK has one same-origin pathway to an existing Face destination', async () => {
+  const { PILLAR_PATHWAYS } = await import('./homeStructure.ts')
+  const { CONSUMER_URLS } = await import('../../release/consumerRoutes.ts')
+  assert.deepEqual(Object.keys(PILLAR_PATHWAYS).sort(), [...V3_PILLARS.map((p) => p.code), 'WorldK'].sort())
+  for (const { href } of Object.values(PILLAR_PATHWAYS)) {
+    assert.match(href, /^\/[a-z-]+$/)
+    assert.ok((CONSUMER_URLS as readonly string[]).includes(href), href)
+  }
 })
 
 test('F2A-W1: Symphony, Orchestra and Stage summaries resolve by slug and stay distinct; other worlds unchanged (OA-3)', async () => {

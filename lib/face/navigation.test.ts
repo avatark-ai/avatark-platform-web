@@ -56,3 +56,13 @@ test('the Echo shell steps aside for every consumer path and only those', () => 
   assert.equal(isFaceConsumerPath('/entry'), true)
   for (const p of ['/enter/abc', '/entry/x', '/entryway', '/enter']) assert.equal(isFaceConsumerPath(p), false, p)
 })
+
+// AVK-FACE-V31-OWNER-REVIEW-01 OR03/OR17: one Ecosystem destination per scope.
+test('OR17: in-product Ecosystem links resolve to /platforms in consumer scopes, /ecosystem in institutional', async () => {
+  const { servesFaceConsumer, RELEASE_SCOPE } = await import('../release/scope.ts')
+  const { ecosystemHref } = await import('./ecosystemHref.ts')
+  assert.equal(ecosystemHref(), servesFaceConsumer(RELEASE_SCOPE) ? '/platforms' : '/ecosystem')
+  const src = ['app/canon/page.tsx', 'app/founder/future/page.tsx', 'components/foundation/founder/FounderContinueJourney.tsx']
+  const { readFileSync } = await import('node:fs')
+  for (const f of src) assert.ok(!readFileSync(f, 'utf8').includes("'/ecosystem'") && !readFileSync(f, 'utf8').includes('"/ecosystem"'), f)
+})

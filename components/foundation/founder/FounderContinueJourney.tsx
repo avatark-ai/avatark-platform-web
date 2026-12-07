@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ecosystemHref } from '@/lib/face/ecosystemHref'
 import { listPractices } from '@/lib/content/echo'
 import { practiceDetailHref } from '@/lib/echo/links'
 import { DISCOVER_ECHO_HREF } from '@/lib/content/links'
@@ -19,7 +20,7 @@ export function FounderContinueJourney() {
   const firstPractice = isInstitutionalScope() ? undefined : listPractices()[0]
   const actions = [
     { label: 'Explore the Canon', href: '/canon' },
-    { label: 'Explore the Ecosystem', href: '/ecosystem' },
+    { label: 'Explore the Ecosystem', href: ecosystemHref() },
     // AVK-PROD-03A CD-1: "Discover Echo" supersedes the executable "Enter Echo" action in Scope I.
     { label: P['AVK-PROD-CD1-01'], href: DISCOVER_ECHO_HREF },
     ...(firstPractice ? [{ label: 'Read the First Practice', href: practiceDetailHref(firstPractice.slug) }] : []),

@@ -1,13 +1,12 @@
 // AVK-FACE-V2-C02-3 / AVK-FACE-V3-ENG-01: consumer navigation (pure; node --test safe).
 //
-// Face V3 (G05 §1.2 item 2, frozen): exactly five primary destinations, in this order:
-//   Discover | Living Worlds | Ideas & Research | Ecosystem | My Journey
-// Watch and Play are no longer primary: they stay as contextual pathways (routes unchanged, linked from
-// Discover, the home page and World Detail). Account is deliberately NOT a primary destination: it links out
-// to AvatarK Identity (C01-E §4). "About AvatarK" reuses the V1-I institutional navigation (labels from the
-// sha-pinned V1 registers), so every protected V1 route stays reachable, unchanged.
-// `/ecosystem` is a protected V1-I page (byte-identical parity), so the consumer Ecosystem destination is
-// `/platforms` and links onward to it (owner decision V3-OD-03).
+// AVK-FACE-V31-OWNER-REVIEW-01 (owner approved 2026-12-07) supersedes the G05 five-destination freeze: six primary
+// destinations, in this order:
+//   Discover | Living Worlds | Watch | Ideas & Research | Ecosystem | My Journey
+// Play stays a contextual pathway. Account is deliberately NOT a primary destination: it links out to AvatarK
+// Identity (C01-E §4). "About AvatarK" reuses the V1-I institutional navigation labels (sha-pinned V1 registers)
+// for Foundation, Canon and Founder only. `/ecosystem` is a protected V1-I page (byte-identical parity in the
+// institutional scope), so the consumer Ecosystem destination is `/platforms` (owner decision V3-OD-03).
 import { primaryNavItems } from '../../components/foundation/institutionalNav.ts'
 
 // AVK-FACE-V31-OWNER-REVIEW-01 OR03/OR08 (owner approved 2026-12-07): Watch becomes a primary destination, so

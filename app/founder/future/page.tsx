@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Fragment } from 'react'
 import Link from 'next/link'
+import { ecosystemHref } from '@/lib/face/ecosystemHref'
 import { FounderPageLayout } from '@/components/foundation/founder/FounderPageLayout'
 import { FounderChapterHeader } from '@/components/foundation/founder/FounderChapterHeader'
 import { FounderChapterNav } from '@/components/foundation/founder/FounderChapterNav'
@@ -49,7 +50,7 @@ export default function FounderFuturePage() {
                 <p>{paragraph}</p>
                 {paragraph.startsWith('From this architecture grew an ecosystem') && (
                   <Link
-                    href="/ecosystem"
+                    href={ecosystemHref()}
                     className="mt-3 inline-block rounded-sm text-base font-semibold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     style={{ color: 'var(--ink)', outlineColor: 'var(--focus-ring)' }}
                   >

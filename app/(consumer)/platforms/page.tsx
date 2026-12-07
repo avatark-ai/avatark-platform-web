@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { guardConsumerSegment } from '@/lib/release/guards'
 import { ECOSYSTEM_COPY, V3_PATHWAYS, V3_PILLARS } from '@/lib/face/v3/copy'
 import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
+import { PATHWAY_HREFS, PILLAR_PATHWAYS } from '@/lib/face/v3/homeStructure'
 
 // AVK-FACE-V3-ENG-01 (V08) / FINAL-02A H11: the consumer "Ecosystem" primary destination. Shows ONLY the four DT4 pillars and
 // their platforms exactly as frozen in G05 §1.2 item 3, plus the four visitor pathways (CPY-PATH-01). No
@@ -35,19 +36,22 @@ export default function PlatformsPage() {
               <h2 className="face-h3">{p.name}</h2>
               <p className="face-body">{p.summary}</p>
               <p className="face-v3-item__meta">{p.platforms.join(' · ')}</p>
+              {/* OR17: the pillar's pathway into the product (same-origin destination only). */}
+              <Link className="face-v3-pathway__link" href={PILLAR_PATHWAYS[p.code].href} aria-label={`${p.name}: ${PILLAR_PATHWAYS[p.code].label}`}>{PILLAR_PATHWAYS[p.code].label}<span aria-hidden="true"> →</span></Link>
             </li>
           ))}
         </ul>
         </div>
       </section>
 
-      {/* FINAL-02A (OA-5): WorldK is a cross-pillar experiential environment, not a fifth pillar. Not linked (K-XLINK). */}
+      {/* FINAL-02A (OA-5): WorldK is a cross-pillar experiential environment, not a fifth pillar. No WorldK host is linked (K-XLINK); OR17 adds the same-origin Living Worlds pathway. */}
       <section className="face-section" aria-labelledby="worldk-title">
         <div className="face-container"><div className="face-panel face-v3-worldk">
           <p className="face-eyebrow">Across all four pillars</p>
           <h2 id="worldk-title" className="face-h2">{ECOSYSTEM_COPY.worldkTitle}</h2>
           <p className="face-lede">{ECOSYSTEM_COPY.worldkHeadline}</p>
           <p className="face-body">{ECOSYSTEM_COPY.worldkBody}</p>
+          <Link className="face-v3-pathway__link" href={PILLAR_PATHWAYS.WorldK.href} aria-label={`${ECOSYSTEM_COPY.worldkTitle}: ${PILLAR_PATHWAYS.WorldK.label}`}>{PILLAR_PATHWAYS.WorldK.label}<span aria-hidden="true"> →</span></Link>
         </div></div>
       </section>
 
@@ -57,7 +61,7 @@ export default function PlatformsPage() {
         <ul role="list" className="face-v3-pathways" data-copy="G05-frozen">
           {V3_PATHWAYS.map((p) => (
             <li key={p.label} className="face-v3-pathway">
-              <strong>{p.label}</strong>
+              <Link className="face-v3-pathway__link" href={PATHWAY_HREFS[p.label]}><strong>{p.label}</strong></Link>
               <span className="face-body">{p.description}</span>
             </li>
           ))}

@@ -157,7 +157,9 @@ if (MODE === 'default') {
     await page.goto(BASE + '/platforms', { waitUntil: 'load' })
     const eco = (await page.locator('main').innerText()).replace(/\s+/g, ' ')
     const out = await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-    check('V3-E1', 'Ecosystem: four pillars with platforms; only same-origin link is the V1-I /ecosystem', ['DT4H', 'DT4I', 'DT4M', 'DT4C', 'ArenaK', 'Continuum', 'WorldK'].every((s) => eco.includes(s)) && JSON.stringify(out) === JSON.stringify(['/ecosystem']), { out })
+    // OWNER-REVIEW-01 OR17: pillar + WorldK pathways and the four Ways in, all same-origin Face destinations.
+    const OR17 = ['/my-journey', '/ideas', '/watch', '/play', '/worlds', '/worlds', '/ideas', '/watch', '/play']
+    check('V3-E1', 'Ecosystem: four pillars with platforms; links are only the OR17 same-origin pathways (+ the overview link)', ['DT4H', 'DT4I', 'DT4M', 'DT4C', 'ArenaK', 'Continuum', 'WorldK'].every((s) => eco.includes(s)) && JSON.stringify(out.filter((h) => h !== '/ecosystem')) === JSON.stringify(OR17) && out.every((h) => h.startsWith('/')), { out })
     check('V3-E2', 'no page errors on /ideas and /platforms', errors.length === 0, { errors })
     await ctx.close()
   }
