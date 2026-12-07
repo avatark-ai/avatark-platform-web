@@ -24,8 +24,8 @@ const args = process.argv.slice(2)
 const BASE = args[0]
 const MODE = args[1] === 'asset-probe' ? 'asset-probe' : 'default'
 const OUT = MODE === 'asset-probe' ? args[2] : args[1]
-const NAV = ['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey']
-const NAV_SHORT = ['Discover', 'Worlds', 'Research', 'Ecosystem', 'Journey']
+const NAV = ['Discover', 'Living Worlds', 'Watch', 'Ideas & Research', 'Ecosystem', 'My Journey']
+const NAV_SHORT = ['Discover', 'Worlds', 'Watch', 'Research', 'Ecosystem', 'Journey']
 const WIDTHS = [360, 390, 768, 1024, 1440]
 
 const results = []
@@ -44,14 +44,14 @@ const newPage = async (opts = {}) => {
 }
 const activeInfo = (page) => page.evaluate(() => {
   const a = document.activeElement
-  return a ? { tag: a.tagName, text: (a.textContent ?? '').trim().slice(0, 40), inDialog: Boolean(a.closest('dialog')) } : null
+  return a ? { tag: a.tagName, text: (a.getAttribute('aria-label') ?? a.textContent ?? '').trim().slice(0, 40), inDialog: Boolean(a.closest('dialog')) } : null
 })
 
 if (MODE === 'default') {
   // ---------- V3-N: navigation on every V3 surface, both bars ----------
   for (const [w, sel] of [[1440, 'nav[aria-label="Primary"] a'], [390, 'nav[aria-label="Primary (mobile)"] a']]) {
     const { ctx, page } = await newPage({ viewport: { width: w, height: 900 } })
-    for (const [p, cur] of [['/', 'Discover'], ['/worlds', 'Living Worlds'], ['/ideas', 'Ideas & Research'], ['/platforms', 'Ecosystem'], ['/my-journey', 'My Journey'], ['/watch', null], ['/play', null]]) {
+    for (const [p, cur] of [['/', 'Discover'], ['/worlds', 'Living Worlds'], ['/ideas', 'Ideas & Research'], ['/platforms', 'Ecosystem'], ['/my-journey', 'My Journey'], ['/watch', 'Watch'], ['/play', null]]) {
       await page.goto(BASE + p, { waitUntil: 'load' })
       // FINAL-02A H07: accessible names must be the five full G05 labels at every width; on the mobile bar the
       // visible text must additionally be the approved concise label, a word of the name (Label in Name).
@@ -60,7 +60,7 @@ if (MODE === 'default') {
       const visible = (await page.locator(sel).allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim())
       const current = await page.locator(`${sel}[aria-current="page"]`).evaluateAll(nameOf)
       const visOk = JSON.stringify(visible) === JSON.stringify(w < 768 ? NAV_SHORT : NAV)
-      check('V3-N', `@${w} ${p}: five G05 destinations, aria-current ${cur ?? 'none (contextual)'}`, JSON.stringify(labels) === JSON.stringify(NAV) && visOk && JSON.stringify(current) === JSON.stringify(cur ? [cur] : []), { labels, visible, current })
+      check('V3-N', `@${w} ${p}: six owner-approved destinations (OR04), aria-current ${cur ?? 'none (contextual)'}`, JSON.stringify(labels) === JSON.stringify(NAV) && visOk && JSON.stringify(current) === JSON.stringify(cur ? [cur] : []), { labels, visible, current })
     }
     await ctx.close()
   }
@@ -70,8 +70,8 @@ if (MODE === 'default') {
     const { ctx, page } = await newPage()
     await page.goto(BASE + '/ideas', { waitUntil: 'load' })
     const seq = []
-    for (let i = 0; i < 8; i++) { await page.keyboard.press('Tab'); seq.push((await activeInfo(page))?.text) }
-    check('V3-K1', 'Tab order: skip link, brand, then the five destinations in order, then account', seq[0] === 'Skip to content' && JSON.stringify(seq.slice(2, 7)) === JSON.stringify(NAV), { seq })
+    for (let i = 0; i < 9; i++) { await page.keyboard.press('Tab'); seq.push((await activeInfo(page))?.text) }
+    check('V3-K1', 'Tab order: skip link, brand, then the six destinations in order, then account', seq[0] === 'Skip to content' && JSON.stringify(seq.slice(2, 8)) === JSON.stringify(NAV), { seq })
     const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return { style: s.outlineStyle, width: s.outlineWidth } })
     check('V3-K2', 'keyboard focus is visible (outline on the focused control)', ring.style !== 'none' && parseFloat(ring.width) >= 2, ring)
     await ctx.close()

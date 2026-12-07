@@ -49,9 +49,10 @@ export function AccountMenu({ account }: { account: ShellAccount }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
+        aria-label={label}
       >
         <IconUser />
-        <span>{label}</span>
+        <span className="face-account__label">{label}</span>
       </button>
       <div id={panelId} className="face-account__panel" hidden={!open}>
         {account.state === 'authenticated' ? (

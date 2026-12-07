@@ -113,13 +113,13 @@ if (sections.has('discovery')) {
   for (const h of [...new Set(pills)]) statuses.push([h, (await page.request.get(BASE + h, { maxRedirects: 0 })).status()])
   check('Q-D5', 'K24 /ideas links only to the four connected same-origin world pages (Sea, Frontier, Civilization, Engine), each 200 (no restricted manuscript, no external scientific artifact)', bad.length === 0 && JSON.stringify(statuses.map(([h]) => h).sort()) === JSON.stringify(['/worlds/living-civilization', '/worlds/living-engine', '/worlds/living-frontier', '/worlds/living-sea']) && statuses.every(([, s]) => s === 200), { bad, statuses })
   const hops = []
-  for (const [label, path] of [['Discover', '/'], ['Living Worlds', '/worlds'], ['Ideas & Research', '/ideas'], ['Ecosystem', '/platforms'], ['My Journey', '/my-journey']]) {
+  for (const [label, path] of [['Discover', '/'], ['Living Worlds', '/worlds'], ['Watch', '/watch'], ['Ideas & Research', '/ideas'], ['Ecosystem', '/platforms'], ['My Journey', '/my-journey']]) {
     await page.goto(BASE + '/ideas', { waitUntil: 'networkidle' })
     await page.locator('header nav').getByRole('link', { name: label, exact: true }).first().click()
     await page.waitForFunction((p) => location.pathname === p, path, { timeout: 10000 }).catch(() => {})
     hops.push([label, new URL(page.url()).pathname, await page.locator('h1').count()])
   }
-  check('Q-D6', 'K24 cross-pillar navigation from Ideas & Research reaches all five destinations, each with one h1', hops.every(([, p, h], i) => p === ['/', '/worlds', '/ideas', '/platforms', '/my-journey'][i] && h === 1), { hops })
+  check('Q-D6', 'K24 cross-pillar navigation from Ideas & Research reaches all six destinations, each with one h1', hops.every(([, p, h], i) => p === ['/', '/worlds', '/watch', '/ideas', '/platforms', '/my-journey'][i] && h === 1), { hops })
   await ctx.close()
 }
 

@@ -3,7 +3,7 @@
 // Every deviation from the original, and the decision that authorises it:
 //   * NAV: V3 primary destinations (G05 §1.2-2; V3-OD-03/04).
 //   * CONSUMER_PAGES and the N-1 sweep also cover /ideas and /platforms (additive coverage).
-//   * N-1 aria-current: '/' marks Discover (V3-OD-04); /watch marks none (Watch is contextual, G05).
+//   * N-1 aria-current: '/' marks Discover (V3-OD-04); /watch marks Watch (OWNER-REVIEW-01 OR08: Watch is a primary destination).
 //   * N-2: text inside [data-copy="G05-frozen"] regions (G05 CPY-PATH-01 / pillar platform names, which name StudioK) is
 //   *   excluded from the vendor-language scan; N-2b separately pins those regions to the frozen G05 strings.
 // AVK-FACE-V3-FINAL-02A pin moves (05-DECISION-REGISTER FD-1/FD-16), equal or stronger strictness:
@@ -36,8 +36,8 @@ const AXE_SOURCE = readFileSync(req.resolve('axe-core/axe.min.js'), 'utf8')
 const BASE = process.argv[2] ?? 'http://127.0.0.1:3460'
 const OUT = process.argv[3]
 const CONSUMER_PAGES = ['/', '/ideas', '/platforms', '/worlds', '/worlds/living-forest', '/worlds/living-symphony', '/worlds/living-civilization', '/worlds/living-forest/threshold', '/watch', '/play', '/discover', '/my-journey', '/go/living-forest?src=tiktok&c=e2e', '/go/living-civilization?src=youtube']
-const NAV = ['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey']
-const NAV_SHORT = ['Discover', 'Worlds', 'Research', 'Ecosystem', 'Journey']
+const NAV = ['Discover', 'Living Worlds', 'Watch', 'Ideas & Research', 'Ecosystem', 'My Journey']
+const NAV_SHORT = ['Discover', 'Worlds', 'Watch', 'Research', 'Ecosystem', 'Journey']
 const FORBIDDEN = ['G05', 'Gemini', 'Simulated', 'simulated', 'Central Command', 'Claude', 'StudioK', 'WorldK Access', 'Aarav', 'Lorem', 'Mock Data']
 const EXPECTED_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 
@@ -67,8 +67,8 @@ async function open(context, path) {
     const { page } = await open(c, path)
     const labels = await page.locator('nav[aria-label="Primary"] a').allInnerTexts()
     const current = await page.locator('nav[aria-label="Primary"] a[aria-current="page"]').allInnerTexts()
-    const expectCurrent = { '/': ['Discover'], '/worlds': ['Living Worlds'], '/watch': [], '/my-journey': ['My Journey'], '/ideas': ['Ideas & Research'], '/platforms': ['Ecosystem'] }[path]
-    check('N-1', `desktop nav on ${path}: exactly the five destinations, aria-current correct`, JSON.stringify(labels) === JSON.stringify(NAV) && JSON.stringify(current) === JSON.stringify(expectCurrent), { labels, current })
+    const expectCurrent = { '/': ['Discover'], '/worlds': ['Living Worlds'], '/watch': ['Watch'], '/my-journey': ['My Journey'], '/ideas': ['Ideas & Research'], '/platforms': ['Ecosystem'] }[path]
+    check('N-1', `desktop nav on ${path}: exactly the six owner-approved destinations (OWNER-REVIEW-01 OR04), aria-current correct`, JSON.stringify(labels) === JSON.stringify(NAV) && JSON.stringify(current) === JSON.stringify(expectCurrent), { labels, current })
     await page.close()
   }
   await c.close()
@@ -77,7 +77,7 @@ async function open(context, path) {
   const mob = await page.locator('nav[aria-label="Primary (mobile)"] a').allInnerTexts()
   const mobNames = await page.locator('nav[aria-label="Primary (mobile)"] a').evaluateAll((as) => as.map((a) => a.getAttribute('aria-label') ?? a.textContent.trim()))
   const desktopVisible = await page.locator('nav[aria-label="Primary"]').isVisible()
-  check('N-1', 'mobile 390px: bottom bar has the five destinations (names = NAV, visible = short labels); desktop nav hidden', JSON.stringify(mobNames) === JSON.stringify(NAV) && JSON.stringify(mob.map((s) => s.trim())) === JSON.stringify(NAV_SHORT) && !desktopVisible, { mob, mobNames, desktopVisible })
+  check('N-1', 'mobile 390px: bottom bar has the six destinations (names = NAV, visible = short labels); desktop nav hidden', JSON.stringify(mobNames) === JSON.stringify(NAV) && JSON.stringify(mob.map((s) => s.trim())) === JSON.stringify(NAV_SHORT) && !desktopVisible, { mob, mobNames, desktopVisible })
   await m.close()
 }
 

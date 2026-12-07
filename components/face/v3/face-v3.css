@@ -105,7 +105,12 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 @media (max-width: 767px) {
   html:has(.face-bottom-bar) { scroll-padding-bottom: calc(var(--face-bottom-bar-h, 64px) + 16px); }
   .face .face-bottom-bar a span { white-space: nowrap; }
+  /* OWNER-REVIEW-01 OR04: Watch joined the primary destinations, so the bar holds six items; columns follow the item
+     count so nothing wraps onto a second row. */
+  .face .face-bottom-bar ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .face .face-bottom-bar a { padding-inline: 2px; }
 }
+@media (max-width: 359px) { .face .face-bottom-bar a { font-size: 11px; } }
 
 /* FINAL-02A H11: four pillars side by side from tablet up; WorldK spans them as the cross-pillar environment. */
 @media (min-width: 768px) { .face .face-v3-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -181,3 +186,19 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 .face .face-about-subnav a:hover, .face .face-about-subnav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .face .face-about-subnav a[aria-current='page'] { color: var(--face-amber); text-decoration: underline; text-underline-offset: 4px; }
 .face .face-reading { font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; }
+
+/* OWNER-REVIEW-01 OR04: the header holds six primary destinations. 768-1279: concise labels, compact pills, tagline
+   hidden; 768-1023: the account button is icon-only (its accessible name is unchanged). From 1280: full labels. */
+.face .face-primary-nav__short { display: none; }
+.face .face-primary-nav a { white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 1279px) {
+  .face .face-primary-nav__full { display: none; }
+  .face .face-primary-nav__short { display: inline; }
+  .face .face-primary-nav a { padding: 0 10px; font-size: 14px; }
+  .face .face-primary-nav ul { gap: 2px; }
+  .face .face-brand__tag { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .face .face-account__button { padding: 0 12px; }
+  .face .face-account__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

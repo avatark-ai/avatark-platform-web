@@ -72,7 +72,7 @@ if (sections.has('home')) {
     const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 } })
     await page.goto(BASE + '/', { waitUntil: 'networkidle' })
     const names = await page.locator('nav[aria-label="Primary (mobile)"] a').evaluateAll((as) => as.map((a) => [a.getAttribute('aria-label'), a.innerText.trim(), a.getBoundingClientRect().height]))
-    check('F-H9', 'mobile bar: full accessible names, concise single-line labels, 44 px targets', JSON.stringify(names.map((x) => x[0])) === JSON.stringify(['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey']) && JSON.stringify(names.map((x) => x[1])) === JSON.stringify(['Discover', 'Worlds', 'Research', 'Ecosystem', 'Journey']) && names.every((x) => !x[1].includes('\n') && x[2] >= 44), { names })
+    check('F-H9', 'mobile bar: full accessible names, concise single-line labels, 44 px targets', JSON.stringify(names.map((x) => x[0])) === JSON.stringify(['Discover', 'Living Worlds', 'Watch', 'Ideas & Research', 'Ecosystem', 'My Journey']) && JSON.stringify(names.map((x) => x[1])) === JSON.stringify(['Discover', 'Worlds', 'Watch', 'Research', 'Ecosystem', 'Journey']) && names.every((x) => !x[1].includes('\n') && x[2] >= 44), { names })
     await page.getByRole('link', { name: 'Discover Living Forest' }).click()
     await page.waitForURL('**/worlds/living-forest/threshold', { timeout: 5000 }).catch(() => {})
     const thr = await text(page)

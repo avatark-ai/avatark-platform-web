@@ -49,7 +49,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   check('W-6', `${t} Living Forest film slots and retired content are not shown`, !/cinemak-lf-film|proposed|CK-ED-01[3-7]/i.test(await page.content()), {})
   // FINAL-02A H07: compare accessible names (the mobile bar shows approved short labels; the name stays the full label).
   const nav = await page.locator(vp.width < 768 ? 'nav[aria-label="Primary (mobile)"] a' : 'nav[aria-label="Primary"] a').evaluateAll((as) => as.map((a) => a.getAttribute('aria-label') ?? a.innerText))
-  check('W-7', `${t} five primary destinations unchanged`, JSON.stringify(nav.map((s) => s.trim())) === JSON.stringify(['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey']), { nav })
+  check('W-7', `${t} six owner-approved primary destinations (OR04)`, JSON.stringify(nav.map((s) => s.trim())) === JSON.stringify(['Discover', 'Living Worlds', 'Watch', 'Ideas & Research', 'Ecosystem', 'My Journey']), { nav })
 
   // ---------- Track H: CTA -> cinematic threshold ----------
   await page.goto(`${BASE}/`, { waitUntil: 'load' })
