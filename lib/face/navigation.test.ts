@@ -1,6 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { CONTEXTUAL_PATHWAYS, PRIMARY_NAV, aboutNavItems, currentNavId, isFaceConsumerPath } from './navigation.ts'
+import { readFileSync } from 'node:fs'
+import { CONTEXTUAL_PATHWAYS, PRIMARY_NAV, currentNavId, isFaceConsumerPath } from './navigation.ts'
+import { aboutNavItems } from './aboutNav.ts'
 import { CONSUMER_URLS } from '../release/consumerRoutes.ts'
 import { INSTITUTIONAL_PAGES } from '../release/scope.ts'
 
@@ -65,4 +67,9 @@ test('OR17: in-product Ecosystem links resolve to /platforms in consumer scopes,
   const src = ['app/canon/page.tsx', 'app/founder/future/page.tsx', 'components/foundation/founder/FounderContinueJourney.tsx']
   const { readFileSync } = await import('node:fs')
   for (const f of src) assert.ok(!readFileSync(f, 'utf8').includes("'/ecosystem'") && !readFileSync(f, 'utf8').includes('"/ecosystem"'), f)
+})
+
+test('OR21 F-1: the primary navigation module does not pull the V1-I institutional nav into client bundles', () => {
+  const src = readFileSync(new URL('./navigation.ts', import.meta.url), 'utf8')
+  assert.ok(!/from ['"][^'"]*institutionalNav/.test(src))
 })

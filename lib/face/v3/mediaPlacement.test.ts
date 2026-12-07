@@ -14,7 +14,8 @@ test('MP-1: priority placements use historical G05 requirement ids, in directive
   const ids = new Set(ASSET_REQUIREMENTS.map((r) => r.requirementId))
   for (const p of MEDIA_PLACEMENTS) assert.ok(ids.has(p.requirementId), p.placementId)
   assert.deepEqual(MEDIA_PLACEMENTS.map((p) => p.requirementId), [
-    'AVK-FACE-REQ-W01', 'AVK-FACE-REQ-W05', 'AVK-FACE-REQ-W02', 'AVK-FACE-REQ-W03', 'AVK-FACE-REQ-W11', 'AVK-FACE-REQ-W13',
+    // OWNER-REVIEW-01 OR09: owner-featured cards Sea (G05 W03) and Stillness (G05 W07) replace Vrindavan / Civilization.
+    'AVK-FACE-REQ-W01', 'AVK-FACE-REQ-W05', 'AVK-FACE-REQ-W03', 'AVK-FACE-REQ-W07', 'AVK-FACE-REQ-W13',
     'AVK-FACE-REQ-WATER-001', 'AVK-FACE-REQ-WATER-002', 'AVK-FACE-REQ-WATER-003',
   ])
   assert.equal(new Set(MEDIA_PLACEMENTS.map((p) => p.placementId)).size, MEDIA_PLACEMENTS.length)
@@ -60,9 +61,9 @@ test('MP-4: renditions are validated fail-closed and produce a srcset only when 
 const MEASURED: Record<string, Record<'mobile' | 'tablet' | 'desktop', [number, number]>> = {
   'PL-HOME-HERO-W01': { mobile: [390, 867], tablet: [768, 738], desktop: [1440, 828] },
   'PL-HOME-SPOTLIGHT-W05': { mobile: [356, 223], tablet: [702, 439], desktop: [615, 560] },
-  'PL-CARD-W02': { mobile: [356, 223], tablet: [222, 139], desktop: [387, 242] },
-  'PL-CARD-W03': { mobile: [356, 223], tablet: [222, 139], desktop: [387, 242] },
-  'PL-CARD-W11': { mobile: [356, 223], tablet: [222, 139], desktop: [387, 242] },
+  // OWNER-REVIEW-01 OR09: two cards per row from 768 (measured on the candidate; f02b B-M3 re-measures live).
+  'PL-CARD-W03': { mobile: [356, 223], tablet: [343, 214], desktop: [592, 370] },
+  'PL-CARD-W07': { mobile: [356, 223], tablet: [343, 214], desktop: [592, 370] },
   'PL-IDEAS-ENGINE-W13': { mobile: [358, 224], tablet: [704, 440], desktop: [490, 306] },
   'PL-ATLAS-WATER-001': { mobile: [324, 182], tablet: [312, 176], desktop: [358, 201] },
   'PL-ATLAS-WATER-002': { mobile: [324, 182], tablet: [312, 176], desktop: [358, 201] },

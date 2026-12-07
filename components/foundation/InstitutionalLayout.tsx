@@ -3,6 +3,7 @@ import { InstitutionalFooter } from '@/components/foundation/InstitutionalFooter
 import { PageEnter } from '@avatark/motion'
 import { servesFaceConsumer } from '@/lib/release/scope'
 import { ConsumerShell } from '@/components/face/shell/ConsumerShell'
+import { aboutNavItems } from '@/lib/face/aboutNav'
 import { AboutSubnav } from '@/components/face/shell/AboutSubnav'
 import { getShellAccount } from '@/lib/face/identity/server'
 
@@ -31,7 +32,7 @@ export async function InstitutionalLayout({ children }: { children: React.ReactN
     const account = await getShellAccount()
     return (
       <ConsumerShell account={account}>
-        <AboutSubnav />
+        <AboutSubnav items={aboutNavItems()} />
         <div className="face-reading flex min-w-0 flex-1 flex-col" data-shell="unified-reading" style={{ background: 'var(--paper)', color: 'var(--ink)' }}>
           <PageEnter>{children}</PageEnter>
         </div>

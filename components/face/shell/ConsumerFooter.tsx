@@ -1,7 +1,8 @@
 // AVK-FACE-V2-C02-3: consumer footer. "About AvatarK" links every protected V1-I page, with the V1 labels
 // read from the sha-pinned registers (lib/face/navigation.ts -> components/foundation/institutionalNav.ts).
 import Link from 'next/link'
-import { PRIMARY_NAV, aboutNavItems } from '@/lib/face/navigation'
+import { PRIMARY_NAV } from '@/lib/face/navigation'
+import { aboutNavItems } from '@/lib/face/aboutNav'
 import { UNIFICATION_COPY } from '@/lib/content/unificationCopy'
 // C03-1A Track H (owner decision OD-C03-1A-H): approved AVK-PROD-GK-01 sentence 2, read by id.
 import { footerNotice } from '@/lib/face/content/footerNotice'

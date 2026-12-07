@@ -7,7 +7,6 @@
 // Identity (C01-E §4). "About AvatarK" reuses the V1-I institutional navigation labels (sha-pinned V1 registers)
 // for Foundation, Canon and Founder only. `/ecosystem` is a protected V1-I page (byte-identical parity in the
 // institutional scope), so the consumer Ecosystem destination is `/platforms` (owner decision V3-OD-03).
-import { primaryNavItems } from '../../components/foundation/institutionalNav.ts'
 
 // AVK-FACE-V31-OWNER-REVIEW-01 OR03/OR08 (owner approved 2026-12-07): Watch becomes a primary destination, so
 // the order is Discover | Living Worlds | Watch | Ideas & Research | Ecosystem | My Journey. One authoritative
@@ -45,22 +44,8 @@ export function currentNavId(pathname: string): PrimaryNavId | null {
   return PRIMARY_NAV.find((i) => i.match(pathname))?.id ?? null
 }
 
-/**
- * OR03/OR04/OR07: "About AvatarK" in the unified architecture = the institutional pages that have no consumer
- * equivalent: Foundation, Canon, Founder (labels verbatim from the sha-pinned V1-I register, via
- * institutionalNav). The V1-I "Living Worlds" (/living-worlds) and "Ecosystem" (/ecosystem) entries are NOT
- * repeated here: their concepts have one authoritative destination in the primary navigation (/worlds,
- * /platforms). Their URLs stay reachable and render in the unified shell; retirement/redirect is an owner decision.
- */
-export const ABOUT_HREFS: readonly string[] = Object.freeze(['/foundation', '/canon', '/founder'])
-export function aboutNavItems(): { label: string; href: string }[] {
-  return primaryNavItems().filter((i) => ABOUT_HREFS.includes(i.href))
-}
-
-/** Institutional (V1-I) routes that render inside the unified consumer shell in the consumer scopes. */
-export function isInstitutionalReadingPath(pathname: string): boolean {
-  return ['/foundation', '/canon', '/founder', '/ecosystem', '/living-worlds', '/roadmap', '/privacy', '/terms', '/contact'].some((b) => under(b)(pathname))
-}
+// About AvatarK items live in ./aboutNav.ts (server-only): keeping the V1-I nav registers out of this module keeps
+// them out of every client bundle that imports the primary navigation.
 
 /** True for every path rendered by the Face V2 consumer shell (used by the Echo shell to step aside). */
 export function isFaceConsumerPath(pathname: string): boolean {

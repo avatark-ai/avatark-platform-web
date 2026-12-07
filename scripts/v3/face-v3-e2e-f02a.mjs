@@ -90,8 +90,9 @@ if (sections.has('worlds')) {
   const hrefs = await page.locator('main a[href^="/worlds/living-"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')))])
   check('F-W1', '/worlds lists all fifteen stable slugs exactly once each', hrefs.length === 15 && SLUGS.every((s) => hrefs.includes(`/worlds/${s}`)), { hrefs })
   await page.goto(BASE + '/', { waitUntil: 'networkidle' })
-  const order = await page.locator('main').evaluate((m) => { const t = m.innerText; return ['Living Forest', 'Living Symphony', 'Living Vrindavan', 'Living Sea', 'Living Civilization'].map((n) => t.indexOf(n)) })
-  check('F-W2', 'home: Living Forest flagship first, then Symphony spotlight, then Vrindavan, Sea, Civilization', order.every((x) => x >= 0) && order.every((x, i) => i === 0 || x > order[i - 1]), { order })
+  const order = await page.locator('main').evaluate((m) => { const t = m.innerText; return ['Living Forest', 'Living Symphony', 'Living Sea', 'Living Stillness'].map((n) => t.indexOf(n)) })
+  // OWNER-REVIEW-01 OR09 (owner approved) supersedes the FINAL-02A featured order (Vrindavan, Sea, Civilization).
+  check('F-W2', 'home: Living Forest flagship first, then Symphony spotlight, then Sea, Stillness (OR09)', order.every((x) => x >= 0) && order.every((x, i) => i === 0 || x > order[i - 1]), { order })
   const homeT = await text(page)
   check('F-W3', 'home spotlight shows the Symphony taxonomy line and "Between Heartbeats" only as a subtitle', homeT.includes(TAX['living-symphony']) && (await page.locator('h1, h2, h3').filter({ hasText: 'Between Heartbeats' }).count()) === 0)
   for (const s of SLUGS) {
@@ -248,7 +249,8 @@ if (sections.has('journeys')) {
     check('F-J6', `${tag} Discover → My Journey renders (200, main present)`, (await page.locator('main h1').count()) >= 1)
     // J-7 Discover -> Watch (homepage link)
     await page.goto(BASE + '/', { waitUntil: 'networkidle' })
-    await go(page, page.locator('a[href="/watch"]').first(), '/watch')
+    // OR08: Watch is also in the (hidden on mobile) header nav now; follow the homepage's own link.
+    await go(page, page.locator('main a[href="/watch"]').first(), '/watch')
     check('F-J7', `${tag} Discover → Watch reaches the catalogue-honest Watch page`, (await page.locator('main h1').count()) >= 1)
     // Back navigation restores the previous destination
     await page.goBack({ waitUntil: 'networkidle' })

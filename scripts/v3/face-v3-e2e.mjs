@@ -98,7 +98,9 @@ for (const [label, viewport] of [['desktop', { width: 1440, height: 900 }], ['mo
       check('N-2b', `${path} G05-frozen regions contain only the frozen G05 strings`, lines.every((l) => FROZEN_OK.test(l)), lines.filter((l) => !FROZEN_OK.test(l)))
       const oa4 = (await page.locator('[data-copy="OA4-approved"]').allInnerTexts()).flatMap((t) => t.split('\n')).map((l) => l.trim()).filter(Boolean)
       const OA4_OK = /^(DT4[HIMC]|Human Becoming|Scientific Intelligence|Media & Experiences|Collective Becoming|Human-centered intelligence and adaptation|Intelligence, AI × Physics, scientific computation|Media and creative manufacturing|Collective intelligence and modeling|SETPOINT|AtlasK · Navigator · StateK|StudioK · CinemaK · StreamK|ArenaK · Continuum)$/
-      check('N-2c', `${path} OA4-approved regions contain only the owner-approved OA-4 pillar strings`, oa4.every((l) => OA4_OK.test(l)), oa4.filter((l) => !OA4_OK.test(l)))
+      // OWNER-REVIEW-01 OR17: each pillar also carries its same-origin pathway, labelled with an existing destination name.
+      const OR17_OK = /^(My Journey|Ideas & Research|Watch|Play)( →)?$|^→$/
+      check('N-2c', `${path} OA4-approved regions contain only the owner-approved OA-4 pillar strings (+ OR17 pathway labels)`, oa4.every((l) => OA4_OK.test(l) || OR17_OK.test(l)), oa4.filter((l) => !OA4_OK.test(l) && !OR17_OK.test(l)))
     } else {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       check('M-1', `${path} at 390px has no horizontal scroll`, overflow <= 0, { overflow })

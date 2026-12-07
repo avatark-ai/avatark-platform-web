@@ -1,14 +1,13 @@
 'use client'
 
 // AVK-FACE-V31-OWNER-REVIEW-01 OR03: secondary editorial navigation for the institutional reading pages
-// (Foundation, Canon, Founder) inside the unified consumer shell. Client only for usePathname -> aria-current.
+// (Foundation, Canon, Founder) inside the unified consumer shell. Client only for usePathname -> aria-current; the
+// items come from the server (lib/face/aboutNav.ts) so the V1-I registers stay out of the client bundle.
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { aboutNavItems } from '@/lib/face/navigation'
 
-export function AboutSubnav() {
+export function AboutSubnav({ items }: { items: readonly { label: string; href: string }[] }) {
   const path = usePathname() ?? ''
-  const items = aboutNavItems()
   return (
     <nav className="face-about-subnav" aria-label="About AvatarK">
       <div className="face-container face-about-subnav__inner">

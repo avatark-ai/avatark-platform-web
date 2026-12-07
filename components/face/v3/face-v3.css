@@ -69,6 +69,9 @@
 /* G04 featured structure: Living Symphony feature, then the trio (Vrindavan, Sea, Civilization). */
 .face .face-v3-trio { display: grid; gap: 16px; margin-top: 16px; }
 @media (min-width: 768px) { .face .face-v3-trio { grid-template-columns: repeat(3, 1fr); } }
+/* OWNER-REVIEW-01 OR09: the owner's featured set leaves two cards beside the flagship and the spotlight (Sea, Stillness);
+   two items fill the row instead of leaving an empty third column. */
+@media (min-width: 768px) { .face .face-v3-trio:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); } }
 /* User-level motion toggle (provisional copy). */
 .face .face-v3-motion {
   min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--face-line-strong);

@@ -20,7 +20,8 @@ import { worldByCode, worldBySlug } from '@/lib/face/registry/catalogue'
 import { worldView } from '@/lib/face/registry/view'
 import { FEATURED_WORLDS, FLAGSHIP_WORLD } from '@/lib/face/content/discovery'
 import { AVAILABILITY_EXPLANATION } from '@/lib/face/content/faceCopy'
-import { aboutNavItems } from '@/lib/face/navigation'
+import { aboutNavItems } from '@/lib/face/aboutNav'
+import { g05DesignFor } from '@/lib/face/registry/g05Design'
 import { THRESHOLD_WORLD_SLUGS } from '@/lib/face/threshold'
 import { WorldArt } from '../worlds/WorldArt'
 import { AvailabilityBadge, WorldCard } from '../worlds/WorldCard'
@@ -119,7 +120,8 @@ export async function ConsumerHomePage() {
           </div>
           <ul role="list" className="face-v3-trio">
             {trio.map((w) => {
-              const cardPlacement = `PL-CARD-${w.code}`
+              // OR09: placement ids follow the G05 asset requirement code (Living Stillness = G05 W07, WorldK W04).
+              const cardPlacement = `PL-CARD-${g05DesignFor(w.slug)?.g05Code ?? w.code}`
               const frame = placementFor(cardPlacement)
                 ? (art: React.ReactNode) => <AssetFrame presentation={presentPlacement(cardPlacement)} fallbackLabel={w.name}>{art}</AssetFrame>
                 : undefined

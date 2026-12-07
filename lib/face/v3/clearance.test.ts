@@ -66,7 +66,7 @@ test('CL-5: channel: CinemaK, StreamK or any non-Face clearance never authorises
 })
 
 test('CL-6: placement: clearance for another placement (even of the same world) does not transfer', () => {
-  assert.equal(why({ ...good(), clearance: { ...good().clearance!, placementIds: ['PL-CARD-W02'] } }), 'placement-not-cleared')
+  assert.equal(why({ ...good(), clearance: { ...good().clearance!, placementIds: ['PL-CARD-W03'] } }), 'placement-not-cleared')
   assert.equal(why({ ...good(), clearance: { ...good().clearance!, placementIds: [] } }), 'placement-not-cleared')
 })
 
@@ -133,7 +133,7 @@ test('CL-J11: every defined priority placement is wired through presentPlacement
   const home = readFileSync(join(root, 'components/face/home/ConsumerHomePage.tsx'), 'utf8')
   const ideas = readFileSync(join(root, 'app/(consumer)/ideas/page.tsx'), 'utf8')
   const card = readFileSync(join(root, 'components/face/worlds/WorldCard.tsx'), 'utf8')
-  assert.match(home, /const cardPlacement = `PL-CARD-\$\{w\.code\}`/)
+  assert.match(home, /const cardPlacement = `PL-CARD-\$\{g05DesignFor\(w\.slug\)\?\.g05Code \?\? w\.code\}`/)
   assert.match(home, /<AssetFrame presentation=\{presentPlacement\(cardPlacement\)\}/)
   // WorldCard stays server-only markup: no gate bypass and no client import
   assert.doesNotMatch(card, /presentAsset\(|^import[^\n]*(AssetFrame|clearance)|^'use client'/m)
@@ -154,7 +154,7 @@ test('CL-J12: media security matrix (missing approval, wrong channel/placement/v
     ['missing approval (receipt unverified)', { ...g, clearanceReceiptVerified: false }, 'PL-HOME-HERO-W01', [O], {}, 'base-gate'],
     ['wrong channel (CinemaK)', { ...g, clearance: { ...c, channel: 'CinemaK' } }, 'PL-HOME-HERO-W01', [O], {}, 'wrong-channel'],
     ['wrong channel (StreamK)', { ...g, clearance: { ...c, channel: 'StreamK' } }, 'PL-HOME-HERO-W01', [O], {}, 'wrong-channel'],
-    ['wrong placement', g, 'PL-CARD-W02', [O], {}, 'wrong-requirement'],
+    ['wrong placement', g, 'PL-CARD-W03', [O], {}, 'wrong-requirement'],
     ['wrong placement (same requirement, placement not granted)', { ...g, clearance: { ...c, placementIds: ['PL-HOME-SPOTLIGHT-W05'] } }, 'PL-HOME-HERO-W01', [O], {}, 'placement-not-cleared'],
     ['wrong AssetVersion', { ...g, clearance: { ...c, assetVersionId: 'AV-2' } }, 'PL-HOME-HERO-W01', [O], {}, 'asset-version-mismatch'],
     ['altered digest', { ...g, mediaSha256: 'f'.repeat(64) }, 'PL-HOME-HERO-W01', [O], {}, 'digest-altered'],
@@ -177,7 +177,7 @@ test('CL-J12: media security matrix (missing approval, wrong channel/placement/v
 
 test('CL-K14: the widest cleared rendition must reach the placement minimum (hero 2880, cards/Water/spotlight-desktop 1280, Engine/spotlight-tablet 1536)', () => {
   assert.equal(requiredRenditionWidth('PL-HOME-HERO-W01'), 2880)
-  assert.equal(requiredRenditionWidth('PL-CARD-W02'), 1280)
+  assert.equal(requiredRenditionWidth('PL-CARD-W03'), 1280)
   assert.equal(requiredRenditionWidth('PL-IDEAS-ENGINE-W13'), 1536)
   assert.equal(requiredRenditionWidth('PL-HOME-SPOTLIGHT-W05'), 1536)
   assert.equal(requiredRenditionWidth('PL-ATLAS-WATER-003'), 1280)

@@ -44,7 +44,11 @@ const card = (focal = '50% 50%') => ({ desktop: frame('16 / 10', focal, 1280), t
 /** Water domain placeholders are 16:9 (.face-v3-asset__art). */
 const wide = (focal = '50% 50%') => ({ desktop: frame('16 / 9', focal, 1280), tablet: frame('16 / 9', focal, 1024), mobile: frame('16 / 9', focal, 780) })
 
-/** Directive priority order: Forest hero, Symphony, Vrindavan, Sea, Civilization, Engine, Water Across Civilizations. */
+/**
+ * Priority order. OWNER-REVIEW-01 OR09 (owner approved 2026-12-07) supersedes the FINAL-02B directive featured set
+ * (Vrindavan, Civilization): Forest hero, Symphony spotlight, Sea, Stillness, Engine, Water Across Civilizations.
+ * Card placement ids use the historical G05 requirement code (Living Stillness = G05 W07), not the WorldK code.
+ */
 export const MEDIA_PLACEMENTS: readonly MediaPlacement[] = Object.freeze([
   { placementId: 'PL-HOME-HERO-W01', requirementId: req('AVK-FACE-REQ-W01'), surface: 'Homepage hero (full bleed)', route: '/', textOverlay: true,
     // Full bleed, object-fit: cover; the frame follows the viewport, so these are the reference-viewport aspects.
@@ -52,9 +56,8 @@ export const MEDIA_PLACEMENTS: readonly MediaPlacement[] = Object.freeze([
   { placementId: 'PL-HOME-SPOTLIGHT-W05', requirementId: req('AVK-FACE-REQ-W05'), surface: 'Homepage Living Symphony spotlight', route: '/', textOverlay: false,
     // >= 900 px the art fills the column beside the copy (FINAL-02B J08), so its aspect follows the copy height.
     crops: { desktop: frame('11 / 10', '50% 50%', 1280), tablet: frame('16 / 10', '50% 50%', 1536), mobile: frame('16 / 10', '50% 50%', 780) } },
-  { placementId: 'PL-CARD-W02', requirementId: req('AVK-FACE-REQ-W02'), surface: 'Featured world card', route: '/', textOverlay: false, crops: card() },
   { placementId: 'PL-CARD-W03', requirementId: req('AVK-FACE-REQ-W03'), surface: 'Featured world card', route: '/', textOverlay: false, crops: card() },
-  { placementId: 'PL-CARD-W11', requirementId: req('AVK-FACE-REQ-W11'), surface: 'Featured world card', route: '/', textOverlay: false, crops: card() },
+  { placementId: 'PL-CARD-W07', requirementId: req('AVK-FACE-REQ-W07'), surface: 'Featured world card', route: '/', textOverlay: false, crops: card() },
   { placementId: 'PL-IDEAS-ENGINE-W13', requirementId: req('AVK-FACE-REQ-W13'), surface: 'Computational Laboratory / Living Engine', route: '/ideas', textOverlay: false,
     crops: { desktop: frame('16 / 10', '50% 50%', 1280), tablet: frame('16 / 10', '50% 50%', 1536), mobile: frame('16 / 10', '50% 50%', 780) } },
   ...(['001', '002', '003'] as const).map((n) => ({

@@ -5,7 +5,7 @@ import { INTERESTS, SPOTLIGHT_WORLD, relatedWorlds } from '@/lib/face/content/di
 import { WORLDS } from '@/lib/face/registry/catalogue'
 import { worldView } from '@/lib/face/registry/view'
 import { faceCopy } from '@/lib/face/content/faceCopy'
-import { aboutNavItems } from '@/lib/face/navigation'
+import { aboutNavItems } from '@/lib/face/aboutNav'
 import { UNIFICATION_COPY } from '@/lib/content/unificationCopy'
 import { WorldCard } from '@/components/face/worlds/WorldCard'
 import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
