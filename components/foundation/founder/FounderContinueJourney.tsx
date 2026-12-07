@@ -4,7 +4,7 @@ import { listPractices } from '@/lib/content/echo'
 import { practiceDetailHref } from '@/lib/echo/links'
 import { DISCOVER_ECHO_HREF } from '@/lib/content/links'
 import { PROD_SCOPE_I_COPY as P } from '@/lib/content/prodScopeICopy'
-import { isInstitutionalScope } from '@/lib/release/scope'
+import { isInstitutionalScope, servesFaceConsumer } from '@/lib/release/scope'
 
 // RC4: replaces the Founder Letter's single "Enter Echo" button ending with
 // a small, lightweight set of equally-weighted next actions -- the letter
@@ -16,9 +16,21 @@ import { isInstitutionalScope } from '@/lib/release/scope'
 // AVK-PROD-03B CD-2: the practice detail route belongs to the Echo application, which is excluded
 // from the institutional release, so Scope I renders no practice action (no replacement copy).
 // The practice content and the Scope II behaviour are unchanged.
+//
+// AVK-FACE-V31-OWNER-REVIEW-01 OR05/OR07: in the consumer scopes the letter ends into the unified architecture
+// (Canon, the single Ecosystem destination, Living Worlds). "Discover Echo" (/ecosystem#echo) and the Echo practice
+// route belong to the superseded architecture and are not offered there. The letter text itself is unchanged.
+function consumerActions() {
+  return [
+    { label: 'Explore the Canon', href: '/canon' },
+    { label: 'Explore the Ecosystem', href: ecosystemHref() },
+    { label: 'Explore the Living Worlds', href: '/worlds' },
+  ]
+}
+
 export function FounderContinueJourney() {
   const firstPractice = isInstitutionalScope() ? undefined : listPractices()[0]
-  const actions = [
+  const actions = servesFaceConsumer() ? consumerActions() : [
     { label: 'Explore the Canon', href: '/canon' },
     { label: 'Explore the Ecosystem', href: ecosystemHref() },
     // AVK-PROD-03A CD-1: "Discover Echo" supersedes the executable "Enter Echo" action in Scope I.
