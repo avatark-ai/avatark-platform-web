@@ -164,3 +164,6 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 .face .face-continuity__domain { display: grid; gap: 10px; align-content: start; padding: 20px; border: 1px solid var(--face-line); border-radius: var(--face-radius-lg); background: rgba(12, 21, 18, 0.5); }
 .face .face-continuity__name { font-family: var(--face-font-serif), Georgia, serif; font-weight: 500; font-size: 1.25rem; line-height: 1.25; }
 .face .face-continuity__entries { display: grid; gap: 8px; }
+
+/* AVK-FACE-WORLD-STORIES-01 (FS07): independent story dimensions, one plain label each (not controls). */
+.face .face-v3-story-dimensions { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--face-stone); }

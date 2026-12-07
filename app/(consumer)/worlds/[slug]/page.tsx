@@ -13,6 +13,8 @@ import { WorldArt } from '@/components/face/worlds/WorldArt'
 import { AvailabilityBadge, WorldCard } from '@/components/face/worlds/WorldCard'
 import { WorldSwitcher } from '@/components/face/worlds/WorldSwitcher'
 import { WorldTabs } from '@/components/face/detail/WorldTabs'
+import { WorldStoriesPanel } from '@/components/face/v3/WorldStoriesPanel'
+import { worldStoriesModel } from '@/lib/face/v3/worldStories'
 import { THRESHOLD_WORLD_SLUGS } from '@/lib/face/threshold'
 import { withFaceOpenGraph } from '@/lib/release/publicDiscovery'
 
@@ -84,11 +86,8 @@ export default async function WorldDetailPage({ params }: Params) {
       id: 'stories',
       label: 'Stories',
       content: (
-        <div className="face-panel face-panel--quiet">
-          <h2>Stories</h2>
-          <p className="face-body">{faceCopy.storiesEmpty(world.name)}</p>
-          <div><Link className="face-link" href="/watch">Go to Watch</Link></div>
-        </div>
+        // AVK-FACE-WORLD-STORIES-01 (FC-W2): world-scoped only; no unscoped /watch fallback.
+        <WorldStoriesPanel model={worldStoriesModel(world.slug)} />
       ),
     },
     {

@@ -21,8 +21,18 @@ export const faceCopy = Object.freeze({
     `More about ${name} will appear here once it is approved for publication.`,
   placesEmpty: (name: string) =>
     `Places in ${name} will appear here when the world opens and its places are published.`,
+  // AVK-FACE-WORLD-STORIES-01 (FC-W2, R-F3): the old line ("... will appear in Watch ...") implied the global
+  // Watch listing held this world's stories. Draft wording, pending owner copy review.
   storiesEmpty: (name: string) =>
-    `Stories and films from ${name} will appear in Watch when they are published.`,
+    `No stories from ${name} have been published yet. When they are, they will appear here.`,
+  // AVK-FACE-WORLD-STORIES-01 (FS07): one label per independent dimension. Draft, pending owner copy review.
+  // Not rendered in this build (no projection is wired).
+  storyDimension: {
+    editorial: { PUBLISHED: 'Published' },
+    media: { NONE: 'No media yet', IN_PRODUCTION: 'Media in production', QUALIFIED: 'Media cleared' },
+    runtime: { INACTIVE: 'Not running', ACTIVE: 'Running' },
+    release: { NOT_RELEASED: 'Not released', RELEASED: 'Released' },
+  } as const,
   memoriesUnavailable:
     'Saving memories from a world is not available yet. When it is, the memories you choose to keep will appear here and in My Journey.',
   // VP01-G: was `memoriesSignedOut` ('Sign in to keep your journey in one place.'), which repeated area A

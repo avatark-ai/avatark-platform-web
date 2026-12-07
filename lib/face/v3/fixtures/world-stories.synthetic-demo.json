@@ -1,0 +1,367 @@
+{
+  "_comment": "AVK-FACE-WORLD-STORIES-01 FS08 SYNTHETIC demonstration. Not editorial content: every title is a placeholder, no approval, clearance or review exists. Loaded only by tests and the local protected demonstration; refused by every page (allowSynthetic). Worlds are keyed by WorldK catalogue CODE (W01..W15) and hydrated to slugs from lib/face/registry/catalogue.ts by the test, so this file is not a second world registry (guard R-1). The test also adds the empty worlds and the slug list.",
+  "projection": {
+    "schema": "worldk-face-narrative-projection/0.2.0",
+    "synthetic": true,
+    "source": {
+      "registrySchema": "worldk-narrative-registry/0.2.0",
+      "registrySha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "publishedAt": "2026-12-07T00:00:00Z",
+      "approvalRef": "SYNTHETIC-DEMO-NOT-AN-APPROVAL"
+    },
+    "worlds": [
+      {
+        "world": "W01",
+        "narratives": [
+          {
+            "id": "nar:ramayana",
+            "title": "Synthetic demonstration — Ramayana",
+            "kind": "TRADITIONAL",
+            "editorial": {
+              "state": "PUBLISHED",
+              "approvalRef": "SYNTHETIC-DEMO-NOT-AN-APPROVAL"
+            },
+            "primaryWorld": "W01",
+            "provenance": {
+              "traditions": [
+                "Synthetic demonstration record"
+              ],
+              "sensitivity": "LIVING_TRADITION",
+              "communityReview": "COMPLETE"
+            },
+            "expressions": [
+              {
+                "product": "cinemak",
+                "media": {
+                  "state": "IN_PRODUCTION"
+                },
+                "runtime": {
+                  "state": "INACTIVE"
+                },
+                "release": {
+                  "state": "NOT_RELEASED"
+                }
+              }
+            ],
+            "secondaryWorlds": [
+              "W03",
+              "W11"
+            ]
+          },
+          {
+            "id": "nar:journey-to-the-west",
+            "title": "Synthetic demonstration — Journey to the West",
+            "kind": "TRADITIONAL",
+            "editorial": {
+              "state": "PUBLISHED",
+              "approvalRef": "SYNTHETIC-DEMO-NOT-AN-APPROVAL"
+            },
+            "primaryWorld": "W01",
+            "provenance": {
+              "traditions": [
+                "Synthetic demonstration record"
+              ],
+              "sensitivity": "STANDARD",
+              "communityReview": "NOT_APPLICABLE"
+            },
+            "expressions": [
+              {
+                "product": "cinemak",
+                "media": {
+                  "state": "NONE"
+                },
+                "runtime": {
+                  "state": "INACTIVE"
+                },
+                "release": {
+                  "state": "NOT_RELEASED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "nar:grimm",
+            "title": "Synthetic demonstration — Grimm",
+            "kind": "TRADITIONAL",
+            "editorial": {
+              "state": "PUBLISHED",
+              "approvalRef": "SYNTHETIC-DEMO-NOT-AN-APPROVAL"
+            },
+            "primaryWorld": "W01",
+            "provenance": {
+              "traditions": [
+                "Synthetic demonstration record"
+              ],
+              "sensitivity": "STANDARD",
+              "communityReview": "NOT_APPLICABLE"
+            },
+            "expressions": [
+              {
+                "product": "streamk",
+                "media": {
+                  "state": "QUALIFIED",
+                  "clearanceRef": "SYNTHETIC-CLEARANCE"
+                },
+                "runtime": {
+                  "state": "INACTIVE"
+                },
+                "release": {
+                  "state": "RELEASED"
+                },
+                "destination": {
+                  "href": "/watch"
+                }
+              }
+            ]
+          },
+          {
+            "id": "nar:kodama",
+            "title": "Synthetic demonstration — Kodama",
+            "kind": "TRADITIONAL",
+            "editorial": {
+              "state": "IN_REVIEW"
+            },
+            "primaryWorld": "W01",
+            "provenance": {
+              "traditions": [
+                "Synthetic demonstration record"
+              ],
+              "sensitivity": "STANDARD",
+              "communityReview": "NOT_APPLICABLE"
+            },
+            "expressions": [
+              {
+                "product": "cinemak",
+                "media": {
+                  "state": "NONE"
+                },
+                "runtime": {
+                  "state": "INACTIVE"
+                },
+                "release": {
+                  "state": "NOT_RELEASED"
+                }
+              }
+            ]
+          }
+        ],
+        "collections": [
+          {
+            "id": "col:synthetic-forest",
+            "title": "Synthetic demonstration — Forest collection",
+            "flagship": true,
+            "editorial": {
+              "state": "PUBLISHED"
+            },
+            "memberNarrativeIds": [
+              "nar:ramayana",
+              "nar:journey-to-the-west",
+              "nar:grimm",
+              "nar:kodama"
+            ]
+          }
+        ]
+      },
+      {
+        "world": "W03",
+        "narratives": [],
+        "collections": [
+          {
+            "id": "col:setu",
+            "title": "Synthetic demonstration — Setu",
+            "flagship": true,
+            "editorial": {
+              "state": "PUBLISHED"
+            },
+            "memberNarrativeIds": [
+              "nar:ramayana"
+            ]
+          }
+        ],
+        "secondary": [
+          {
+            "narrativeId": "nar:ramayana",
+            "scope": "CHAPTERS",
+            "chapters": [
+              {
+                "id": "chp:ramayana/shore",
+                "order": 1,
+                "title": "Synthetic demonstration — chapter at the shore",
+                "editorial": {
+                  "state": "PUBLISHED"
+                }
+              },
+              {
+                "id": "chp:ramayana/crossing",
+                "order": 3,
+                "title": "Synthetic demonstration — chapter of the crossing",
+                "editorial": {
+                  "state": "PUBLISHED"
+                }
+              },
+              {
+                "id": "chp:ramayana/hanuman-leap",
+                "order": 2,
+                "title": "Synthetic demonstration — unreviewed chapter",
+                "editorial": {
+                  "state": "IN_REVIEW"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "world": "W04",
+        "narratives": [
+          {
+            "id": "nar:adiyogi",
+            "title": "Synthetic demonstration — Adiyogi",
+            "kind": "TRADITIONAL",
+            "editorial": {
+              "state": "PUBLISHED",
+              "approvalRef": "SYNTHETIC-DEMO-NOT-AN-APPROVAL"
+            },
+            "primaryWorld": "W04",
+            "provenance": {
+              "traditions": [
+                "Synthetic demonstration record"
+              ],
+              "sensitivity": "SACRED",
+              "communityReview": "IN_PROGRESS"
+            },
+            "expressions": [
+              {
+                "product": "cinemak",
+                "media": {
+                  "state": "NONE"
+                },
+                "runtime": {
+                  "state": "INACTIVE"
+                },
+                "release": {
+                  "state": "NOT_RELEASED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "nar:andean-traditions",
+            "title": "Synthetic demonstration — Andean traditions",
+            "kind": "TRADITIONAL",
+            "editorial": {
+              "state": "IN_REVIEW"
+            },
+            "primaryWorld": "W04",
+            "provenance": {
+              "traditions": [
+                "Synthetic demonstration record"
+              ],
+              "sensitivity": "STANDARD",
+              "communityReview": "NOT_APPLICABLE"
+            },
+            "expressions": [
+              {
+                "product": "cinemak",
+                "media": {
+                  "state": "NONE"
+                },
+                "runtime": {
+                  "state": "INACTIVE"
+                },
+                "release": {
+                  "state": "NOT_RELEASED"
+                }
+              }
+            ]
+          }
+        ],
+        "collections": []
+      },
+      {
+        "world": "W11",
+        "narratives": [],
+        "collections": [],
+        "secondary": [
+          {
+            "narrativeId": "nar:ramayana",
+            "scope": "CHAPTERS",
+            "chapters": [
+              {
+                "id": "chp:ramayana/coronation",
+                "order": 1,
+                "title": "Synthetic demonstration — unreviewed chapter",
+                "editorial": {
+                  "state": "IN_REVIEW"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "associations": {
+    "lane": "face",
+    "status": "SYNTHETIC_DEMONSTRATION",
+    "candidateEditorialCap": "IN_REVIEW",
+    "synthetic": true,
+    "worldRegistrySha256": "435cc8581b3a77be3798b1889117ac26d4c0d1b19a050153fb1506bcee0ae11e",
+    "worlds": [
+      {
+        "world": "W01",
+        "primaryNarrativeRefs": [
+          "nar:grimm",
+          "nar:journey-to-the-west",
+          "nar:kodama",
+          "nar:ramayana"
+        ],
+        "secondary": [],
+        "storiesResolutionToday": "EMPTY",
+        "watchResolutionToday": "NONE"
+      },
+      {
+        "world": "W03",
+        "primaryNarrativeRefs": [],
+        "secondary": [
+          {
+            "narrativeRef": "nar:ramayana",
+            "scope": "CHAPTERS",
+            "chapterRefs": [
+              "chp:ramayana/shore",
+              "chp:ramayana/hanuman-leap",
+              "chp:ramayana/crossing"
+            ]
+          }
+        ],
+        "storiesResolutionToday": "EMPTY",
+        "watchResolutionToday": "NONE"
+      },
+      {
+        "world": "W04",
+        "primaryNarrativeRefs": [
+          "nar:adiyogi",
+          "nar:andean-traditions"
+        ],
+        "secondary": [],
+        "storiesResolutionToday": "EMPTY",
+        "watchResolutionToday": "NONE"
+      },
+      {
+        "world": "W11",
+        "primaryNarrativeRefs": [],
+        "secondary": [
+          {
+            "narrativeRef": "nar:ramayana",
+            "scope": "CHAPTERS",
+            "chapterRefs": [
+              "chp:ramayana/coronation"
+            ]
+          }
+        ],
+        "storiesResolutionToday": "EMPTY",
+        "watchResolutionToday": "NONE"
+      }
+    ]
+  }
+}
