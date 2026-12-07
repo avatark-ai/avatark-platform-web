@@ -50,6 +50,9 @@ test('WS-1 (FS04/FS06): with no projection wired, all 15 worlds show an honest w
     assert.deepEqual(m.links, [])
     assert.ok(m.state === 'empty' && m.body.includes(w.name), 'names this world')
     assert.ok(m.state === 'empty' && !/\bWatch\b/.test(m.body), 'R-F3: never implies the global Watch listing holds the world\'s stories')
+    // FP03: states development and availability; promises no release date or timing.
+    assert.ok(m.state === 'empty' && /in development/.test(m.body) && /not yet available/.test(m.body), 'development + availability')
+    assert.ok(m.state === 'empty' && !/\b(will|soon|shortly|coming|launch|release|20\d\d|january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|autumn|winter)\b/i.test(m.body), 'no date or promise')
   }
   assert.throws(() => worldStoriesModel('living-nowhere'))
 })
