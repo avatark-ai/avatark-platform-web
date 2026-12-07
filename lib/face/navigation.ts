@@ -10,7 +10,10 @@
 // `/platforms` and links onward to it (owner decision V3-OD-03).
 import { primaryNavItems } from '../../components/foundation/institutionalNav.ts'
 
-export type PrimaryNavId = 'discover' | 'worlds' | 'ideas' | 'ecosystem' | 'journey'
+// AVK-FACE-V31-OWNER-REVIEW-01 OR03/OR08 (owner approved 2026-12-07): Watch becomes a primary destination, so
+// the order is Discover | Living Worlds | Watch | Ideas & Research | Ecosystem | My Journey. One authoritative
+// destination per concept: Living Worlds = /worlds, Ecosystem = /platforms, Watch = /watch (global catalogue).
+export type PrimaryNavId = 'discover' | 'worlds' | 'watch' | 'ideas' | 'ecosystem' | 'journey'
 
 export interface PrimaryNavItem {
   readonly id: PrimaryNavId
@@ -28,6 +31,7 @@ const under = (base: string) => (p: string) => p === base || p.startsWith(`${bas
 export const PRIMARY_NAV: readonly PrimaryNavItem[] = Object.freeze([
   { id: 'discover', label: 'Discover', shortLabel: 'Discover', href: '/', match: (p: string) => p === '/' || under('/discover')(p) },
   { id: 'worlds', label: 'Living Worlds', shortLabel: 'Worlds', href: '/worlds', match: (p: string) => under('/worlds')(p) || under('/go')(p) },
+  { id: 'watch', label: 'Watch', shortLabel: 'Watch', href: '/watch', match: under('/watch') },
   { id: 'ideas', label: 'Ideas & Research', shortLabel: 'Research', href: '/ideas', match: under('/ideas') },
   { id: 'ecosystem', label: 'Ecosystem', shortLabel: 'Ecosystem', href: '/platforms', match: under('/platforms') },
   { id: 'journey', label: 'My Journey', shortLabel: 'Journey', href: '/my-journey', match: under('/my-journey') },
@@ -35,7 +39,6 @@ export const PRIMARY_NAV: readonly PrimaryNavItem[] = Object.freeze([
 
 /** Contextual pathways (G05: retained, not primary). */
 export const CONTEXTUAL_PATHWAYS: readonly { readonly label: string; readonly href: string }[] = Object.freeze([
-  { label: 'Watch', href: '/watch' },
   { label: 'Play', href: '/play' },
 ])
 
@@ -43,9 +46,21 @@ export function currentNavId(pathname: string): PrimaryNavId | null {
   return PRIMARY_NAV.find((i) => i.match(pathname))?.id ?? null
 }
 
-/** The protected V1-I pages, linked from "About AvatarK" exactly as the institutional header links them. */
+/**
+ * OR03/OR04/OR07: "About AvatarK" in the unified architecture = the institutional pages that have no consumer
+ * equivalent: Foundation, Canon, Founder (labels verbatim from the sha-pinned V1-I register, via
+ * institutionalNav). The V1-I "Living Worlds" (/living-worlds) and "Ecosystem" (/ecosystem) entries are NOT
+ * repeated here: their concepts have one authoritative destination in the primary navigation (/worlds,
+ * /platforms). Their URLs stay reachable and render in the unified shell; retirement/redirect is an owner decision.
+ */
+export const ABOUT_HREFS: readonly string[] = Object.freeze(['/foundation', '/canon', '/founder'])
 export function aboutNavItems(): { label: string; href: string }[] {
-  return primaryNavItems()
+  return primaryNavItems().filter((i) => ABOUT_HREFS.includes(i.href))
+}
+
+/** Institutional (V1-I) routes that render inside the unified consumer shell in the consumer scopes. */
+export function isInstitutionalReadingPath(pathname: string): boolean {
+  return ['/foundation', '/canon', '/founder', '/ecosystem', '/living-worlds', '/roadmap', '/privacy', '/terms', '/contact'].some((b) => under(b)(pathname))
 }
 
 /** True for every path rendered by the Face V2 consumer shell (used by the Echo shell to step aside). */

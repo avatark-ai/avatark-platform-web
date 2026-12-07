@@ -23,8 +23,9 @@ test('S-1: name, code (W05 / w5), slug words and interest labels all match; term
 })
 
 test('S-1: featured tier and interest filters combine', () => {
-  assert.deepEqual(codes(Q('', null, 'featured')), ['W01', 'W02', 'W03', 'W05', 'W11'])
-  assert.deepEqual(codes(Q('', 'music', 'featured')), ['W02', 'W05'])
+  // OR09 (owner approved 2026-12-07): featured = Forest, Sea, Symphony, Stillness (listed in catalogue order).
+  assert.deepEqual(codes(Q('', null, 'featured')), ['W01', 'W03', 'W04', 'W05'])
+  assert.deepEqual(codes(Q('', 'music', 'featured')), ['W05'])
   const science = codes(Q('', 'science'))
   assert.ok(science.includes('W11') && science.includes('W13') && !science.includes('W01'))
 })

@@ -5,13 +5,14 @@ import { CONSUMER_URLS } from '../release/consumerRoutes.ts'
 import { INSTITUTIONAL_PAGES } from '../release/scope.ts'
 
 // AVK-FACE-V2-C02-3: N-1 navigation contract.
-test('N-1 (V3): exactly five primary destinations, in the G05 frozen order; Watch and Play are contextual', () => {
-  assert.deepEqual(PRIMARY_NAV.map((i) => i.label), ['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey'])
-  assert.deepEqual(PRIMARY_NAV.map((i) => i.href), ['/', '/worlds', '/ideas', '/platforms', '/my-journey'])
+// AVK-FACE-V31-OWNER-REVIEW-01 OR03/OR08 (owner approved 2026-12-07) supersedes the G05 five: Watch is primary.
+test('N-1 (V3.1): six primary destinations in the owner-approved order; Play stays contextual', () => {
+  assert.deepEqual(PRIMARY_NAV.map((i) => i.label), ['Discover', 'Living Worlds', 'Watch', 'Ideas & Research', 'Ecosystem', 'My Journey'])
+  assert.deepEqual(PRIMARY_NAV.map((i) => i.href), ['/', '/worlds', '/watch', '/ideas', '/platforms', '/my-journey'])
   // FINAL-02A H07: concise mobile labels, each a word of the full label (Label in Name).
-  assert.deepEqual(PRIMARY_NAV.map((i) => i.shortLabel), ['Discover', 'Worlds', 'Research', 'Ecosystem', 'Journey'])
+  assert.deepEqual(PRIMARY_NAV.map((i) => i.shortLabel), ['Discover', 'Worlds', 'Watch', 'Research', 'Ecosystem', 'Journey'])
   for (const i of PRIMARY_NAV) assert.ok(i.label.split(/\s+/).includes(i.shortLabel), i.id)
-  assert.deepEqual(CONTEXTUAL_PATHWAYS.map((c) => c.href), ['/watch', '/play'])
+  assert.deepEqual(CONTEXTUAL_PATHWAYS.map((c) => c.href), ['/play'])
   for (const i of PRIMARY_NAV) assert.ok(i.href === '/' || CONSUMER_URLS.includes(i.href), i.href)
   assert.ok(!PRIMARY_NAV.some((i) => /account|sign/i.test(i.label)), 'Account is not a primary destination')
 })
@@ -27,14 +28,19 @@ test('N-1: current item matching is exact by segment', () => {
   assert.equal(currentNavId('/ideas'), 'ideas')
   assert.equal(currentNavId('/platforms'), 'ecosystem')
   assert.equal(currentNavId('/ecosystem'), null, 'the V1-I page is not the consumer destination')
-  assert.equal(currentNavId('/watch'), null)
+  assert.equal(currentNavId('/watch'), 'watch')
+  assert.equal(currentNavId('/watchx'), null)
   assert.equal(currentNavId('/worldsx'), null)
   assert.equal(currentNavId('/founder'), null)
 })
 
-test('About AvatarK links exactly the protected V1-I pages via the V1 navigation data', () => {
+// OR03/OR04/OR07: one authoritative destination per concept -- About AvatarK carries only the institutional pages
+// with no consumer equivalent; Living Worlds and Ecosystem are primary destinations (/worlds, /platforms).
+test('About AvatarK links Foundation, Canon and Founder via the V1 navigation data (no duplicate concepts)', () => {
   const about = aboutNavItems()
-  assert.deepEqual(about.map((i) => i.href), ['/foundation', '/living-worlds', '/canon', '/ecosystem', '/founder'])
+  assert.deepEqual(about.map((i) => i.href), ['/foundation', '/canon', '/founder'])
+  const labels = [...PRIMARY_NAV.map((i) => i.label), ...about.map((i) => i.label)]
+  assert.equal(new Set(labels).size, labels.length, 'no label names two destinations')
   for (const i of about) assert.ok((INSTITUTIONAL_PAGES as readonly string[]).includes(i.href), i.href)
 })
 

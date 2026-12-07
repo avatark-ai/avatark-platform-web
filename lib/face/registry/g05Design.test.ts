@@ -31,10 +31,11 @@ test('R-1: conflicts are computed from data (a renumbered catalogue changes the 
   assert.ok(computeCodeConflicts(shifted).some((c) => c.slug === 'living-sun'))
 })
 
-test('R-2: featured worlds are the G05 five, resolved to WorldK codes; flagship is Living Forest', () => {
+test('R-2: the G05 featured-five register is preserved (historical); live featuring follows OR09; flagship is Living Forest', () => {
   assert.deepEqual(V3_FEATURED_SLUGS, ['living-forest', 'living-vrindavan', 'living-sea', 'living-symphony', 'living-civilization'])
   assert.deepEqual(V3_FEATURED_CODES, ['W01', 'W02', 'W03', 'W05', 'W11'])
-  assert.deepEqual(FEATURED_WORLDS, V3_FEATURED_CODES)
+  // AVK-FACE-V31-OWNER-REVIEW-01 OR09: owner priorities supersede G05 §1.2 item 5 for prominence.
+  assert.deepEqual(FEATURED_WORLDS, ['W01', 'W03', 'W05', 'W04'])
   assert.equal(V3_FLAGSHIP_SLUG, 'living-forest')
   assert.equal(g05DesignFor('living-forest')?.priority, 'P0')
   assert.equal(g05DesignFor('living-engine')?.role, 'scientific-demonstrator')

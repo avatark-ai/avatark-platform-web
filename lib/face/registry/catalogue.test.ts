@@ -105,8 +105,9 @@ test('R-2 availability truth table (publication x approved destination)', () => 
   assert.equal(resolveAvailability({ slug: 'constructor', publication: 'AVAILABLE' }).launchable, false)
 })
 
-test('discovery layer references only catalogue codes; V3 featured five (G05 §1.2 item 5) + W11 spotlight', () => {
-  assert.deepEqual([...FEATURED_WORLDS], ['W01', 'W02', 'W03', 'W05', 'W11'])
+// OR09 (owner approved 2026-12-07) supersedes the G05 featured five: Forest, Sea, Symphony, Stillness (WorldK W04).
+test('discovery layer references only catalogue codes; OR09 featured four + W11 spotlight', () => {
+  assert.deepEqual([...FEATURED_WORLDS], ['W01', 'W03', 'W05', 'W04'])
   assert.equal(SPOTLIGHT_WORLD, 'W11')
   assert.deepEqual(Object.keys(INTEREST_TAGS).sort(), WORLDS.map((w) => w.code).sort())
   const ids = new Set(INTERESTS.map((i) => i.id))

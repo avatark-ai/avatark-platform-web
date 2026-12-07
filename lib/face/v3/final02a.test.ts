@@ -65,6 +65,7 @@ test('F2A-W2: fifteen stable Mapping-A slugs, featured order and flagship preser
     ['W06', 'living-stage'], ['W07', 'living-forge'], ['W08', 'living-frontier'], ['W09', 'living-orchestra'], ['W10', 'living-oasis'],
     ['W11', 'living-civilization'], ['W12', 'living-kinship'], ['W13', 'living-engine'], ['W14', 'living-way'], ['W15', 'living-sun'],
   ])
-  assert.deepEqual(FEATURED_WORLDS.map((c) => worldByCode(c)!.slug), ['living-forest', 'living-vrindavan', 'living-sea', 'living-symphony', 'living-civilization'])
+  // OR09 (owner approved 2026-12-07): featured order Forest, Sea, Symphony, Stillness.
+  assert.deepEqual(FEATURED_WORLDS.map((c) => worldByCode(c)!.slug), ['living-forest', 'living-sea', 'living-symphony', 'living-stillness'])
   assert.equal(worldByCode(FLAGSHIP_WORLD)!.slug, 'living-forest')
 })

@@ -172,3 +172,12 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 .face .face-v3-story-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 20px; border: 1px solid var(--face-line); border-radius: var(--face-radius-lg); background: rgba(12, 21, 18, 0.7); }
 .face .face-v3-story-card h3 { margin: 0; overflow-wrap: anywhere; }
 .face .face-v3-story-card ol { margin: 0; padding-left: 1.25em; }
+
+/* AVK-FACE-V31-OWNER-REVIEW-01 OR03: secondary editorial navigation + light long-form reading surface. */
+.face .face-about-subnav { border-bottom: 1px solid var(--face-line); background: rgba(12, 21, 18, 0.85); }
+.face .face-about-subnav__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-top: 6px; padding-bottom: 6px; }
+.face .face-about-subnav ul { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; }
+.face .face-about-subnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--face-ivory); text-decoration: none; border-radius: 6px; }
+.face .face-about-subnav a:hover, .face .face-about-subnav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.face .face-about-subnav a[aria-current='page'] { color: var(--face-amber); text-decoration: underline; text-underline-offset: 4px; }
+.face .face-reading { font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; }

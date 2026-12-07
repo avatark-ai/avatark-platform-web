@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { WORLDS } from '../registry/catalogue.ts'
-import { CONTEXTUAL_PATHWAYS } from '../navigation.ts'
+import { CONTEXTUAL_PATHWAYS, PRIMARY_NAV } from '../navigation.ts'
 import { reconcileAssociationProjection, resolveWorldNarratives, WORLDK_WORLD_SLUG_DIGEST, type WorldNarrativeView } from './worldNarratives.ts'
 import { CATALOGUE_ROOTS, WORLD_NARRATIVE_PROJECTION, worldStoriesModel } from './worldStories.ts'
 
@@ -68,7 +68,9 @@ test('WS-2 (FS04 source guard): world detail Stories has no unscoped /watch link
 })
 
 test('WS-3 (FS05): global Watch discovery remains a separate destination', () => {
-  assert.ok(CONTEXTUAL_PATHWAYS.some((n: { label: string; href: string }) => n.label === 'Watch' && n.href === '/watch'))
+  // OR08 (owner approved): Watch is now a PRIMARY destination (was a contextual pathway).
+  assert.ok(PRIMARY_NAV.some((n) => n.id === 'watch' && n.label === 'Watch' && n.href === '/watch'))
+  assert.ok(!CONTEXTUAL_PATHWAYS.some((n: { href: string }) => n.href === '/watch'), 'not duplicated')
   assert.ok(existsSync(join(root, 'app/(consumer)/watch/page.tsx')))
   assert.ok(read('lib/release/consumerRoutes.ts').includes("'/watch'"))
 })

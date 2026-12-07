@@ -10,11 +10,15 @@
 //   `interests`). They are navigation aids, not descriptions; they remain PROPOSED until the owner
 //   approves them (C02-J OD-C02-2). No premise, region or quote from G05 is used anywhere.
 import type { WorldCode } from '../registry/catalogue.ts'
-import { V3_FEATURED_CODES } from '../registry/g05Design.ts'
+import { OWNER_FEATURED_CODES } from '../registry/ownerPriorities.ts'
 
-// AVK-FACE-V3-ENG-01: G05 §1.2 item 5 names FIVE featured worlds (adds Living Civilization). Resolved by slug
-// through the WorldK catalogue (lib/face/registry/g05Design.ts), so these are WorldK codes.
-export const FEATURED_WORLDS: readonly WorldCode[] = V3_FEATURED_CODES
+// AVK-FACE-V3-ENG-01 used G05 §1.2 item 5 (five featured worlds; register kept in lib/face/registry/g05Design.ts).
+// AVK-FACE-V31-OWNER-REVIEW-01 OR09 (owner approved 2026-12-07) supersedes it for editorial prominence, in priority
+// order (register: lib/face/registry/ownerPriorities.ts): Living Forest (primary flagship), Living Sea (continuing narrative and exploration), Living Symphony
+// (Between Heartbeats), Living Stillness (owner development target). Bound BY SLUG (V3-OD-01: WorldK codes are
+// preserved; the owner brief's "W07 Living Stillness" is WorldK W04). All fifteen worlds remain in the catalogue.
+// Prominence confers no runtime, release or publication readiness: availability still comes from WorldK.
+export const FEATURED_WORLDS: readonly WorldCode[] = OWNER_FEATURED_CODES
 export const SPOTLIGHT_WORLD: WorldCode = 'W11'
 export const FLAGSHIP_WORLD: WorldCode = 'W01'
 

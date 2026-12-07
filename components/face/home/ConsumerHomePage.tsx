@@ -40,7 +40,7 @@ export async function ConsumerHomePage() {
   const symphonyWorld = worldBySlug('living-symphony')!
   const spotlight = worldView(symphonyWorld.code)
   // ENG-02 (G04 structure): Living Forest leads as the hero flagship, Living Symphony is the large feature, and
-  // the remaining featured worlds form the trio. All five G05 featured worlds stay on the page.
+  // the remaining featured worlds follow (OR09: Living Sea, then Living Stillness).
   const trio = FEATURED_WORLDS.filter((c) => c !== FLAGSHIP_WORLD && c !== symphonyWorld.code).map(worldView)
   // CPY-HERO-02 verbatim; its second sentence takes the G04 gold italic accent.
   const [heroA, heroB] = splitHeadline(V3_COPY['CPY-HERO-02'])

@@ -50,6 +50,7 @@ export const IconEcosystem = (p: IconProps) => (
 export const NAV_ICONS = {
   discover: IconDiscover,
   worlds: IconWorlds,
+  watch: IconWatch,
   ideas: IconIdeas,
   ecosystem: IconEcosystem,
   journey: IconJourney,
