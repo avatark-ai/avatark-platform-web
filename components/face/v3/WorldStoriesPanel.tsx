@@ -16,9 +16,9 @@ export function WorldStoriesPanel({ model }: { model: WorldStoriesModel }) {
     <div className="face-panel face-panel--quiet" data-world-stories={model.world} data-stories-state="bound">
       <h2>{model.heading}</h2>
       {model.collectionTitle ? <p className="face-meta">{model.collectionTitle}</p> : null}
-      <ul role="list" className="face-grid face-grid--2">
+      <ul role="list" className="face-v3-story-grid">
         {model.cards.map((c) => (
-          <li key={c.id} className="face-panel" data-narrative={c.id} data-role={c.role}>
+          <li key={c.id} className="face-v3-story-card" data-narrative={c.id} data-role={c.role}>
             <h3>{c.title}</h3>
             {c.traditions.length > 0 ? <p className="face-meta">{c.traditions.join(' · ')}</p> : null}
             {c.chapters.length > 0 ? (

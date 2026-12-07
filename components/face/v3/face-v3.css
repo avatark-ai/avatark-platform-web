@@ -167,3 +167,8 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 
 /* AVK-FACE-WORLD-STORIES-01 (FS07): independent story dimensions, one plain label each (not controls). */
 .face .face-v3-story-dimensions { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--face-stone); }
+/* Story cards stack their content vertically (not .face-grid > li flex rows) and never overflow the panel. */
+.face .face-v3-story-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); margin: 0; padding: 0; list-style: none; }
+.face .face-v3-story-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 20px; border: 1px solid var(--face-line); border-radius: var(--face-radius-lg); background: rgba(12, 21, 18, 0.7); }
+.face .face-v3-story-card h3 { margin: 0; overflow-wrap: anywhere; }
+.face .face-v3-story-card ol { margin: 0; padding-left: 1.25em; }
