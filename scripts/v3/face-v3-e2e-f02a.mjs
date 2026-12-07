@@ -123,7 +123,8 @@ if (sections.has('worlds')) {
   const wk = await page.locator('section[aria-labelledby="worldk-title"]').innerText().catch(() => '')
   check('F-W8', 'Ecosystem: WorldK presented once, as the cross-pillar environment (not a pillar, not linked)', /Where the four pillars converge\./.test(wk) && /Persistent Living Worlds that connect understanding, creation and experience\./.test(wk) && !pillars.some((p) => p.includes('WorldK')) && (await page.locator('main a[href*="worldk"]').count()) === 0, { wk })
   const out = await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-  check('F-W9', 'Ecosystem: no product or WorldK links (K-XLINK); only the V1-I /ecosystem', JSON.stringify(out) === JSON.stringify(['/ecosystem']), { out })
+  // OWNER-REVIEW-01 OR17/OR03: only same-origin Face pathways (pillars, WorldK -> Living Worlds, Ways in); no second Ecosystem destination.
+  check('F-W9', 'Ecosystem: no product or WorldK host links (K-XLINK); exactly the OR17 same-origin pathways', JSON.stringify(out) === JSON.stringify(['/my-journey', '/ideas', '/watch', '/play', '/worlds', '/worlds', '/ideas', '/watch', '/play']), { out })
   await ctx.close()
 }
 

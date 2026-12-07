@@ -7,8 +7,8 @@ import { PATHWAY_HREFS, PILLAR_PATHWAYS } from '@/lib/face/v3/homeStructure'
 
 // AVK-FACE-V3-ENG-01 (V08) / FINAL-02A H11: the consumer "Ecosystem" primary destination. Shows ONLY the four DT4 pillars and
 // their platforms exactly as frozen in G05 §1.2 item 3, plus the four visitor pathways (CPY-PATH-01). No
-// platform is linked out (K-XLINK: anonymous consumer pages link to no other product or Preview host); the
-// full institutional overview is the protected V1-I `/ecosystem` page, linked same-origin and unchanged.
+// platform is linked out (K-XLINK: anonymous consumer pages link to no other product or Preview host).
+// OWNER-REVIEW-01: this is the single Ecosystem destination; it no longer links to the V1-I `/ecosystem` page.
 export async function generateMetadata(): Promise<Metadata> {
   guardConsumerSegment()
   return withFaceOpenGraph('/platforms', { title: 'Ecosystem — AvatarK', description: ECOSYSTEM_COPY.supporting })
@@ -66,7 +66,9 @@ export default function PlatformsPage() {
             </li>
           ))}
         </ul>
-        <div><Link className="face-btn face-btn--ghost" href="/ecosystem">The full AvatarK ecosystem overview</Link></div>
+        {/* OWNER-REVIEW-01 OR03/OR07: the link to the V1-I /ecosystem overview is removed here. That page carries the
+            superseded architecture vocabulary (Echo, PrometheusK, GameK, SetpointK) and would be a second Ecosystem
+            destination; its URL still resolves (historical continuity); retirement or redirect is an owner decision. */}
         </div>
       </section>
     </>
