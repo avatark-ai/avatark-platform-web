@@ -54,13 +54,20 @@ check('H-2', 'enforced consumer CSP on /, /ideas, /platforms', ['/', '/ideas', '
 // H-3 navigation
 const navLabels = (html) => {
   const m = html.match(/<nav class="face-primary-nav"[\s\S]*?<\/nav>/)
-  return m ? [...m[0].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map((x) => decode(x[1].replace(/<[^>]+>/g, '')).trim()) : []
+  // OWNER-REVIEW-01 OR04: each link carries the full label and a concise (aria-hidden) label; the accessible name is
+  // the link's aria-label, which must equal the full visible label.
+  return m ? [...m[0].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((x) => {
+    const full = (x[2].match(/<span class="face-primary-nav__full">([\s\S]*?)<\/span>/) ?? [])[1]
+    const name = (x[1].match(/aria-label="([^"]*)"/) ?? [])[1]
+    return full !== undefined && name !== undefined && decode(full) === decode(name) ? decode(full).trim() : `MISMATCH:${x[2]}`
+  }) : []
 }
-const NAV = ['Discover', 'Living Worlds', 'Ideas & Research', 'Ecosystem', 'My Journey']
+// OWNER-REVIEW-01 OR03/OR08 (owner approved) supersedes the G05 five: Watch is a primary destination.
+const NAV = ['Discover', 'Living Worlds', 'Watch', 'Ideas & Research', 'Ecosystem', 'My Journey']
 const navBad = PAGES.filter((p) => pages[p].status === 200 && JSON.stringify(navLabels(pages[p].html)) !== JSON.stringify(NAV))
-check('H-3a', 'every page shows exactly the five G05 primary destinations, in order', navBad.length === 0, navBad.slice(0, 5).map((p) => [p, navLabels(pages[p].html)]))
-const current = (p) => (pages[p].html.match(/<nav class="face-primary-nav"[\s\S]*?<a[^>]*aria-current="page"[^>]*>([\s\S]*?)<\/a>/) ?? [])[1]
-check('H-3b', 'aria-current marks the active destination (server render)', current('/ideas') === 'Ideas &amp; Research' && current('/platforms') === 'Ecosystem' && current('/worlds') === 'Living Worlds', [current('/ideas'), current('/platforms'), current('/worlds')])
+check('H-3a', 'every page shows exactly the six owner-approved primary destinations, in order', navBad.length === 0, navBad.slice(0, 5).map((p) => [p, navLabels(pages[p].html)]))
+const current = (p) => (pages[p].html.match(/<nav class="face-primary-nav"[\s\S]*?<a[^>]*aria-current="page"[^>]*>[\s\S]*?<span class="face-primary-nav__full">([\s\S]*?)<\/span>/) ?? [])[1]
+check('H-3b', 'aria-current marks the active destination (server render)', current('/ideas') === 'Ideas &amp; Research' && current('/platforms') === 'Ecosystem' && current('/worlds') === 'Living Worlds' && current('/watch') === 'Watch', [current('/ideas'), current('/platforms'), current('/worlds'), current('/watch')])
 
 // H-4 K-XLINK, CDN and governance hygiene
 const offOrigin = []
@@ -79,8 +86,9 @@ const HERO = ['The Architecture of Adaptive Becoming', 'The world is not finishe
 check('H-5a', 'G05 hero copy CPY-HERO-01..03 verbatim', HERO.every((h) => home.includes(h)))
 const cta = pages['/'].html.match(/<a[^>]*href="([^"]*)"[^>]*>Discover Living Forest<\/a>/)
 check('H-5b', 'CPY-HERO-04 "Discover Living Forest" opens the same-origin threshold, never WorldK', cta?.[1] === '/worlds/living-forest/threshold', cta?.[1])
-const featured = ['Living Forest', 'Living Vrindavan', 'Living Sea', 'Living Symphony', 'Living Civilization']
-check('H-5c', 'five featured worlds present, Living Symphony spotlight with G05 premise', featured.every((n) => home.includes(n)) && home.includes('Living Symphony — Between Heartbeats portrays human life itself'))
+// OWNER-REVIEW-01 OR09: owner-featured Forest (flagship), Symphony (spotlight), Sea, Stillness.
+const featured = ['Living Forest', 'Living Sea', 'Living Symphony', 'Living Stillness']
+check('H-5c', 'four owner-featured worlds present, Living Symphony spotlight with G05 premise', featured.every((n) => home.includes(n)) && home.includes('Living Symphony — Between Heartbeats portrays human life itself'))
 check('H-5d', 'Watch and Play remain reachable as contextual pathways from the home page', hrefs(pages['/'].html).includes('/watch') && hrefs(pages['/'].html).includes('/play'))
 check('H-5e', 'availability uses only G05 labels; Living Forest is "Protected Preview"', home.includes('Protected Preview') && home.includes('Planned Content') && !home.includes('Public Discovery '))
 
@@ -96,7 +104,9 @@ check('H-6f', 'Colorado River links to Living Frontier (resolved by slug, not G0
 
 // H-7 Ecosystem + My Journey
 const eco = bodyText(pages['/platforms'].html)
-check('H-7a', 'Ecosystem: the four G05 pillars and platforms; onward link to the V1-I /ecosystem', ['DT4H', 'DT4I', 'DT4M', 'DT4C', 'SETPOINT', 'AtlasK · Navigator · StateK', 'StudioK · CinemaK · StreamK', 'ArenaK · Continuum', 'WorldK'].every((t) => eco.includes(t)) && hrefs(pages['/platforms'].html).includes('/ecosystem'))
+// OWNER-REVIEW-01 OR03/OR17: /platforms is the single Ecosystem destination (no link to the V1-I /ecosystem); each pillar
+// and WorldK carries a same-origin pathway.
+check('H-7a', 'Ecosystem: the four G05 pillars and platforms; OR17 pathways; no second Ecosystem destination', ['DT4H', 'DT4I', 'DT4M', 'DT4C', 'SETPOINT', 'AtlasK · Navigator · StateK', 'StudioK · CinemaK · StreamK', 'ArenaK · Continuum', 'WorldK'].every((t) => eco.includes(t)) && !hrefs(pages['/platforms'].html).includes('/ecosystem') && ['/my-journey', '/ideas', '/watch', '/play', '/worlds'].every((h) => hrefs(pages['/platforms'].html).includes(h)))
 const journey = bodyText(pages['/my-journey'].html)
 check('H-7b', 'My Journey (anonymous): no checkpoint, place or resume data', !/Sample place|Continue where you left off|resume/i.test(journey))
 
