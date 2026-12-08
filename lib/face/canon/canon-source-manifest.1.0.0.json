@@ -1,0 +1,340 @@
+{
+ "schema": "avk-face-canon-source-manifest/1.0.0",
+ "status": "RECOVERED_REFERENCE_ONLY",
+ "$comment": "AVK-FACE-CANON-INSTITUTIONAL-01 CI05/CI08/CI09: identity and byte hashes of the authoritative Canon sources. Hashes only; no Canon text or artwork is vendored into this repository. Nothing here is rendered; it pins what the institutional port must match.",
+ "authority": {
+  "repository": "github.com/avatark-ai/avatark-canon-site (private)",
+  "commit": "4d00d50eb41511abbbd2367d12087d1babe885e4",
+  "committedAt": "2026-02-21T18:28:51Z",
+  "servedAt": "canon.avatark.ai",
+  "servingEvidence": "12/12 hosted plate files byte-identical to the commit (2026-12-08, evidence/G5-hotlink-vs-repo.tsv)"
+ },
+ "notAuthorityFor": {
+  "repository": "studiok-canon (local only, no remote) @ c6bc297235d5cc04dd40596603f1982a57f4eb09",
+  "reason": "Sacred Geometry, Operators, Dynamics and Alignment folders are TODO stubs; content is Living Vrindavan STK-CAN-001..006"
+ },
+ "plateSequenceConflict": {
+  "artworkSequence": [
+   "plate-i-orientation",
+   "plate-ii-symmetry",
+   "plate-iii-repetition",
+   "plate-iv-verticality",
+   "plate-v-threshold",
+   "plate-vi-precision",
+   "plate-vii-circumambulation",
+   "plate-viii-material-logic",
+   "plate-ix-fractals",
+   "plate-x-time",
+   "plate-xi-erosion",
+   "plate-xii-synthesis"
+  ],
+  "detailRouteSequence": [
+   "plate-i-orientation",
+   "plate-ii-axis",
+   "plate-iii-boundary",
+   "plate-iv-rhythm",
+   "plate-v-symmetry",
+   "plate-vi-contrast",
+   "plate-vii-hierarchy",
+   "plate-viii-resonance",
+   "plate-ix-fractal",
+   "plate-x-proportion",
+   "plate-xi-aperture",
+   "plate-xii-crown"
+  ],
+  "effect": "source /canon plates index links artwork-sequence slugs; the detail route defines only the axiom sequence, so II\u2013XII render \"Plate not found\" in the source itself",
+  "ruling": "OPEN (Canon authority)"
+ },
+ "plates": [
+  {
+   "number": 1,
+   "slug": "plate-i-orientation",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-i-orientation.webp",
+    "sha256": "d1bbd6d178807b7e946d36a629a9409e26f714fb740c58f56eda0bd1e52f6af9",
+    "bytes": 2386577,
+    "gitBlob": "ef408b947677c6f0e1d190f55f953d72c7b29a5d"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-i-orientation.md",
+    "sha256": "c636cd4b5d56a98db9026e923293e609346600cd9f0d532a945723872858131f",
+    "bytes": 1205,
+    "gitBlob": "fb9fda082a5425a74d8f2cf7c205993b6164a9e3"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-i-orientation.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 2,
+   "slug": "plate-ii-symmetry",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-ii-symmetry.webp",
+    "sha256": "f8b46e4ac0b26662a0c016347da9f0b8cd0139be0904fa2df2ef3568444df57d",
+    "bytes": 2489754,
+    "gitBlob": "143668d4aee866f27909dbdf687d69ca0fae114a"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-ii-symmetry.md",
+    "sha256": "1a5692d9042515db4a221fcf2e865427038aa2dfd14c36198543c1e8c7a1f17f",
+    "bytes": 1146,
+    "gitBlob": "519f189584f2aff952ad1594abfae4bc91b44327"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-ii-symmetry.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 3,
+   "slug": "plate-iii-repetition",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-iii-repetition.webp",
+    "sha256": "0a2d9050380be4cd4e5c1687821d091b7b18b6ac49fcc8a7e5a6cc937461ae6b",
+    "bytes": 2504674,
+    "gitBlob": "2557ae2e8dfb7343dc2500760ef0ee985742f116"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-iii-repetition.md",
+    "sha256": "5c88eee9047c3c312f4add50b65eab3efff44ee789482a6401e7a9ca8b7fadc2",
+    "bytes": 1152,
+    "gitBlob": "ded84c071521c385c0ee254ae94b2c7033cebbd3"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-iii-repetition.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 4,
+   "slug": "plate-iv-verticality",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-iv-verticality.webp",
+    "sha256": "752a0b7acdfd9daa8e85022cb05492c32bbf4bf34c8390e334d0ba866c33fe24",
+    "bytes": 2049148,
+    "gitBlob": "cc70bbcd56f6b45bd969154dd556376d548e8357"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-iv-verticality.md",
+    "sha256": "399195057a825630e0bbb8201259b69524ad31192c7b514055f4608f4cb49089",
+    "bytes": 1185,
+    "gitBlob": "643f029cece7c0f006a478be329b4d84631821a9"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-iv-verticality.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 5,
+   "slug": "plate-v-threshold",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-v-threshold.webp",
+    "sha256": "248b2644341ca81cad4547eaec9d3a9ad0fd7b92c5e5750f87b1b011b899129e",
+    "bytes": 2145758,
+    "gitBlob": "831403dbda37ecedb3645cc748bcf123e4d90565"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-v-threshold.md",
+    "sha256": "4c782ffaeaa61d9f9749b094c1f9f77078bb1d87b941a34e7ace4c72a082bf1c",
+    "bytes": 1086,
+    "gitBlob": "648c51f852790e8eddb67180fcf2426d7ed26569"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-v-threshold.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 6,
+   "slug": "plate-vi-precision",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-vi-precision.webp",
+    "sha256": "2097a449f288091951d540b91638a2a7ebadb869b08d43544e2c444d0d01c6a3",
+    "bytes": 3741470,
+    "gitBlob": "facab8bacdfe99d8f183fbf0ed03351694f4db3d"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-vi-precision.md",
+    "sha256": "65bad41b6e8f16068a1840d4480871c0bd83d5aee6bbcbc16e2242441f55aa3c",
+    "bytes": 1085,
+    "gitBlob": "e572695d6ef961090f94eb7d2dd1734e6acc3fe4"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-vi-precision.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 7,
+   "slug": "plate-vii-circumambulation",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-vii-circumambulation.webp",
+    "sha256": "e5ec65ff93e37eae586e55a3c822dec57fd9f06e9e1daafe8ea57ca476d62ea7",
+    "bytes": 2165932,
+    "gitBlob": "21c858c4fb77421aa4482bcf62f3e11d6f7959ec"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-vii-circumambulation.md",
+    "sha256": "796bccdd7bb38f03138efc9e230635df7ad1590b630392ddde8c9481426f54ef",
+    "bytes": 1113,
+    "gitBlob": "de359254c6d6f5c1e43034e40de8c7822e87e0b3"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-vii-circumambulation.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 8,
+   "slug": "plate-viii-material-logic",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-viii-material-logic.webp",
+    "sha256": "eb1da07acd63e9de4548d28ad4448e583ece223acddbff6fcd011541faeb20e2",
+    "bytes": 3000712,
+    "gitBlob": "a67941b8d7a43fe5d0afc9174cc9b1ea3a1de707"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-viii-material-logic.md",
+    "sha256": "b5c0062bc72b300dc8c65580983522fb50ba6add495942ee331dbde7dfff05a6",
+    "bytes": 1089,
+    "gitBlob": "7e99730d447007317ba2886e3bb45962d1a57356"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-viii-material-logic.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 9,
+   "slug": "plate-ix-fractals",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-ix-fractals.webp",
+    "sha256": "9f98a5d8d081a6f938e30326d481b7dfe936937672c234ae61a22b056d27b49a",
+    "bytes": 2320180,
+    "gitBlob": "d5184cfe0800745bed4b4f67e3f33c824b62e95e"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-ix-fractals.md",
+    "sha256": "60026176f0014c14577d7dacb9a67b757e8766cb86944df1c7b04d5d96faec69",
+    "bytes": 1116,
+    "gitBlob": "99c19683a7a1d06c1d0a9dfee5081773b39a6d90"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-ix-fractals.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 10,
+   "slug": "plate-x-time",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-x-time.webp",
+    "sha256": "82f22a911d3ced319aa712ae0ce09070afc4fc189b409c78c389435ce85b9f3c",
+    "bytes": 3842332,
+    "gitBlob": "da242e92cd38839f0f9b67633ff5767daf93c804"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-x-time.md",
+    "sha256": "85f6a467e5b00a760c79d7af4247dae8f085e0e7215f274b5c7c88fbe08d9ef5",
+    "bytes": 1103,
+    "gitBlob": "817a16677c1d6be506611aa582f7e64c65245315"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-x-time.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 11,
+   "slug": "plate-xi-erosion",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-xi-erosion.webp",
+    "sha256": "3e0edb0e8940d6b416b843d7df257e117dc165ef4479bef7bd669e329fa7c6df",
+    "bytes": 3513398,
+    "gitBlob": "fa2bf34165cb7f854644f415f5268ff27386ee38"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-xi-erosion.md",
+    "sha256": "e9619f93ff7fd403d3965cc63789f0b7d7bdc9b0b2cae052771a60a4ff767f3a",
+    "bytes": 1113,
+    "gitBlob": "b1821d110d5fe05f703f6878132cb3ac33f2ded3"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-xi-erosion.webp",
+   "hostedBytesIdenticalToSource": true
+  },
+  {
+   "number": 12,
+   "slug": "plate-xii-synthesis",
+   "artwork": {
+    "path": "apps/canon-site/public/canon/plates/plate-xii-synthesis.webp",
+    "sha256": "f38136ba4be97552767a4c24a4fb957e9b0a2effaafabf48de5d573894b78add",
+    "bytes": 2613134,
+    "gitBlob": "2df5858101706b2c0d88d6e263e4de8abd08dcb3"
+   },
+   "architectReader": {
+    "path": "apps/canon-site/content/architect/plate-xii-synthesis.md",
+    "sha256": "b5531b4e44ffbc12502ae9e39c41439010ab60caaad56d03be769b68f27918a1",
+    "bytes": 1146,
+    "gitBlob": "626b0967b80209859a917e8d5b7908e95e744cfc"
+   },
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-xii-synthesis.webp",
+   "hostedBytesIdenticalToSource": true
+  }
+ ],
+ "readerPages": [
+  {
+   "path": "apps/canon-site/app/canon/alignment/arena/page.tsx",
+   "sha256": "3b55981957421e494ecda78eb91f3b9116219cbf3ffd9aba1b3e1707a7358a2a",
+   "bytes": 3154,
+   "gitBlob": "1595598d01e84d1b1cb0d8ea4689387094bcb524"
+  },
+  {
+   "path": "apps/canon-site/app/canon/alignment/page.tsx",
+   "sha256": "1f3831cea39d06450e0e0782662c6f0e7a25512a9cb912e9fcf516662ccf03c3",
+   "bytes": 4981,
+   "gitBlob": "fc131d8c73122eb4b9915470724a168ba5ebd965"
+  },
+  {
+   "path": "apps/canon-site/app/canon/alignment/setpoint/page.tsx",
+   "sha256": "e6cb2f41493c0c914b27fc64b4398320506cf6a7b9c6b82cacfaecf2ff5047b4",
+   "bytes": 5517,
+   "gitBlob": "486abc9a6b4e8444ca95555e3f779579bd7d95c3"
+  },
+  {
+   "path": "apps/canon-site/app/canon/dynamics/page.tsx",
+   "sha256": "2054cc3d631107079561295b673ff5fe82915405bfb3d814d31714060ea76f4d",
+   "bytes": 4632,
+   "gitBlob": "51d816596557fee5113a66f32040274166182914"
+  },
+  {
+   "path": "apps/canon-site/app/canon/operators/page.tsx",
+   "sha256": "0e1a68e4a0dbf82ca46f1c33fa71462d1e060eecdea835e69cbae9e084b8110d",
+   "bytes": 2770,
+   "gitBlob": "4de591f4b87209475039da1305d17cf00dff7322"
+  },
+  {
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/page.tsx",
+   "sha256": "90d7195bdd73f9da7a8615096fd412d7f5f8eb3ae70517396fb7a44be27ad021",
+   "bytes": 1829,
+   "gitBlob": "993d99a97bc1e7dce58915ce61c423cfc6b0f863"
+  },
+  {
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/plates/[slug]/page.tsx",
+   "sha256": "d546dadaf53d744096deeaf8ec763fbabb7edf2abb9084da9bf7630d33b48245",
+   "bytes": 14035,
+   "gitBlob": "4b1c034ce65f6fe70f92d00feaeae54d39e36c0c"
+  },
+  {
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/plates/page.tsx",
+   "sha256": "b0f5bb336b24ca787f29f16c6f38fa02ca574ebb1cf154d08907faa188300728",
+   "bytes": 2431,
+   "gitBlob": "37d21a96cc7e0c66611b2b591fbe8caaad6f9996"
+  },
+  {
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/plates/platesIndex.ts",
+   "sha256": "2ad4f3eedfff376e79d5e997a755648f0d3f44fb112f316f8a9707feaaa2c620",
+   "bytes": 2492,
+   "gitBlob": "69d4821762661d5fce2ea5b26e457a2075920010"
+  },
+  {
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/temples/page.tsx",
+   "sha256": "e82f19e10a06f5500c52eff6c420c7fb098d2a6a5095f597b85323f4246a9621",
+   "bytes": 1746,
+   "gitBlob": "21c04913f27e35ae889df0fa57c8ab6628363f44"
+  },
+  {
+   "path": "apps/canon-site/lib/plates.ts",
+   "sha256": "8a9fcfe4066fc31826f2c7d27affc32c73c9a1775d761428c7b8b2b55ff829a9",
+   "bytes": 1641,
+   "gitBlob": "80a7fad77ecee3fd89cafa098c9767732450771d"
+  },
+  {
+   "path": "apps/canon-site/lib/canonIndex.ts",
+   "sha256": "8c2c1ea1248a2c70a27f42d72a3e79ac0f5a041f957a78c2f89876f1f748137c",
+   "bytes": 2462,
+   "gitBlob": "fa5a5027f37f61508782f0349ca70942bb077910"
+  }
+ ]
+}

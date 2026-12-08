@@ -1,0 +1,115 @@
+{
+ "schema": "avk-face-manuscript-receiving-register/1.0.0",
+ "version": "1.0.0",
+ "$comment": "AVK-FACE-CANON-INSTITUTIONAL-01 CI15. Slot metadata only: outline titles and outline notes are copied verbatim from the restricted intake (02-FOUNDER-OUTLINE.md, 03-FOUNDATION.md) as IDENTIFIERS for the slots. They are not manuscript text, are never rendered, and a payload that merely restates them is refused (OUTLINE_SUBSTITUTE). Every slot is MISSING.",
+ "outlineSource": {
+  "package": "AVK-FACE-INSTITUTIONAL-EDITORIAL-V32-v0.2.0.zip",
+  "sha256": "a012b0957bc9b35506ccede8b4de4345b5e1d087492f580c5408d91c7c328c73",
+  "members": {
+   "02-FOUNDER-OUTLINE.md": "0f782c30b3483d7b3b54951b70d0981a3e1314bf7675c0f9883c8d9875a16b16",
+   "03-FOUNDATION.md": "1029381355aeae6ed6c6829d4b4c679efb50ea683a2e76bb159637fd0c5eb0bf"
+  }
+ },
+ "works": [
+  {
+   "work": "founder-journey",
+   "publicationIdentity": "avk:founder-journey:from-measurement-to-becoming",
+   "title": "From Measurement to Becoming",
+   "titleCollidesWith": [
+    "AI x Physics preface \"From Measurement to Becoming\" (distinct publication identity; 07-RECOVERY-DISPOSITION)"
+   ],
+   "slots": [
+    {
+     "slot": "FJ01",
+     "order": 1,
+     "outlineTitle": "Origins of a Question",
+     "outlineNote": "BITS, instrumentation, biology, SETPOINT."
+    },
+    {
+     "slot": "FJ02",
+     "order": 2,
+     "outlineTitle": "Learning to Understand Intelligence",
+     "outlineNote": "neural networks and speech recognition."
+    },
+    {
+     "slot": "FJ03",
+     "order": 3,
+     "outlineTitle": "Engineering at Scale",
+     "outlineNote": "enterprise systems and IBM."
+    },
+    {
+     "slot": "FJ04",
+     "order": 4,
+     "outlineTitle": "Beyond Enterprise Systems",
+     "outlineNote": "healthcare, agriculture, water, energy."
+    },
+    {
+     "slot": "FJ05",
+     "order": 5,
+     "outlineTitle": "The Convergence",
+     "outlineNote": "science, philosophy and creative expression."
+    },
+    {
+     "slot": "FJ06",
+     "order": 6,
+     "outlineTitle": "The Architecture of Adaptive Becoming",
+     "outlineNote": "platforms and worlds."
+    }
+   ]
+  },
+  {
+   "work": "contemporary-foundation",
+   "publicationIdentity": "avk:foundation:contemporary",
+   "title": "Contemporary Foundation",
+   "titleCollidesWith": [],
+   "slots": [
+    {
+     "slot": "FD01",
+     "order": 1,
+     "outlineTitle": "Why AvatarK Exists",
+     "outlineNote": "connect understanding, experience, continuity and responsibility."
+    },
+    {
+     "slot": "FD02",
+     "order": 2,
+     "outlineTitle": "Architecture of Adaptive Becoming",
+     "outlineNote": "Observe, Represent, Investigate, Create, Participate, Remember, Adapt."
+    },
+    {
+     "slot": "FD03",
+     "order": 3,
+     "outlineTitle": "Four Pillars, One Architecture",
+     "outlineNote": "DT4H, DT4I, DT4M, DT4C. Contemporary descriptive labels are not formal renamings. Preserve institutional ownership separately from cross-pillar capability contribution."
+    },
+    {
+     "slot": "FD04",
+     "order": 4,
+     "outlineTitle": "Intelligence With Responsibility",
+     "outlineNote": "Physical Reality; Scientific Integrity; Computational Trust; Human Autonomy; Meaningful Continuity; Creative Integrity; Cultural Heritage; Engineering Discipline; Resource Stewardship; Institutional Accountability."
+    }
+   ]
+  }
+ ],
+ "historicalSources": [
+  {
+   "id": "hist:founder-letter-v1i",
+   "sha256": "13da5b0d143bc569b598cf91b56fb73f9bde4d85ead4e0fd627ec59cc08ee0e5",
+   "description": "Protected Founder Letter (4 chapters), content/foundation/founder-letter.md, V1-I 8d61a85 = c6806df"
+  },
+  {
+   "id": "hist:founder-letter-v1l",
+   "sha256": "922b9c32065f6b6dbda385ee0ceadc061b378c212f9406fddfe8ddc9ed67667e",
+   "description": "Historical V1-L Founder Letter, avatark-web 4ecc50e app/founder-letter/page.tsx (inline TSX; see recovery PROVENANCE.json)"
+  },
+  {
+   "id": "hist:foundation-architecture-v1i",
+   "sha256": "ad9b70069cc30b1dae09642c1c7e004d6540c301c4043faba477e3c69cba9952",
+   "description": "content/foundation/architecture.md (V1-I); historical six-stage flow Experience, Reflection, Practice, Evidence, Contribution, Inheritance lives in ArchitectureOfBecomingFlow.tsx"
+  },
+  {
+   "id": "hist:foundation-corpus-v1l",
+   "sha256": "ae356f5d1110de322dd512298ff00b34ab9e6fb2b38a1ac0414fb5226b0e8885",
+   "description": "avatark-web 4ecc50e content/foundation/{constitution,declaration,doctrine,living-spiral}.md (see recovery PROVENANCE.json) — sha256 is over the four file sha256 values concatenated in that order"
+  }
+ ]
+}
