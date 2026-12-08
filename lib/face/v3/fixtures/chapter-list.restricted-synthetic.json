@@ -1,0 +1,133 @@
+{
+  "$comment": "AVK-FACE-V32-HARDENING-01 FH07: RESTRICTED SYNTHETIC fixture for chapter-list rendering. Not a real narrative, title or approval. World codes are mapped to slugs by the test and by the local demonstration build only; no page imports this file and it is never served.",
+  "projection": {
+    "schema": "worldk-face-narrative-projection/0.2.0",
+    "synthetic": true,
+    "source": {
+      "registrySchema": "worldk-narrative-registry/0.2.0",
+      "registrySha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "publishedAt": "2026-12-08T00:00:00Z",
+      "approvalRef": "OD-SYNTHETIC-FIXTURE"
+    },
+    "worlds": [
+      {
+        "world": "W01",
+        "collections": [],
+        "narratives": [
+          {
+            "id": "nar:synthetic-saga",
+            "title": "FH07 SYNTHETIC SAGA",
+            "kind": "TRADITIONAL",
+            "editorial": {
+              "state": "PUBLISHED",
+              "approvalRef": "OD-SYNTHETIC-FIXTURE"
+            },
+            "primaryWorld": "W01",
+            "secondaryWorlds": [
+              "W03"
+            ],
+            "provenance": {
+              "traditions": [
+                "FH07-SYNTHETIC-TRADITION"
+              ],
+              "sensitivity": "STANDARD",
+              "communityReview": "NOT_APPLICABLE"
+            },
+            "expressions": [],
+            "chapters": [
+              {
+                "id": "chp:synthetic-saga/fourth",
+                "order": 4,
+                "title": "FH07 CHAPTER FOUR APPROVED NOT PUBLISHED",
+                "editorial": {
+                  "state": "APPROVED",
+                  "approvalRef": "OD-SYNTHETIC-FIXTURE"
+                }
+              },
+              {
+                "id": "chp:synthetic-saga/second",
+                "order": 2,
+                "title": "FH07 CHAPTER TWO",
+                "editorial": {
+                  "state": "PUBLISHED",
+                  "approvalRef": "OD-SYNTHETIC-FIXTURE"
+                }
+              },
+              {
+                "id": "chp:synthetic-saga/first",
+                "order": 1,
+                "title": "FH07 CHAPTER ONE",
+                "editorial": {
+                  "state": "PUBLISHED",
+                  "approvalRef": "OD-SYNTHETIC-FIXTURE"
+                }
+              },
+              {
+                "id": "chp:synthetic-saga/third",
+                "order": 3,
+                "title": "FH07 CHAPTER THREE NO REFERENCE",
+                "editorial": {
+                  "state": "PUBLISHED"
+                }
+              },
+              {
+                "id": "chp:synthetic-saga/fifth",
+                "order": 5,
+                "title": "FH07 CHAPTER FIVE",
+                "editorial": {
+                  "state": "PUBLISHED",
+                  "approvalRef": "OD-SYNTHETIC-FIXTURE"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "world": "W03",
+        "collections": [],
+        "narratives": [],
+        "secondary": [
+          {
+            "narrativeId": "nar:synthetic-saga",
+            "scope": "CHAPTERS",
+            "chapters": [
+              {
+                "id": "chp:synthetic-saga/fifth",
+                "order": 5,
+                "title": "FH07 CHAPTER FIVE",
+                "editorial": {
+                  "state": "PUBLISHED",
+                  "approvalRef": "OD-SYNTHETIC-FIXTURE"
+                }
+              },
+              {
+                "id": "chp:synthetic-saga/second",
+                "order": 2,
+                "title": "FH07 CHAPTER TWO SECONDARY NO REFERENCE",
+                "editorial": {
+                  "state": "PUBLISHED"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "W01": [
+      "FH07 CHAPTER ONE",
+      "FH07 CHAPTER TWO",
+      "FH07 CHAPTER FIVE"
+    ],
+    "W03": [
+      "FH07 CHAPTER FIVE"
+    ]
+  },
+  "withheld": [
+    "FH07 CHAPTER FOUR APPROVED NOT PUBLISHED",
+    "FH07 CHAPTER THREE NO REFERENCE",
+    "FH07 CHAPTER TWO SECONDARY NO REFERENCE"
+  ]
+}
