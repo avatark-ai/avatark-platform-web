@@ -17,7 +17,7 @@ export function WatchDevelopmentProgramme() {
             <h3 className="face-v32-programme__name">{w.name}</h3>
             <p className="face-v32-programme__line">{w.line}</p>
             <div><span className="face-badge face-badge--planned">Not available to watch</span></div>
-            <Link className="face-v32-programme__link" href={`/worlds/${w.slug}`} aria-label={`Explore ${w.name}`}>Explore the world<span aria-hidden="true">&nbsp;→</span></Link>
+            <Link className="face-v32-programme__link" href={`/worlds/${w.slug}`}>Explore {w.name}<span aria-hidden="true">&nbsp;→</span></Link>
           </li>
         ))}
       </ul>

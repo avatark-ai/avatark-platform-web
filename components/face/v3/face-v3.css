@@ -267,5 +267,3 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
 .face .face-v32-programme__link { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; min-height: 44px; display: inline-flex; align-items: center; }
 
 /* FC20 Ideas: on-this-page navigation. */
-.face .face-v32-onpage { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; padding: 0; }
-.face .face-v32-onpage a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); min-height: 44px; display: inline-flex; align-items: center; }
