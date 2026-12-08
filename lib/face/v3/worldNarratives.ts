@@ -62,6 +62,14 @@ export interface ProjectedNarrative {
   readonly secondaryWorlds?: readonly string[]
   readonly provenance: { readonly traditions: readonly string[]; readonly regions?: readonly string[]; readonly languages?: readonly string[]; readonly sensitivity: Sensitivity; readonly communityReview: 'NOT_APPLICABLE' | 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETE' }
   readonly expressions?: readonly ProjectedExpression[]
+  /**
+   * AVK-FACE-V32 FC11 (G-F5, OD-WR-08): 0.2.0 only. The narrative's own chapters, listed on its PRIMARY card. Before
+   * FC11 a PRIMARY card always rendered an empty chapter list. A chapter renders only when it is PUBLISHED and carries
+   * its own approvalRef (G-W1: Face refuses PUBLISHED without approval, even though the WorldK validator does not),
+   * and only under a showable (PUBLISHED, approved) narrative, so a chapter can never exceed its narrative
+   * (WorldK CHAPTER_EXCEEDS_NARRATIVE).
+   */
+  readonly chapters?: readonly ProjectedChapter[]
 }
 
 export interface ProjectedCollection {
@@ -76,7 +84,7 @@ export interface ProjectedChapter {
   readonly id: string
   readonly order: number
   readonly title: string
-  readonly editorial: { readonly state: EditorialState }
+  readonly editorial: { readonly state: EditorialState; readonly approvalRef?: string }
 }
 
 /** 0.2.0: a narrative whose PRIMARY world is elsewhere, shown in this world whole or as a chapter set. */
@@ -168,6 +176,7 @@ export function resolveWorldNarratives(payload: unknown, opts: ResolveOptions = 
       if (!n || !ID.test(String(n.id)) || seenNarratives.has(n.id)) return unavailableAll()
       seenNarratives.add(n.id)
       if (n.primaryWorld !== w.world) return unavailableAll()
+      if (n.chapters !== undefined && (p.schema !== NARRATIVE_PROJECTION_SCHEMA_V2 || !validChapterSet(n.chapters, n.id))) return unavailableAll()
       if (n.secondaryWorlds !== undefined && !Array.isArray(n.secondaryWorlds)) return unavailableAll()
       for (const s of n.secondaryWorlds ?? []) if (!worldBySlug(String(s)) || s === w.world) return unavailableAll()
       if (assoc) {
@@ -213,7 +222,7 @@ export function resolveWorldNarratives(payload: unknown, opts: ResolveOptions = 
 
   const out = new Map(unavailableAll())
   for (const w of p.worlds) {
-    const primary = w.narratives.filter(isShowable).map((n: ProjectedNarrative) => toCard(n, 'PRIMARY', []))
+    const primary = w.narratives.filter(isShowable).map((n: ProjectedNarrative) => toCard(n, 'PRIMARY', showableChapters(n.chapters)))
     const secondary: NarrativeCardView[] = []
     for (const x of w.secondary ?? []) {
       const n = byId.get(x.narrativeId)
@@ -231,6 +240,28 @@ export function resolveWorldNarratives(payload: unknown, opts: ResolveOptions = 
     if (visible.length > 0 || flagshipCollection) out.set(w.world, { kind: 'bound', world: w.world, flagshipCollection, narratives: visible })
   }
   return out
+}
+
+/** FC11: a well-formed chapter set for `narrativeId` (ids `chp:<slug>/<part>`, unique, positive integer order). */
+function validChapterSet(chapters: unknown, narrativeId: string): boolean {
+  if (!Array.isArray(chapters)) return false
+  const ids = new Set<string>()
+  const orders = new Set<number>()
+  for (const c of chapters as ProjectedChapter[]) {
+    const m = c && typeof c.id === 'string' ? /^chp:([a-z0-9-]+)\/[a-z0-9]+(?:-[a-z0-9]+)*$/.exec(c.id) : null
+    if (!m || `nar:${m[1]}` !== narrativeId || ids.has(c.id) || !Number.isInteger(c.order) || c.order < 1 || orders.has(c.order)) return false
+    ids.add(c.id)
+    orders.add(c.order)
+  }
+  return true
+}
+
+/** FC11: PRIMARY-card chapters: PUBLISHED with their own approvalRef and a usable title, in reading order. */
+function showableChapters(chapters: readonly ProjectedChapter[] | undefined): readonly { readonly id: string; readonly title: string }[] {
+  return [...(chapters ?? [])]
+    .filter((c) => c.editorial?.state === 'PUBLISHED' && text(c.editorial.approvalRef, 120) && text(c.title, 160))
+    .sort((a, b) => a.order - b.order)
+    .map((c) => ({ id: c.id, title: c.title }))
 }
 
 /** Only PUBLISHED, titled narratives with cultural review complete where the tradition requires it. */
