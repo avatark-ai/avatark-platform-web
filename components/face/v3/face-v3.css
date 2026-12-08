@@ -113,7 +113,9 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
   .face .face-bottom-bar ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .face .face-bottom-bar a { padding-inline: 2px; }
 }
-@media (max-width: 359px) { .face .face-bottom-bar a { font-size: 10px; letter-spacing: -0.01em; padding-inline: 1px; } }
+@media (max-width: 359px) { .face .face-bottom-bar a { font-size: 10px; letter-spacing: -0.03em; padding-inline: 0; } .face .face-bottom-bar ul { column-gap: 2px; } }
+/* OWNER-REVIEW-01 OR17: inline-flex collapses the leading space before the decorative arrow; keep a visible gap. */
+.face .face-v3-pathway__link > span[aria-hidden='true'] { margin-left: 0.35em; }
 
 /* FINAL-02A H11: four pillars side by side from tablet up; WorldK spans them as the cross-pillar environment. */
 @media (min-width: 768px) { .face .face-v3-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
