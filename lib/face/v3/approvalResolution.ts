@@ -131,13 +131,16 @@ export function resolveApproval(s: ApprovalSubject, ctx: ApprovalContext): Appro
   if (d.status === 'SUPERSEDED') codes.push('APPROVAL_REF_STALE')
   else if (d.status !== 'IN_FORCE') codes.push('APPROVAL_REF_REVOKED')
   if (d.world !== s.world) codes.push('APPROVAL_REF_WRONG_WORLD')
-  const covered = d.fields.filter((f) => f.recordId === s.recordId)
+  const covered = typeof s.recordId === 'string' ? d.fields.filter((f) => f.recordId === s.recordId) : []
   if (covered.length === 0) codes.push('APPROVAL_REF_RECORD_MISMATCH')
   else {
-    for (const [field, value] of Object.entries(s.displayed)) {
+    // CI04 (F-WE-02, WorldK HASH-05): a displayed value that is not a string (null, number, object, …) is a text
+    // mismatch, never an exception; a missing or non-object `displayed` map is refused the same way.
+    if (!isRec(s.displayed)) codes.push('APPROVAL_REF_TEXT_MISMATCH')
+    else for (const [field, value] of Object.entries(s.displayed as Record<string, unknown>)) {
       const f = covered.find((x) => x.field === field)
       if (!f) { codes.push('APPROVAL_REF_TEXT_UNCOVERED'); break }
-      if (textSha256(value) !== f.sha256) { codes.push('APPROVAL_REF_TEXT_MISMATCH'); break }
+      if (typeof value !== 'string' || textSha256(value) !== f.sha256) { codes.push('APPROVAL_REF_TEXT_MISMATCH'); break }
     }
   }
   const pub = Date.parse(ctx.projectionPublishedAt)

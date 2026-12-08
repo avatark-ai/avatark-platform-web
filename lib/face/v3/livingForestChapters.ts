@@ -12,8 +12,10 @@
 // AVK-FACE-V32-HARDENING-01 FH05–FH06: the surface now consumes the ACTUAL governed WorldK projection
 // (receiving/worldk/living-forest-governed-projection.local.0.2.0.json, byte copy of the NQ21 artefact, sha-pinned) and
 // resolves every approval through approvalResolution.ts (G-F6). A reference string alone never publishes a chapter.
+// AVK-FACE-CANON-INSTITUTIONAL-01 CI03: re-pinned to the CLASSIFIED WE15 projection 0.3.0 (kind TRADITIONAL, CC-AM-05;
+// schema string unchanged). The 0.2.0 artefact (kind UNCLASSIFIED) is kept for lineage and is now refused outright.
 import data from './livingForestChapters.od-wr-04.json' with { type: 'json' }
-import governed from './receiving/worldk/living-forest-governed-projection.local.0.2.0.json' with { type: 'json' }
+import governed from './receiving/worldk/living-forest-governed-projection.local.0.3.0.json' with { type: 'json' }
 import { WORLDK_APPROVAL_REGISTER, textSha256 } from './approvalResolution.ts'
 import { explainProjectionApprovals, resolveWorldNarratives, type RecordApproval, type ResolveOptions } from './worldNarratives.ts'
 
@@ -49,10 +51,11 @@ export type ChapterSurface =
 
 /** FH05: receiving identity of the governed WorldK projection (NQ21). LOCAL_INTEGRATION_ONLY; bytes pinned by test. */
 export const LIVING_FOREST_GOVERNED_PROJECTION_PIN = Object.freeze({
-  path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.2.0.json',
-  sha256: '7c420459dbcb35ef182ad18f2f9eb8153f221e9379087e9b81910590f8f96988',
-  source: '_claude_reports/AVK-WORLDK-NARRATIVE-QUALIFICATION-01/receiving/living-forest-governed-projection.local.0.2.0.json',
-  manifest: 'worldk-to-face-narrative-receiving-manifest 1.0.0 (QUALIFIED_LOCAL_NOT_ACTIVATED)',
+  path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.3.0.json',
+  sha256: '4065a53e5170af3494210f44411d1bfff5eb399866ddb4b8200df0e3571eb9b8',
+  source: '_claude_reports/AVK-WORLDK-EDITORIAL-INTAKE-01/receiving/living-forest-governed-projection.local.0.3.0.json',
+  manifest: 'worldk-to-face-narrative-receiving-manifest 2.0.0 (all activation false)',
+  supersedes: { path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.2.0.json', sha256: '7c420459dbcb35ef182ad18f2f9eb8153f221e9379087e9b81910590f8f96988' },
 } as const)
 export const LIVING_FOREST_GOVERNED_PROJECTION: unknown = governed
 

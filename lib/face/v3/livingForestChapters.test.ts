@@ -74,14 +74,18 @@ test('LF-5 (FH07): a listed title that differs from the approved bytes is withhe
   assert.deepEqual(livingForestChapterSurface(edited.payload, grant, { allowSynthetic: true, approvals: edited.approvals }), { kind: 'withheld', reason: 'approved-text-mismatch' })
 })
 
-test('LF-6 (FH05): the governed projection is the pinned NQ21 artefact; its records resolve as editorially approved, never publishable', () => {
-  const raw = readFileSync(new URL('./receiving/worldk/living-forest-governed-projection.local.0.2.0.json', import.meta.url))
+test('LF-6 (FH05, CI03): the governed projection is the pinned classified WE15 artefact; its records resolve as editorially approved, never publishable', () => {
+  const raw = readFileSync(new URL('./receiving/worldk/living-forest-governed-projection.local.0.3.0.json', import.meta.url))
   assert.equal(createHash('sha256').update(raw).digest('hex'), LIVING_FOREST_GOVERNED_PROJECTION_PIN.sha256)
+  const old = readFileSync(new URL('./receiving/worldk/living-forest-governed-projection.local.0.2.0.json', import.meta.url))
+  assert.equal(createHash('sha256').update(old).digest('hex'), LIVING_FOREST_GOVERNED_PROJECTION_PIN.supersedes.sha256, 'superseded NQ21 artefact kept byte-identical for lineage')
   const g = LIVING_FOREST_GOVERNED_PROJECTION as any
   assert.deepEqual([g.synthetic, g.governance.mode, g.governance.publicNarrative, g.governance.media, g.governance.runtime], [false, 'LOCAL_INTEGRATION_ONLY', false, false, false])
   const status = livingForestApprovalStatus()!
   const nar = status.find((r) => r.kind === 'narrative')!
   assert.deepEqual([nar.state, nar.resolution.codes[0]], ['IN_REVIEW', 'APPROVAL_REF_MISSING'])
+  // CI03: kind TRADITIONAL matches CC-AM-05; the adaptation lives only in `governance`, so the record conflicts (gap C-1)
+  assert.deepEqual(nar.classification, ['CLASSIFICATION_ADAPTATION_CONFLICT'])
   const chapters = status.filter((r) => r.kind === 'chapter')
   assert.equal(chapters.length, 5)
   for (const c of chapters) assert.deepEqual([c.state, c.resolution.editoriallyApproved, c.resolution.publishable, c.resolution.codes], ['APPROVED', true, false, ['RECORD_NOT_PUBLISHED', 'APPROVAL_REF_NOT_PUBLICATION_AUTHORITY']], c.recordId)

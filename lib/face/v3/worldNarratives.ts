@@ -31,6 +31,7 @@
 // displayed bytes, with PUBLICATION authority. The projection's own source.approvalRef must name an in-force decision.
 //
 // Pure module: node --test safe.
+import { classificationCodes, type ClassificationCode } from './classificationResolution.ts'
 import { WORLDS, worldBySlug } from '../registry/catalogue.ts'
 import { APPROVAL_REF, registerFor, resolveApproval, type ApprovalContext, type ApprovalResolution } from './approvalResolution.ts'
 
@@ -264,7 +265,7 @@ export function resolveWorldNarratives(payload: unknown, opts: ResolveOptions = 
 }
 
 /** One record's approval outcome, for evidence and diagnostics (never used to render). */
-export interface RecordApproval { readonly kind: 'narrative' | 'chapter' | 'collection'; readonly recordId: string; readonly world: string; readonly state: unknown; readonly resolution: ApprovalResolution }
+export interface RecordApproval { readonly kind: 'narrative' | 'chapter' | 'collection'; readonly recordId: string; readonly world: string; readonly state: unknown; readonly resolution: ApprovalResolution; readonly classification?: readonly ClassificationCode[] }
 
 /**
  * FH04 diagnostics: how every record in a projection resolves, without rendering anything. Null when the envelope has
@@ -277,13 +278,18 @@ export function explainProjectionApprovals(payload: unknown, opts: ResolveOption
   if (p.synthetic === true && opts.allowSynthetic !== true) return null
   const ctx = approvalContext(p, opts)
   if (!ctx) return null
+  // CI04 (F-WE-02): diagnostics must never throw on malformed input; malformed entries are reported, not skipped silently.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- diagnostic walk over untrusted JSON
+  const recs = (x: unknown): Record<string, any>[] => (Array.isArray(x) ? x.map((v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {})) : [])
   const out: RecordApproval[] = []
-  for (const w of p.worlds) {
-    for (const n of w.narratives ?? []) {
-      out.push({ kind: 'narrative', recordId: n.id, world: n.primaryWorld, state: n.editorial?.state, resolution: approvalOf({ recordId: n.id, world: n.primaryWorld, state: n.editorial?.state, approvalRef: n.editorial?.approvalRef, displayed: { title: n.title } }, ctx) })
-      for (const c of n.chapters ?? []) out.push({ kind: 'chapter', recordId: c.id, world: n.primaryWorld, state: c.editorial?.state, resolution: approvalOf({ recordId: c.id, world: n.primaryWorld, state: c.editorial?.state, approvalRef: c.editorial?.approvalRef, displayed: { title: c.title } }, ctx) })
+  for (const w of recs(p.worlds)) {
+    for (const n of recs(w.narratives)) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untrusted JSON record
+      const subject = (r: Record<string, any>) => ({ recordId: r.id, world: n.primaryWorld, state: r.editorial?.state, approvalRef: r.editorial?.approvalRef, displayed: { title: r.title } })
+      out.push({ kind: 'narrative', recordId: n.id, world: n.primaryWorld, state: n.editorial?.state, resolution: approvalOf(subject(n) as never, ctx), classification: classificationCodes(n, p.synthetic !== true) })
+      for (const c of recs(n.chapters)) out.push({ kind: 'chapter', recordId: c.id, world: n.primaryWorld, state: c.editorial?.state, resolution: approvalOf(subject(c) as never, ctx) })
     }
-    for (const c of w.collections ?? []) out.push({ kind: 'collection', recordId: c.id, world: w.world, state: c.editorial?.state, resolution: approvalOf({ recordId: c.id, world: w.world, state: c.editorial?.state, approvalRef: c.editorial?.approvalRef, displayed: { title: c.title } }, ctx) })
+    for (const c of recs(w.collections)) out.push({ kind: 'collection', recordId: c.id, world: w.world, state: c.editorial?.state, resolution: approvalOf({ recordId: c.id, world: w.world, state: c.editorial?.state, approvalRef: c.editorial?.approvalRef, displayed: { title: c.title } } as never, ctx) })
   }
   return out
 }
@@ -316,6 +322,8 @@ function showableChapters(chapters: readonly ProjectedChapter[] | undefined, n: 
 /** Only PUBLISHED, titled narratives with cultural review complete where the tradition requires it. */
 function isShowable(n: ProjectedNarrative, ctx: ApprovalContext): boolean {
   if (!text(n.title, 160)) return false
+  // CI03 (CC-AM-05): the classification axes only add refusals; real payloads check the pinned WorldK register.
+  if (classificationCodes(n, ctx.syntheticAllowed !== true).length) return false
   if (!approvalOf({ recordId: n.id, world: n.primaryWorld, state: n.editorial?.state, approvalRef: n.editorial?.approvalRef, displayed: { title: n.title } }, ctx).publishable) return false
   const prov = n.provenance
   if (!prov || labels(prov.traditions).length === 0) return false
