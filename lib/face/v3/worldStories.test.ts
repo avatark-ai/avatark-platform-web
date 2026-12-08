@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { WORLDS } from '../registry/catalogue.ts'
 import { CONTEXTUAL_PATHWAYS, PRIMARY_NAV } from '../navigation.ts'
 import { reconcileAssociationProjection, resolveWorldNarratives, WORLDK_WORLD_SLUG_DIGEST, type WorldNarrativeView } from './worldNarratives.ts'
+import { approveSynthetic } from './testing/syntheticApprovals.ts'
 import { CATALOGUE_ROOTS, WORLD_NARRATIVE_PROJECTION, worldStoriesModel } from './worldStories.ts'
 
 // AVK-FACE-WORLD-STORIES-01 (FS04–FS11). FC-W2: a world's Stories surface is world-scoped, never a global fallback.
@@ -35,7 +36,8 @@ const demo = (() => {
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
 const demoViews = (projection: unknown = demo.projection) => {
   const associations = reconcileAssociationProjection(demo.associations)
-  return resolveWorldNarratives(projection, { allowSynthetic: true, associations })
+  const a = approveSynthetic(projection)
+  return resolveWorldNarratives(a.payload, { allowSynthetic: true, associations, approvals: a.approvals })
 }
 const ids = (m: ReadonlyMap<string, WorldNarrativeView>, slug: string) => {
   const v = m.get(slug)

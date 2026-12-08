@@ -151,7 +151,8 @@
             "title": "Synthetic demonstration — Forest collection",
             "flagship": true,
             "editorial": {
-              "state": "PUBLISHED"
+              "state": "PUBLISHED",
+              "approvalRef": "SYNTHETIC-DEMO-NOT-AN-APPROVAL"
             },
             "memberNarrativeIds": [
               "nar:ramayana",
@@ -171,7 +172,8 @@
             "title": "Synthetic demonstration — Setu",
             "flagship": true,
             "editorial": {
-              "state": "PUBLISHED"
+              "state": "PUBLISHED",
+              "approvalRef": "SYNTHETIC-DEMO-NOT-AN-APPROVAL"
             },
             "memberNarrativeIds": [
               "nar:ramayana"
@@ -188,7 +190,8 @@
                 "order": 1,
                 "title": "Synthetic demonstration — chapter at the shore",
                 "editorial": {
-                  "state": "PUBLISHED"
+                  "state": "PUBLISHED",
+                  "approvalRef": "SYNTHETIC-DEMO-NOT-AN-APPROVAL"
                 }
               },
               {
@@ -196,7 +199,8 @@
                 "order": 3,
                 "title": "Synthetic demonstration — chapter of the crossing",
                 "editorial": {
-                  "state": "PUBLISHED"
+                  "state": "PUBLISHED",
+                  "approvalRef": "SYNTHETIC-DEMO-NOT-AN-APPROVAL"
                 }
               },
               {

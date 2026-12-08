@@ -8,7 +8,14 @@
 // Approval of text is not publication: every public surface reads livingForestChapterSurface(), which stays
 // `withheld` until a separate publication authority, a WorldK PUBLISHED record with approvalRef (G-W1) and a
 // narrative that is itself PUBLISHED (CHAPTER_EXCEEDS_NARRATIVE) all exist. None exists today.
+//
+// AVK-FACE-V32-HARDENING-01 FH05–FH06: the surface now consumes the ACTUAL governed WorldK projection
+// (receiving/worldk/living-forest-governed-projection.local.0.2.0.json, byte copy of the NQ21 artefact, sha-pinned) and
+// resolves every approval through approvalResolution.ts (G-F6). A reference string alone never publishes a chapter.
 import data from './livingForestChapters.od-wr-04.json' with { type: 'json' }
+import governed from './receiving/worldk/living-forest-governed-projection.local.0.2.0.json' with { type: 'json' }
+import { WORLDK_APPROVAL_REGISTER, textSha256 } from './approvalResolution.ts'
+import { explainProjectionApprovals, resolveWorldNarratives, type RecordApproval, type ResolveOptions } from './worldNarratives.ts'
 
 export const OD_WR_04 = Object.freeze({
   decisionId: 'OD-WR-04',
@@ -37,20 +44,74 @@ export const LIVING_FOREST_WORLD = 'living-forest' as const
 export const LIVING_FOREST_APPROVED_CHAPTERS: readonly ApprovedChapter[] = Object.freeze(data.chapters as ApprovedChapter[])
 
 export type ChapterSurface =
-  | { readonly kind: 'withheld'; readonly reason: 'publication-not-authorized' | 'no-published-worldk-record' }
+  | { readonly kind: 'withheld'; readonly reason: 'publication-not-authorized' | 'no-publishable-worldk-record' | 'approved-text-mismatch' }
   | { readonly kind: 'publishable'; readonly chapters: readonly ApprovedChapter[] }
 
+/** FH05: receiving identity of the governed WorldK projection (NQ21). LOCAL_INTEGRATION_ONLY; bytes pinned by test. */
+export const LIVING_FOREST_GOVERNED_PROJECTION_PIN = Object.freeze({
+  path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.2.0.json',
+  sha256: '7c420459dbcb35ef182ad18f2f9eb8153f221e9379087e9b81910590f8f96988',
+  source: '_claude_reports/AVK-WORLDK-NARRATIVE-QUALIFICATION-01/receiving/living-forest-governed-projection.local.0.2.0.json',
+  manifest: 'worldk-to-face-narrative-receiving-manifest 1.0.0 (QUALIFIED_LOCAL_NOT_ACTIVATED)',
+} as const)
+export const LIVING_FOREST_GOVERNED_PROJECTION: unknown = governed
+
 /**
- * The only way a public surface may obtain these chapters. Fail-closed: publication authority (code constant, false)
- * AND a WorldK record where the narrative and each chapter are PUBLISHED with an approvalRef.
+ * The only way a public surface may obtain these chapters. Fail-closed, in order:
+ *   1. publication authority (code constant, false: OD-WR-04 grants none);
+ *   2. the WorldK projection resolves (resolveWorldNarratives: envelope, identity, and per-record approval resolution
+ *      against the pinned register with PUBLICATION authority, FH03);
+ *   3. every chapter Face would list is one of the 5 approved chapters, with its approved title byte-identical.
  */
 export function livingForestChapterSurface(
-  worldkRecord: { readonly narrative: { readonly state: string; readonly approvalRef?: string }; readonly chapters: readonly { readonly id: string; readonly state: string; readonly approvalRef?: string }[] } | null = null,
+  projection: unknown = LIVING_FOREST_GOVERNED_PROJECTION,
   activation: { readonly publication: boolean } = LIVING_FOREST_ACTIVATION,
+  opts: ResolveOptions = {},
 ): ChapterSurface {
   if (!activation.publication) return { kind: 'withheld', reason: 'publication-not-authorized' }
-  if (!worldkRecord || worldkRecord.narrative.state !== 'PUBLISHED' || !worldkRecord.narrative.approvalRef) return { kind: 'withheld', reason: 'no-published-worldk-record' }
-  const published = new Set(worldkRecord.chapters.filter((c) => c.state === 'PUBLISHED' && c.approvalRef).map((c) => c.id))
-  const chapters = LIVING_FOREST_APPROVED_CHAPTERS.filter((c) => published.has(c.registryChapterId))
-  return chapters.length === 0 ? { kind: 'withheld', reason: 'no-published-worldk-record' } : { kind: 'publishable', chapters }
+  const v = resolveWorldNarratives(projection, opts).get(LIVING_FOREST_WORLD)
+  if (!v || v.kind !== 'bound') return { kind: 'withheld', reason: 'no-publishable-worldk-record' }
+  const listed = v.narratives.filter((n) => n.role === 'PRIMARY').flatMap((n) => n.chapters)
+  const byId = new Map(LIVING_FOREST_APPROVED_CHAPTERS.map((c) => [c.registryChapterId, c]))
+  const chapters: ApprovedChapter[] = []
+  for (const l of listed) {
+    const a = byId.get(l.id)
+    if (!a) continue
+    if (Buffer.compare(Buffer.from(l.title, 'utf8'), Buffer.from(a.title.text, 'utf8')) !== 0) return { kind: 'withheld', reason: 'approved-text-mismatch' }
+    chapters.push(a)
+  }
+  return chapters.length === 0 ? { kind: 'withheld', reason: 'no-publishable-worldk-record' } : { kind: 'publishable', chapters }
+}
+
+/** FH05 evidence: how each record of the governed projection resolves today (nothing is publishable). */
+export function livingForestApprovalStatus(): readonly RecordApproval[] | null {
+  return explainProjectionApprovals(LIVING_FOREST_GOVERNED_PROJECTION)
+}
+
+/**
+ * FH06: the 15 approved fields must agree byte-for-byte across three independent sources: the WR11 extraction
+ * (livingForestChapters.od-wr-04.json, per-field sha from the WR11 package), the OD-WR-04 decision in the pinned WorldK
+ * register, and the governed projection's approvedText and chapter titles. Returns the disagreements (empty = agreed).
+ */
+export function verifyApprovedFields(projection: unknown = LIVING_FOREST_GOVERNED_PROJECTION): string[] {
+  const out: string[] = []
+  const d = WORLDK_APPROVAL_REGISTER.decisions.find((x) => x.id === OD_WR_04.decisionId)
+  if (!d) return ['OD-WR-04 absent from register']
+  if (d.status !== 'IN_FORCE' || d.world !== LIVING_FOREST_WORLD || d.authority.join() !== 'EDITORIAL_TEXT') out.push('OD-WR-04 decision is not the in-force editorial-text decision for living-forest')
+  if (d.fields.length !== 15) out.push(`register lists ${d.fields.length} fields, expected 15`)
+  const p = projection as { approvedText?: { registryChapterId: string; field: string; textId: string; text: string; sha256: string }[]; worlds?: { narratives?: { chapters?: { id: string; title: string }[] }[] }[] }
+  const approvedText = Array.isArray(p?.approvedText) ? p.approvedText : []
+  if (approvedText.length !== 15) out.push(`projection approvedText lists ${approvedText.length} fields, expected 15`)
+  const titles = new Map((p?.worlds ?? []).flatMap((w) => (w.narratives ?? []).flatMap((n) => n.chapters ?? [])).map((c) => [c.id, c.title]))
+  for (const c of LIVING_FOREST_APPROVED_CHAPTERS) for (const k of ['title', 'hook', 'intro'] as const) {
+    const f = c[k]
+    const tag = `${c.registryChapterId} ${k} ${f.textId}`
+    if (textSha256(f.text) !== f.sha256) out.push(`${tag}: WR11 extraction text does not match its WR11 sha256`)
+    const r = d.fields.find((x) => x.recordId === c.registryChapterId && x.field === k)
+    if (!r || r.sha256 !== f.sha256 || (r.textId !== undefined && r.textId !== f.textId)) out.push(`${tag}: OD-WR-04 register disagrees`)
+    const a = approvedText.find((x) => x.registryChapterId === c.registryChapterId && x.field === k)
+    if (!a || a.text !== f.text || a.sha256 !== f.sha256 || a.textId !== f.textId) out.push(`${tag}: governed projection approvedText disagrees`)
+    if (k === 'title' && titles.get(c.registryChapterId) !== f.text) out.push(`${tag}: governed projection chapter title disagrees`)
+  }
+  return out
 }

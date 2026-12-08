@@ -25,8 +25,14 @@
 //     reconcileAssociationProjection(). While its editorial cap is not PUBLISHED it is never renderable, and when
 //     supplied to resolveWorldNarratives() it bounds which narrative ids may bind under which world.
 //
+// AVK-FACE-V32-HARDENING-01 (FH03, G-F6, CC-AM-01): an approvalRef is no longer accepted on presence. Every record
+// Face displays (narrative, chapter, secondary chapter, flagship collection) must resolve through approvalResolution.ts
+// against the pinned WorldK editorial approval register, to an in-force decision for that record, world and exact
+// displayed bytes, with PUBLICATION authority. The projection's own source.approvalRef must name an in-force decision.
+//
 // Pure module: node --test safe.
 import { WORLDS, worldBySlug } from '../registry/catalogue.ts'
+import { APPROVAL_REF, registerFor, resolveApproval, type ApprovalContext, type ApprovalResolution } from './approvalResolution.ts'
 
 export const NARRATIVE_PROJECTION_SCHEMA = 'worldk-face-narrative-projection/0.1.0'
 /** AVK-FACE-WORLD-STORIES-01: 0.2.0 adds per-world SECONDARY entries (WorldK NARRATIVE / CHAPTERS scope, e.g.
@@ -64,9 +70,9 @@ export interface ProjectedNarrative {
   readonly expressions?: readonly ProjectedExpression[]
   /**
    * AVK-FACE-V32 FC11 (G-F5, OD-WR-08): 0.2.0 only. The narrative's own chapters, listed on its PRIMARY card. Before
-   * FC11 a PRIMARY card always rendered an empty chapter list. A chapter renders only when it is PUBLISHED and carries
-   * its own approvalRef (G-W1: Face refuses PUBLISHED without approval, even though the WorldK validator does not),
-   * and only under a showable (PUBLISHED, approved) narrative, so a chapter can never exceed its narrative
+   * FC11 a PRIMARY card always rendered an empty chapter list. A chapter renders only when it is PUBLISHED and its
+   * OWN approvalRef resolves to a publication-authorized decision for that chapter (FH03, G-F6), and only under a
+   * showable narrative, so a chapter can never exceed its narrative
    * (WorldK CHAPTER_EXCEEDS_NARRATIVE).
    */
   readonly chapters?: readonly ProjectedChapter[]
@@ -76,7 +82,7 @@ export interface ProjectedCollection {
   readonly id: string
   readonly title: string
   readonly flagship: boolean
-  readonly editorial: { readonly state: EditorialState }
+  readonly editorial: { readonly state: EditorialState; readonly approvalRef?: string }
   readonly memberNarrativeIds: readonly string[]
 }
 
@@ -154,6 +160,21 @@ export interface ResolveOptions {
   /** A validated WorldK association projection: a narrative binds under a world only if WorldK lists it as that
    *  world's PRIMARY, and its secondary worlds must match WorldK's secondary associations. */
   readonly associations?: AssociationReconciliation
+  /** FH03: a SYNTHETIC approval register. Honoured only for a synthetic payload with allowSynthetic, and only if the
+   *  register declares `synthetic: true`. Real payloads always resolve against the pinned WorldK register. */
+  readonly approvals?: unknown
+}
+
+const WORLD_SLUGS: readonly string[] = Object.freeze(WORLDS.map((w) => w.slug))
+
+/** FH03: the approval context for a payload, or null when no usable register exists (then nothing may bind). */
+function approvalContext(p: WorldNarrativeProjection, opts: ResolveOptions): ApprovalContext | null {
+  const synthetic = p.synthetic === true
+  const register = registerFor(synthetic, opts.allowSynthetic === true, opts.approvals, WORLD_SLUGS)
+  if (!register) return null
+  const src = typeof p.source?.approvalRef === 'string' && APPROVAL_REF.test(p.source.approvalRef) ? register.decisions.find((d) => d.id === p.source.approvalRef) : undefined
+  if (!src || src.status !== 'IN_FORCE') return null
+  return { register, projectionPublishedAt: p.source.publishedAt, syntheticAllowed: synthetic && opts.allowSynthetic === true }
 }
 
 export function resolveWorldNarratives(payload: unknown, opts: ResolveOptions = {}): ReadonlyMap<string, WorldNarrativeView> {
@@ -165,6 +186,8 @@ export function resolveWorldNarratives(payload: unknown, opts: ResolveOptions = 
   const assoc = opts.associations?.ok ? opts.associations.worlds : null
   if (!p.source || !ACCEPTED_REGISTRY_SCHEMAS.includes(p.source.registrySchema) || !SHA256.test(String(p.source.registrySha256)) || !isIso(p.source.publishedAt) || !text(p.source.approvalRef, 120)) return unavailableAll()
   if (!Array.isArray(p.worlds) || p.worlds.length > WORLDS.length) return unavailableAll()
+  const ctx = approvalContext(p, opts)
+  if (!ctx) return unavailableAll()
 
   const seenWorlds = new Set<string>()
   const seenNarratives = new Set<string>()
@@ -222,22 +245,45 @@ export function resolveWorldNarratives(payload: unknown, opts: ResolveOptions = 
 
   const out = new Map(unavailableAll())
   for (const w of p.worlds) {
-    const primary = w.narratives.filter(isShowable).map((n: ProjectedNarrative) => toCard(n, 'PRIMARY', showableChapters(n.chapters)))
+    const primary = w.narratives.filter((n: ProjectedNarrative) => isShowable(n, ctx)).map((n: ProjectedNarrative) => toCard(n, 'PRIMARY', showableChapters(n.chapters, n, ctx)))
     const secondary: NarrativeCardView[] = []
     for (const x of w.secondary ?? []) {
       const n = byId.get(x.narrativeId)
-      if (!n || !isShowable(n)) continue
-      const chapters = x.scope === 'CHAPTERS'
-        ? [...(x.chapters ?? [])].filter((c) => c.editorial?.state === 'PUBLISHED' && text(c.title, 160)).sort((a, b) => a.order - b.order).map((c) => ({ id: c.id, title: c.title }))
-        : []
+      if (!n || !isShowable(n, ctx)) continue
+      const chapters = x.scope === 'CHAPTERS' ? showableChapters(x.chapters, n, ctx) : []
       if (x.scope === 'CHAPTERS' && chapters.length === 0) continue
       secondary.push(toCard(n, 'SECONDARY', chapters))
     }
     const visible = [...primary, ...secondary]
     const visibleIds = new Set(visible.map((v: NarrativeCardView) => v.id))
-    const flag = w.collections.find((c: ProjectedCollection) => c.flagship === true && c.editorial?.state === 'PUBLISHED' && text(c.title, 120))
+    const flag = w.collections.find((c: ProjectedCollection) => c.flagship === true && text(c.title, 120) && approvalOf({ recordId: c.id, world: w.world, state: c.editorial?.state, approvalRef: c.editorial?.approvalRef, displayed: { title: c.title } }, ctx).publishable)
     const flagshipCollection = flag ? { id: flag.id, title: flag.title, narrativeIds: flag.memberNarrativeIds.filter((id: string) => visibleIds.has(id)) } : null
     if (visible.length > 0 || flagshipCollection) out.set(w.world, { kind: 'bound', world: w.world, flagshipCollection, narratives: visible })
+  }
+  return out
+}
+
+/** One record's approval outcome, for evidence and diagnostics (never used to render). */
+export interface RecordApproval { readonly kind: 'narrative' | 'chapter' | 'collection'; readonly recordId: string; readonly world: string; readonly state: unknown; readonly resolution: ApprovalResolution }
+
+/**
+ * FH04 diagnostics: how every record in a projection resolves, without rendering anything. Null when the envelope has
+ * no usable register or source decision (the projection would be rejected as a whole).
+ */
+export function explainProjectionApprovals(payload: unknown, opts: ResolveOptions = {}): readonly RecordApproval[] | null {
+  if (!payload || typeof payload !== 'object') return null
+  const p = payload as WorldNarrativeProjection
+  if (!p.source || !isIso(p.source.publishedAt) || !Array.isArray(p.worlds)) return null
+  if (p.synthetic === true && opts.allowSynthetic !== true) return null
+  const ctx = approvalContext(p, opts)
+  if (!ctx) return null
+  const out: RecordApproval[] = []
+  for (const w of p.worlds) {
+    for (const n of w.narratives ?? []) {
+      out.push({ kind: 'narrative', recordId: n.id, world: n.primaryWorld, state: n.editorial?.state, resolution: approvalOf({ recordId: n.id, world: n.primaryWorld, state: n.editorial?.state, approvalRef: n.editorial?.approvalRef, displayed: { title: n.title } }, ctx) })
+      for (const c of n.chapters ?? []) out.push({ kind: 'chapter', recordId: c.id, world: n.primaryWorld, state: c.editorial?.state, resolution: approvalOf({ recordId: c.id, world: n.primaryWorld, state: c.editorial?.state, approvalRef: c.editorial?.approvalRef, displayed: { title: c.title } }, ctx) })
+    }
+    for (const c of w.collections ?? []) out.push({ kind: 'collection', recordId: c.id, world: w.world, state: c.editorial?.state, resolution: approvalOf({ recordId: c.id, world: w.world, state: c.editorial?.state, approvalRef: c.editorial?.approvalRef, displayed: { title: c.title } }, ctx) })
   }
   return out
 }
@@ -256,18 +302,21 @@ function validChapterSet(chapters: unknown, narrativeId: string): boolean {
   return true
 }
 
-/** FC11: PRIMARY-card chapters: PUBLISHED with their own approvalRef and a usable title, in reading order. */
-function showableChapters(chapters: readonly ProjectedChapter[] | undefined): readonly { readonly id: string; readonly title: string }[] {
+const approvalOf = (s: Parameters<typeof resolveApproval>[0], ctx: ApprovalContext): ApprovalResolution => resolveApproval(s, ctx)
+
+/** FC11 + FH03: chapters shown for a narrative: titled, PUBLISHED, and each with its OWN resolvable approval (record =
+ *  the chapter id, world = the narrative's PRIMARY world, displayed bytes = the title), in reading order. */
+function showableChapters(chapters: readonly ProjectedChapter[] | undefined, n: ProjectedNarrative, ctx: ApprovalContext): readonly { readonly id: string; readonly title: string }[] {
   return [...(chapters ?? [])]
-    .filter((c) => c.editorial?.state === 'PUBLISHED' && text(c.editorial.approvalRef, 120) && text(c.title, 160))
+    .filter((c) => text(c.title, 160) && approvalOf({ recordId: c.id, world: n.primaryWorld, state: c.editorial?.state, approvalRef: c.editorial?.approvalRef, displayed: { title: c.title } }, ctx).publishable)
     .sort((a, b) => a.order - b.order)
     .map((c) => ({ id: c.id, title: c.title }))
 }
 
 /** Only PUBLISHED, titled narratives with cultural review complete where the tradition requires it. */
-function isShowable(n: ProjectedNarrative): boolean {
-  if (n.editorial?.state !== 'PUBLISHED' || !text(n.editorial.approvalRef, 120)) return false
+function isShowable(n: ProjectedNarrative, ctx: ApprovalContext): boolean {
   if (!text(n.title, 160)) return false
+  if (!approvalOf({ recordId: n.id, world: n.primaryWorld, state: n.editorial?.state, approvalRef: n.editorial?.approvalRef, displayed: { title: n.title } }, ctx).publishable) return false
   const prov = n.provenance
   if (!prov || labels(prov.traditions).length === 0) return false
   if ((prov.sensitivity === 'SACRED' || prov.sensitivity === 'LIVING_TRADITION') && prov.communityReview !== 'COMPLETE') return false

@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { WORLDS } from '../registry/catalogue.ts'
 import { NARRATIVE_DESTINATION_ALLOWLIST, NARRATIVE_PROJECTION_SCHEMA, resolveWorldNarratives } from './worldNarratives.ts'
+import { approveSynthetic } from './testing/syntheticApprovals.ts'
 
 // AVK-FACE-V31A-CHAIN-01 FA23/FA24. All payloads are SYNTHETIC test inputs (no real narrative, title or tradition).
 const narrative = (over: Record<string, unknown> = {}) => ({
@@ -18,7 +19,9 @@ const payload = (worlds: unknown[]) => ({
   worlds,
 })
 // FS09: synthetic payloads bind only with the explicit opt-in (tests and the protected demonstration).
-const R = (p: unknown) => resolveWorldNarratives(p, { allowSynthetic: true })
+// FH03: every reference is resolved, so synthetic payloads carry a synthetic register (approveSynthetic) that approves
+// each record that has a reference; records without one stay unapproved.
+const R = (p: unknown) => { const a = approveSynthetic(p); return resolveWorldNarratives(a.payload, { allowSynthetic: true, approvals: a.approvals }) }
 const forest = (narratives: unknown[], collections: unknown[] = []) => ({ world: 'living-forest', narratives, collections })
 
 test('WN-1: no projection -> all fifteen WorldK worlds unavailable (truthful default)', () => {
@@ -78,7 +81,7 @@ test('WN-5: editorial, media, runtime and release stay independent; no action wi
 })
 
 test('WN-6: flagship collection binds only published members; at most one per world', () => {
-  const col = { id: 'col:synthetic-flagship', title: 'SYNTHETIC FLAGSHIP', flagship: true, editorial: { state: 'PUBLISHED' }, memberNarrativeIds: ['nar:synthetic-a', 'nar:synthetic-hidden'] }
+  const col = { id: 'col:synthetic-flagship', title: 'SYNTHETIC FLAGSHIP', flagship: true, editorial: { state: 'PUBLISHED', approvalRef: 'OD-SYNTHETIC' }, memberNarrativeIds: ['nar:synthetic-a', 'nar:synthetic-hidden'] }
   const v = R(payload([forest([narrative(), narrative({ id: 'nar:synthetic-hidden', editorial: { state: 'DRAFT' } })], [col])])).get('living-forest')
   assert.deepEqual(v?.kind === 'bound' && v.flagshipCollection, { id: 'col:synthetic-flagship', title: 'SYNTHETIC FLAGSHIP', narrativeIds: ['nar:synthetic-a'] })
   const draftCol = { ...col, editorial: { state: 'IN_REVIEW' } }

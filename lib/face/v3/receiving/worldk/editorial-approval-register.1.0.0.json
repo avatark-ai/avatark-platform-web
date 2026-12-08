@@ -1,0 +1,128 @@
+{
+  "schema": "worldk-editorial-approval-register/1.0.0",
+  "version": "1.0.0",
+  "note": "Owner editorial decisions that approval references resolve against (NQ04/NQ05). EDITORIAL_TEXT authority approves exact strings only; it never authorises publication. No decision here grants PUBLICATION.",
+  "decisions": [
+    {
+      "id": "OD-WR-04",
+      "status": "IN_FORCE",
+      "decision": "APPROVE_AS_PREPARED",
+      "text": "Approve the 15 exact Living Forest chapter text fields in WR11, byte-identical, for chapters 1–5. Publication, media and runtime activation remain unauthorized.",
+      "authority": [
+        "EDITORIAL_TEXT"
+      ],
+      "world": "living-forest",
+      "decidedBy": "Owner (relayed by AvatarK Central Command)",
+      "decidedAt": "2026-12-08",
+      "recordedFrom": "AVK-WORLDK-NARRATIVE-QUALIFICATION-01 directive, section 'Owner decision'; package AVK-WORLDK-RATIFICATION-01 WR11 approval-package 1.0.0",
+      "supersededBy": null,
+      "fields": [
+        {
+          "recordId": "chp:ramayana/chitrakoot-and-dandakaranya",
+          "field": "title",
+          "sha256": "0bf6cd068c7ff9c6d71df5a735cda72617d08f067dafa43893decbfa1f24c86a",
+          "textId": "F7-CH1-T",
+          "canonRecordId": "ch:ramayana/01-forest-of-exile"
+        },
+        {
+          "recordId": "chp:ramayana/chitrakoot-and-dandakaranya",
+          "field": "hook",
+          "sha256": "0db93ac70fd8ef8f33d83c1c55987cb74f48ac43c0fe1c5eca10cd4a48cd02a0",
+          "textId": "F7-CH1-H",
+          "canonRecordId": "ch:ramayana/01-forest-of-exile"
+        },
+        {
+          "recordId": "chp:ramayana/chitrakoot-and-dandakaranya",
+          "field": "intro",
+          "sha256": "416ba19acee715c350efcd3e1878fe4e0dffeb2d51054f0a43dca1b721b35dad",
+          "textId": "F7-CH1-I",
+          "canonRecordId": "ch:ramayana/01-forest-of-exile"
+        },
+        {
+          "recordId": "chp:ramayana/panchavati-and-godavari",
+          "field": "title",
+          "sha256": "e92c552295eda5ac8171b3840cca68ccebab0067e6b128495bff742ad057759a",
+          "textId": "F7-CH2-T",
+          "canonRecordId": "ch:ramayana/02-forest-of-memory"
+        },
+        {
+          "recordId": "chp:ramayana/panchavati-and-godavari",
+          "field": "hook",
+          "sha256": "d01e5c14f1f8aae1e27bb9aba9ab35ef57655d80f86672405b62110e514d19cb",
+          "textId": "F7-CH2-H",
+          "canonRecordId": "ch:ramayana/02-forest-of-memory"
+        },
+        {
+          "recordId": "chp:ramayana/panchavati-and-godavari",
+          "field": "intro",
+          "sha256": "3ea59c016492c12210137a579f52a7273e80f8c373d2243f7fb4c1c8bcbbbe91",
+          "textId": "F7-CH2-I",
+          "canonRecordId": "ch:ramayana/02-forest-of-memory"
+        },
+        {
+          "recordId": "chp:ramayana/jatayu-and-lepakshi",
+          "field": "title",
+          "sha256": "a6d03aa8111a9217a147c33c2801dee47237fe51ac5e3bdf2c6f78b47fdc682d",
+          "textId": "F7-CH3-T",
+          "canonRecordId": "ch:ramayana/03-forest-of-sacrifice"
+        },
+        {
+          "recordId": "chp:ramayana/jatayu-and-lepakshi",
+          "field": "hook",
+          "sha256": "1b6b2ec7cc0bcbed40fbb7b436f909be2ae81f72ab8941c2b1813cdf45434bb4",
+          "textId": "F7-CH3-H",
+          "canonRecordId": "ch:ramayana/03-forest-of-sacrifice"
+        },
+        {
+          "recordId": "chp:ramayana/jatayu-and-lepakshi",
+          "field": "intro",
+          "sha256": "9478528a480a2f3af743fae3386827779b07a6d7a178717d15893d8505cf9369",
+          "textId": "F7-CH3-I",
+          "canonRecordId": "ch:ramayana/03-forest-of-sacrifice"
+        },
+        {
+          "recordId": "chp:ramayana/shabari-and-kishkindha",
+          "field": "title",
+          "sha256": "5f3812e6ce46706a0911a9bd6beac402331331847c4254ecfe2079e455e31a74",
+          "textId": "F7-CH4-T",
+          "canonRecordId": "ch:ramayana/04-forest-of-search"
+        },
+        {
+          "recordId": "chp:ramayana/shabari-and-kishkindha",
+          "field": "hook",
+          "sha256": "59ebdba63e6e723dff75cdefa4da38f99ba842b0662347df83fe8498b3c33d0b",
+          "textId": "F7-CH4-H",
+          "canonRecordId": "ch:ramayana/04-forest-of-search"
+        },
+        {
+          "recordId": "chp:ramayana/shabari-and-kishkindha",
+          "field": "intro",
+          "sha256": "965f186363291068a00af44de825a7aaf4b45cf1bdd40516e78804fe034013fd",
+          "textId": "F7-CH4-I",
+          "canonRecordId": "ch:ramayana/04-forest-of-search"
+        },
+        {
+          "recordId": "chp:ramayana/forest-meets-the-sea",
+          "field": "title",
+          "sha256": "945ee7c312e928446d1aa7e395087186d5870b3777c5ee5d58a6662190d5e714",
+          "textId": "F7-CH5-T",
+          "canonRecordId": "ch:ramayana/05-forest-meets-the-sea"
+        },
+        {
+          "recordId": "chp:ramayana/forest-meets-the-sea",
+          "field": "hook",
+          "sha256": "7250b78ccc00928a2ded96c881fd98a531f360b62711af899d970ae851566422",
+          "textId": "F7-CH5-H",
+          "canonRecordId": "ch:ramayana/05-forest-meets-the-sea"
+        },
+        {
+          "recordId": "chp:ramayana/forest-meets-the-sea",
+          "field": "intro",
+          "sha256": "a58e4138daa8ca361113cfd2adf72acaf04ed3d3535805e3407a090fef259d56",
+          "textId": "F7-CH5-I",
+          "canonRecordId": "ch:ramayana/05-forest-meets-the-sea"
+        }
+      ]
+    }
+  ]
+}

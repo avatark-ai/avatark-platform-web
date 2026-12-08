@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { NARRATIVE_PROJECTION_SCHEMA, NARRATIVE_PROJECTION_SCHEMA_V2, resolveWorldNarratives } from './worldNarratives.ts'
+import { approveSynthetic } from './testing/syntheticApprovals.ts'
 
 // AVK-FACE-V32-CONTENT-CONVERGENCE-01 FC11 (G-F5 / OD-WR-08): PRIMARY narrative cards list their own chapters.
 // All payloads are SYNTHETIC (no real narrative, chapter title or tradition); the real WorldK record is read only by
@@ -20,7 +21,7 @@ const payload = (narratives: unknown[], schema = NARRATIVE_PROJECTION_SCHEMA_V2)
   source: { registrySchema: 'worldk-narrative-registry/0.2.0', registrySha256: 'a'.repeat(64), publishedAt: '2026-12-08T00:00:00Z', approvalRef: 'CC-SYNTHETIC-APPROVAL' },
   worlds: [{ world: 'living-forest', narratives, collections: [] }],
 })
-const R = (p: unknown) => resolveWorldNarratives(p, { allowSynthetic: true })
+const R = (p: unknown) => { const a = approveSynthetic(p); return resolveWorldNarratives(a.payload, { allowSynthetic: true, approvals: a.approvals }) }
 const cards = (p: unknown) => { const v = R(p).get('living-forest'); return v?.kind === 'bound' ? v.narratives : null }
 
 test('GF5-1: a PRIMARY card lists its PUBLISHED, approved chapters in reading order', () => {
