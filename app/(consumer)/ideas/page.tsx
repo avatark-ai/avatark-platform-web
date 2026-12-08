@@ -42,40 +42,16 @@ export default function IdeasPage() {
           <h1 className="face-h1">{understand.label}</h1>
           <p className="face-lede">{understand.description}</p>
           <div><LabelGuide /></div>
-        </div>
-      </section>
-
-      <section className="face-section" aria-labelledby="book-title" style={{ paddingTop: 0 }}>
-        <div className="face-container" style={{ display: 'grid', gap: 16 }}>
-          <p className="face-v3-kicker">The Book · {BOOK_IDENTITY.series}</p>
-          {book.kind === 'unavailable' ? (
-            <UnavailableState title={book.title} badge={book.badge} headingLevel={2} headingId="book-title">
-              <p className="face-v3-book-subtitle">{BOOK_IDENTITY.subtitle}</p>
-              <p>{book.notice}</p>
-              <p>Optional Living Companion is in development and not yet activated for live public sessions.</p>
-            </UnavailableState>
-          ) : (
-            <div className="face-panel face-v3-state">
-              <div className="face-v3-state__head">
-                <h2 id="book-title" className="face-h3">{book.title}</h2>
-                <span className="face-v3-badge">{book.badge}</span>
-              </div>
-              <div className="face-body">
-                <p className="face-v3-book-subtitle">{BOOK_IDENTITY.subtitle}</p>
-                <p>{book.summary}</p>
-                {book.excerpts.map((e) => (<blockquote key={e.heading}><p><strong>{e.heading}</strong></p><p>{e.text}</p></blockquote>))}
-                <p>Optional Living Companion is in development and not yet activated for live public sessions.</p>
-              </div>
-            </div>
-          )}
-          <ul role="list" className="face-v3-destinations" aria-label="Book destinations">
-            {BOOK_DESTINATIONS.map((d) => (
-              <li key={d.id} className="face-v3-destination" data-destination={d.id}>
-                <span className="face-v3-destination__name">{d.name}</span>
-                <span className="face-v3-badge">{d.label}</span>
-              </li>
-            ))}
-          </ul>
+          {/* AVK-FACE-V32 FC20: on-this-page navigation (same-page anchors to existing sections only). */}
+          <nav aria-label="On this page">
+            <ul className="face-v32-onpage">
+              <li><a href="#science-title">Scientific Intelligence</a></li>
+              <li><a href="#water-title">{V3_COPY['CPY-WATER-01-TITLE']}</a></li>
+              <li><a href="#engine-title">{engine.name}</a></li>
+              <li><a href="#exp-title">Applied Explorations</a></li>
+              <li><a href="#book-title">The Book</a></li>
+            </ul>
+          </nav>
         </div>
       </section>
 
@@ -157,6 +133,41 @@ export default function IdeasPage() {
                 <p className="face-body" data-subject={e.id}><span className="face-v3-item__meta">Subject · </span>{e.subject}</p>
                 <span><span className="face-v3-badge">{PLANNED_CONTENT}</span></span>
                 <span className="face-v3-item__meta">{e.evidence}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* AVK-FACE-V32 FC20: research leads; the Book (a separate editorial work) follows the research sections. */}
+      <section className="face-section" aria-labelledby="book-title" style={{ paddingTop: 0 }}>
+        <div className="face-container" style={{ display: 'grid', gap: 16 }}>
+          <p className="face-v3-kicker">The Book · {BOOK_IDENTITY.series}</p>
+          {book.kind === 'unavailable' ? (
+            <UnavailableState title={book.title} badge={book.badge} headingLevel={2} headingId="book-title">
+              <p className="face-v3-book-subtitle">{BOOK_IDENTITY.subtitle}</p>
+              <p>{book.notice}</p>
+              <p>Optional Living Companion is in development and not yet activated for live public sessions.</p>
+            </UnavailableState>
+          ) : (
+            <div className="face-panel face-v3-state">
+              <div className="face-v3-state__head">
+                <h2 id="book-title" className="face-h3">{book.title}</h2>
+                <span className="face-v3-badge">{book.badge}</span>
+              </div>
+              <div className="face-body">
+                <p className="face-v3-book-subtitle">{BOOK_IDENTITY.subtitle}</p>
+                <p>{book.summary}</p>
+                {book.excerpts.map((e) => (<blockquote key={e.heading}><p><strong>{e.heading}</strong></p><p>{e.text}</p></blockquote>))}
+                <p>Optional Living Companion is in development and not yet activated for live public sessions.</p>
+              </div>
+            </div>
+          )}
+          <ul role="list" className="face-v3-destinations" aria-label="Book destinations">
+            {BOOK_DESTINATIONS.map((d) => (
+              <li key={d.id} className="face-v3-destination" data-destination={d.id}>
+                <span className="face-v3-destination__name">{d.name}</span>
+                <span className="face-v3-badge">{d.label}</span>
               </li>
             ))}
           </ul>

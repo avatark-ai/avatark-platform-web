@@ -207,3 +207,65 @@ html:has(.face-header) { scroll-padding-top: calc(var(--face-header-h, 64px) + 1
   .face .face-account__button { padding: 0 12px; }
   .face .face-account__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * AVK-FACE-V32-CONTENT-CONVERGENCE-01 FC25/FC26: shared institutional + consumer tokens and the editorial reading
+ * surface. Every rule is scoped to consumer-only markup (.face, .face-reading, .face-v32-*), so the institutional
+ * (V1-I) pages are unaffected.
+ * ------------------------------------------------------------------------------------------------------------- */
+.face {
+  --v32-ivory: #f8f4ea;          /* warm ivory reading surface */
+  --v32-ivory-raised: #fdfbf6;   /* cards on the reading surface */
+  --v32-rule: #e2d9c6;           /* hairlines on ivory */
+  --v32-ink: #1c1a16;            /* body text on ivory (15.9:1) */
+  --v32-ink-soft: #4f4a40;       /* secondary text on ivory (8.3:1) */
+  --v32-accent-ink: #7a5c1f;     /* bronze accent text on ivory (5.6:1) */
+  --v32-measure: 68ch;
+  --v32-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --v32-step--1: 0.875rem;
+  --v32-step-0: 1.0625rem;
+  --v32-step-1: 1.25rem;
+  --v32-step-2: 1.625rem;
+  --v32-step-3: clamp(2rem, 1.4rem + 2.2vw, 2.875rem);
+  --v32-space-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+/* Reading surface: ivory, with editorial headings in a book serif. */
+.face .face-reading { --paper: var(--v32-ivory); --surface-card: var(--v32-ivory-raised); --paper-line: var(--v32-rule); }
+.face .face-reading h1 { font-family: var(--v32-serif); font-weight: 600; letter-spacing: -0.01em; }
+.face .face-reading h2 { letter-spacing: -0.005em; }
+.face .face-reading p { text-wrap: pretty; }
+
+/* FC04 Founder: letter typography and the rail aside. */
+.face .face-v32-letter > div > p, .face .face-v32-letter section p { font-size: var(--v32-step-0); line-height: 1.8; max-width: var(--v32-measure); }
+.face .face-v32-founder-aside { border-top: 1px solid var(--v32-rule); padding-top: 1.25rem; display: grid; gap: 0.4rem; max-width: 34rem; }
+.face .face-v32-founder-aside__eyebrow { font-size: var(--v32-step--1); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--v32-accent-ink); }
+.face .face-v32-founder-aside__title { font-family: var(--v32-serif); font-size: var(--v32-step-1); font-weight: 600; margin-top: 0.75rem; color: var(--v32-ink); }
+.face .face-v32-founder-aside__text { font-size: var(--v32-step--1); line-height: 1.6; color: var(--v32-ink-soft); }
+
+/* FC05 Foundation: the four DT4 pillars. */
+.face .face-v32-pillars { padding-block: var(--v32-space-section); border-top: 1px solid var(--v32-rule); }
+.face .face-v32-pillars__eyebrow { font-size: var(--v32-step--1); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--v32-accent-ink); }
+.face .face-v32-pillars__title { font-family: var(--v32-serif); font-size: var(--v32-step-3); font-weight: 600; line-height: 1.15; margin-top: 0.5rem; color: var(--v32-ink); }
+.face .face-v32-pillars__lede { margin-top: 1rem; max-width: var(--v32-measure); font-size: var(--v32-step-0); line-height: 1.7; color: var(--v32-ink-soft); }
+.face .face-v32-pillars__grid { margin-top: 2.25rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); list-style: none; padding: 0; }
+.face .face-v32-pillar { background: var(--v32-ivory-raised); border: 1px solid var(--v32-rule); border-radius: 14px; padding: 1.4rem 1.4rem 1.5rem; display: grid; gap: 0.5rem; align-content: start; }
+.face .face-v32-pillar__code { font-size: var(--v32-step--1); font-weight: 700; letter-spacing: 0.08em; color: var(--v32-accent-ink); }
+.face .face-v32-pillar__name { font-size: var(--v32-step-1); font-weight: 600; color: var(--v32-ink); }
+.face .face-v32-pillar__text { font-size: 0.95rem; line-height: 1.6; color: var(--v32-ink-soft); }
+.face .face-v32-pillar__link { margin-top: 0.4rem; font-weight: 600; color: var(--v32-ink); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--v32-rule); min-height: 44px; display: inline-flex; align-items: center; }
+.face .face-v32-pillar__link:hover { text-decoration-color: currentColor; }
+
+/* FC23 Watch: the four-world development programme. */
+.face .face-v32-programme { margin-top: 3rem; }
+.face .face-v32-programme__title { font-size: var(--v32-step-2); font-weight: 600; }
+.face .face-v32-programme__lede { margin-top: 0.5rem; max-width: var(--v32-measure); opacity: 0.85; line-height: 1.6; }
+.face .face-v32-programme__grid { margin-top: 1.5rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); list-style: none; padding: 0; }
+.face .face-v32-programme__card { border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 18%, transparent); border-radius: 14px; padding: 1.25rem; display: grid; gap: 0.5rem; align-content: start; }
+.face .face-v32-programme__status { font-size: var(--v32-step--1); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }
+.face .face-v32-programme__name { font-size: var(--v32-step-1); font-weight: 600; }
+.face .face-v32-programme__line { font-size: 0.95rem; line-height: 1.55; opacity: 0.85; }
+.face .face-v32-programme__link { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* FC20 Ideas: on-this-page navigation. */
+.face .face-v32-onpage { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; padding: 0; }
+.face .face-v32-onpage a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); min-height: 44px; display: inline-flex; align-items: center; }

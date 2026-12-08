@@ -10,10 +10,12 @@
 // Nothing here is playable: no media, entitlement, clearance or delivery origin exists (FC24). Candidate titles from
 // StudioK development boards are recorded only in the gate report, never rendered.
 import cinemak from './vendor/cinemak-catalogue.v1.json' with { type: 'json' }
+import { OWNER_FEATURED_SLUGS } from '../registry/ownerPriorities.ts'
+import { worldBySlug } from '../registry/catalogue.ts'
 
 export type ProgrammeAuthority = 'CINEMAK_CATALOGUE' | 'NONE'
 export interface ProgrammeWorld {
-  readonly slug: 'living-forest' | 'living-sea' | 'living-symphony' | 'living-stillness'
+  readonly slug: string
   readonly name: string
   readonly authority: ProgrammeAuthority
   /** In-development CinemaK records for this world (0 without catalogue authority). */
@@ -27,12 +29,8 @@ export interface ProgrammeWorld {
 interface CkRecord { readonly world: { readonly worldId: string } | null; readonly title: { readonly text: string } | null; readonly publication: { readonly availability: string; readonly listable: boolean } }
 const RECORDS = (cinemak as { records: CkRecord[] }).records
 
-const WORLDS: readonly { readonly slug: ProgrammeWorld['slug']; readonly name: string }[] = [
-  { slug: 'living-forest', name: 'Living Forest' },
-  { slug: 'living-sea', name: 'Living Sea' },
-  { slug: 'living-symphony', name: 'Living Symphony' },
-  { slug: 'living-stillness', name: 'Living Stillness' },
-]
+/** The programme covers the owner-featured worlds (OR09), named from the WorldK catalogue. */
+const WORLDS: readonly { readonly slug: string; readonly name: string }[] = OWNER_FEATURED_SLUGS.map((slug) => ({ slug, name: worldBySlug(slug)?.name ?? slug }))
 
 export function developmentProgramme(records: readonly CkRecord[] = RECORDS): readonly ProgrammeWorld[] {
   return WORLDS.map(({ slug, name }) => {

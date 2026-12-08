@@ -54,7 +54,18 @@ const SEGMENTS_BY_NODE: Record<number, ('AW' | 'WR' | 'V')[]> = {
   3: ['V'],
 }
 
-export function FourAxesGeometry({ axes, activeIndex }: { axes: CanonAxis[]; activeIndex?: number }) {
+// AVK-FACE-V32 FC08 (OD-OR-10): `labelLayout="clear"` (consumer scopes only, passed from server pages) moves the
+// Wisdom label and figure below the horizontal line, into the same left column Creation already uses, so it no
+// longer touches the Awareness label at 1440. Node positions, lines, labels and order are unchanged. The default
+// ('v1') is byte-identical to the V1-I diagram.
+export type FourAxesLabelLayout = 'v1' | 'clear'
+const labelY = (node: { y: number; labelAnchor: string }, index: number, layout: FourAxesLabelLayout, kind: 'label' | 'figure') => {
+  if (layout === 'clear' && index === 1) return kind === 'label' ? node.y + 26 : node.y + 44
+  if (kind === 'label') return node.labelAnchor === 'middle' ? node.y - 22 : node.y - 6
+  return node.labelAnchor === 'middle' ? node.y + 34 : node.y + 18
+}
+
+export function FourAxesGeometry({ axes, activeIndex, labelLayout = 'v1' }: { axes: CanonAxis[]; activeIndex?: number; labelLayout?: FourAxesLabelLayout }) {
   const nodes = axes.map((axis, index) => ({ ...axis, ...POSITIONS[index] })).filter((node) => node.x !== undefined)
   const hasMounted = useRef(false)
   const [pulse, setPulse] = useState<{ index: number; key: number } | null>(null)
@@ -167,7 +178,7 @@ export function FourAxesGeometry({ axes, activeIndex }: { axes: CanonAxis[]; act
             )}
             <text
               x={node.x + node.labelDx}
-              y={node.labelAnchor === 'middle' ? node.y - 22 : node.y - 6}
+              y={labelY(node, index, labelLayout, 'label')}
               textAnchor={node.labelAnchor}
               className="text-[18px] font-semibold"
               // AVK-PROD-A11Y-13 (OD-13): active label --gold-ink, 5.02:1 on paper (WCAG 1.4.3 at any size).
@@ -178,7 +189,7 @@ export function FourAxesGeometry({ axes, activeIndex }: { axes: CanonAxis[]; act
             </text>
             <text
               x={node.x + node.labelDx}
-              y={node.labelAnchor === 'middle' ? node.y + 34 : node.y + 18}
+              y={labelY(node, index, labelLayout, 'figure')}
               textAnchor={node.labelAnchor}
               className="text-[14px]"
               fill="var(--ink-dim)"

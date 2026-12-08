@@ -1,6 +1,7 @@
 import { getCanonContent } from '@/lib/content/foundation'
 import { RevealOnView } from '@avatark/motion'
 import { FourAxesGeometry } from '@/components/foundation/geometry/FourAxesGeometry'
+import { servesFaceConsumer } from '@/lib/release/scope'
 
 // The one geometry illustration for the Founder page -- the Synthesis
 // route specifically, rendered prominently rather than as a small aside.
@@ -15,7 +16,7 @@ export function FounderGeometry() {
 
   return (
     <RevealOnView className="mx-auto mt-10 max-w-lg sm:max-w-2xl">
-      <FourAxesGeometry axes={axes} />
+      <FourAxesGeometry axes={axes} labelLayout={servesFaceConsumer() ? 'clear' : 'v1'} />
       {/* RC4: a single quiet caption naming the two axes this geometry
           layers together -- the diagram itself is unchanged, this is
           scoped to the Founder page's own wrapper, not FourAxesGeometry

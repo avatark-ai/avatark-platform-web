@@ -13,14 +13,8 @@ export const RATIFIED_CROSSWALK = Object.freeze({
 
 export const IDENTITY_NAMESPACES = Object.freeze(['worldk', 'g05', 'g05-req', 'studiok', 'g02', 'ue', 'gn', 'design', 'g02-legacy'] as const)
 
-export type GatewayDisposition = 'RETAINED_RATIFIED' | 'RETAINED_PENDING_STILLNESS_CANON_REVIEW'
-/** CC-OD-03/04/05: the four priority gateway identities. The other eleven remain unresolved (OD-WR-01). */
-export const RATIFIED_GATEWAYS: Readonly<Record<string, { readonly gateway: string; readonly disposition: GatewayDisposition; readonly decision: string }>> = Object.freeze({
-  'living-forest': { gateway: 'VANAM', disposition: 'RETAINED_RATIFIED', decision: 'CC-OD-03' },
-  'living-sea': { gateway: 'SAGARA', disposition: 'RETAINED_RATIFIED', decision: 'CC-OD-03' },
-  'living-symphony': { gateway: 'Resonance Pavilion', disposition: 'RETAINED_RATIFIED', decision: 'CC-OD-04' },
-  'living-stillness': { gateway: 'Mauna Mandala', disposition: 'RETAINED_PENDING_STILLNESS_CANON_REVIEW', decision: 'CC-OD-05' },
-})
+export { RATIFIED_GATEWAYS, type GatewayDisposition } from '../registry/ratifiedGateways.ts'
+import { RATIFIED_GATEWAYS } from '../registry/ratifiedGateways.ts'
 
 /** A gateway identity may be presented as final only when ratified without a pending review. */
 export function gatewayPresentable(slug: string): boolean {

@@ -8,6 +8,8 @@ import { RevealOnView, RippleLink } from '@avatark/motion'
 import { getArchitectureContent } from '@/lib/content/foundation'
 import { FoundationLivingWorlds } from '@/components/foundation/sections/FoundationLivingWorlds'
 import { FoundationMethod } from '@/components/foundation/sections/FoundationMethod'
+import { servesFaceConsumer } from '@/lib/release/scope'
+import { FoundationPillars } from '@/components/face/v32/FoundationPillars'
 
 export const metadata: Metadata = {
   title: 'Foundation — Why AvatarK Exists',
@@ -129,6 +131,8 @@ export default function FoundationPage() {
 
       {/* AVK-FOUNDER-LIVING-WORLDS-02: new final section; the existing
           "Continue to Canon →" link moves below it, text and href unchanged. */}
+      {/* AVK-FACE-V32 FC05: consumer scopes only; institutional (V1-I) unchanged. */}
+      {servesFaceConsumer() ? <FoundationPillars /> : null}
       <FoundationLivingWorlds />
 
       <div className="mx-auto w-full max-w-[var(--editorial-width)] px-6 pb-14 text-center sm:pb-16">

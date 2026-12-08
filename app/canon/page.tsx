@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { servesFaceConsumer } from '@/lib/release/scope'
 import Link from 'next/link'
 import { ecosystemHref } from '@/lib/face/ecosystemHref'
 import { EditorialContainer } from '@/components/foundation/Container'
@@ -51,7 +52,8 @@ export default function CanonPage() {
         ))}
       </div>
 
-      <Canon content={canonContent} />
+      {/* AVK-FACE-V32 FC08: clear label layout in consumer scopes only (V1-I unchanged). */}
+      <Canon content={canonContent} axesLabelLayout={servesFaceConsumer() ? 'clear' : 'v1'} />
       {/* AVK-FOUNDER-SCIENCE-02 (AVK-FS-CI-*): directly after AVK-FLW-CN-02, before the Living Spiral. */}
       <CanonContemporaryReading content={canonContent} />
       <LivingSpiral />

@@ -23,7 +23,7 @@ import { FourAxesGeometry, FOUR_AXES_ENTRY_SETTLE_MS } from '@/components/founda
 // masthead -- its one caller (app/canon/page.tsx) owns the page's own
 // title/intro, so this doesn't repeat "The Canon" and its intro
 // paragraph a second time on the same page.
-export function Canon({ content }: { content: CanonContent }) {
+export function Canon({ content, axesLabelLayout = 'v1' }: { content: CanonContent; axesLabelLayout?: 'v1' | 'clear' }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const activeIndex = openIndex ?? 0
 
@@ -57,7 +57,7 @@ export function Canon({ content }: { content: CanonContent }) {
         </p>
 
         <RevealOnView className="mx-auto mt-6 max-w-lg sm:max-w-xl">
-          <FourAxesGeometry axes={content.axes} activeIndex={activeIndex} />
+          <FourAxesGeometry axes={content.axes} activeIndex={activeIndex} labelLayout={axesLabelLayout} />
         </RevealOnView>
 
         {/* Desktop: tabs */}
