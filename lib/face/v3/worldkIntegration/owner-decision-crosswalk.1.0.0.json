@@ -3,20 +3,92 @@
   "gate": "AVK-FACE-WORLDK-INTEGRATION-01",
   "status": "RESTRICTED_ENGINEERING_GOVERNANCE",
   "publicationAuthorized": false,
-  "$comment": "FI02. The directive cites CC-OD01–CC-OD06 and CC-OD12 as its authority and refers to 'the twelve owner decisions'. Their per-item wording was NOT included in the directive and no copy exists in the workspace. Each slot therefore records the citation only; no wording, scope or effect is inferred. The CC-OD-01..08 series recorded on 2026-12-08 (AVK-FACE-V32-CONTENT-CONVERGENCE-01 doc 03) uses a hyphenated numbering, and its identity with this series is NOT asserted.",
+  "$comment": "FI02. The directive cites CC-OD01–CC-OD06 and CC-OD12 as its authority and refers to 'the twelve owner decisions'. Their wording was not in this directive; it is taken verbatim from WorldK's record of the same Central Command decisions (worldk-web feature/worldk-projection-governance-01 @ f4a32b9, lib/worldk/narrative/classification-authority-bindings.data.json, ownerDecisions.source: AVK-WORLDK-PROJECTION-GOVERNANCE-01 directive, verbatim; read with git show only). This is a different series from the hyphenated CC-OD-01..08 of 2026-12-08, whose CC-OD-05 recorded Mauna Mandala.",
   "decisions": [
-    { "id": "CC-OD01", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD02", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD03", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD04", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD05", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD06", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD07", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD08", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD09", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD10", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD11", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
-    { "id": "CC-OD12", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" }
+    {
+      "id": "CC-OD01",
+      "citedByDirective": true,
+      "wording": "Accept the three engineering archives as restricted checkpoints.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "Archives FH/CI/CR held as restricted checkpoints; nothing deployed (FI01 verifies them)."
+    },
+    {
+      "id": "CC-OD02",
+      "citedByDirective": true,
+      "wording": "Adopt the seven Canon reconciliation registers as working references.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "Seven reconciliation registers used as working references; files unchanged (deterministic, status RESTRICTED_RECONCILIATION_CANDIDATE kept)."
+    },
+    {
+      "id": "CC-OD03",
+      "citedByDirective": true,
+      "wording": "Preserve both Living Spiral versions and use Wisdom in the contemporary Four Axes presentation.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "Both Living Spiral versions preserved; served /canon keeps Wisdom and the five-stage spiral (CR-N6, FS tests)."
+    },
+    {
+      "id": "CC-OD04",
+      "citedByDirective": true,
+      "wording": "Adopt the six intellectual anchors, seven capabilities and ten principles as the candidate Intellectual Register.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "Candidate Intellectual Register: 7 capabilities and 10 principles carry labels; the six anchors have NO source text, so their labels stay null (OD-CR-07 open). Adoption as a candidate does not supply anchor identities."
+    },
+    {
+      "id": "CC-OD05",
+      "citedByDirective": true,
+      "wording": "Authorize restricted Face integration with WorldK projection 0.4.0, subject to regression.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "FI04: projection 0.4.0 re-pinned after intake ACCEPT_FOR_REPIN; full regression FI07."
+    },
+    {
+      "id": "CC-OD06",
+      "citedByDirective": true,
+      "wording": "Confirm Ramayana creative-adaptation classification and separate traditional and contemporary Stories.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "FI05 (classification incl. basis) and FI06 (separate Traditional / Contemporary sections, MISSING_CONTENT)."
+    },
+    {
+      "id": "CC-OD07",
+      "citedByDirective": false,
+      "wording": "Confirm Living Stillness Level B target, Level A fallback and Mahashivratri 2027 target.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "Not a Face assignment in this gate."
+    },
+    {
+      "id": "CC-OD08",
+      "citedByDirective": false,
+      "wording": "Preserve the 240-second cinematic authority and T248 alternate.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "Not a Face assignment in this gate."
+    },
+    {
+      "id": "CC-OD09",
+      "citedByDirective": false,
+      "wording": "Adopt StudioK's guarded derivative architecture and candidate reference registry, subject to qualification.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "Not a Face assignment in this gate."
+    },
+    {
+      "id": "CC-OD10",
+      "citedByDirective": false,
+      "wording": "Prepare the restricted single-frame benchmark; execution remains separately gated.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "Not a Face assignment in this gate."
+    },
+    {
+      "id": "CC-OD11",
+      "citedByDirective": false,
+      "wording": "Adopt GBook's separate editorial candidate admission path and preserve the generic artifact gate.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "Not a Face assignment in this gate (G-BOOK lane)."
+    },
+    {
+      "id": "CC-OD12",
+      "citedByDirective": true,
+      "wording": "Preserve all protected previews, production deployments and public release restrictions.",
+      "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+      "faceApplication": "FI07: protected previews, production and release restrictions preserved; no push/deploy."
+    }
   ],
   "operativeRestrictions": {
     "$comment": "Engineering governance actually in force for this gate: the directive's own restriction text, verbatim.",
@@ -34,7 +106,28 @@
   },
   "preservedOpenDecisions": {
     "$comment": "Historical Canon and editorial decisions that stay OPEN. None is closed by this gate.",
-    "ids": ["OD-H-01", "OD-CI-01", "OD-CI-02", "OD-CI-03", "OD-CI-04", "OD-CI-05", "OD-CI-06", "OD-CI-07", "OD-CI-08", "OD-CI-09", "OD-CI-10", "OD-CR-01", "OD-CR-02", "OD-CR-03", "OD-CR-04", "OD-CR-05", "OD-CR-06", "OD-CR-07", "OD-CR-08", "OD-WI-01"]
+    "ids": [
+      "OD-H-01",
+      "OD-CI-01",
+      "OD-CI-02",
+      "OD-CI-03",
+      "OD-CI-04",
+      "OD-CI-05",
+      "OD-CI-06",
+      "OD-CI-07",
+      "OD-CI-08",
+      "OD-CI-09",
+      "OD-CI-10",
+      "OD-CR-01",
+      "OD-CR-02",
+      "OD-CR-03",
+      "OD-CR-04",
+      "OD-CR-05",
+      "OD-CR-06",
+      "OD-CR-07",
+      "OD-CR-08",
+      "OD-WI-01"
+    ]
   },
   "protectedBaselines": {
     "preview4": "266df1776e168ed9d1f2f78a82306133a594e5a0",
@@ -42,5 +135,42 @@
     "preview5Tag": "avk-face-preview5-candidate-fh16",
     "ciSuccessor": "ebcca7329e7ad8b11ae5a54d8339fc415a4aecec",
     "crSuccessor": "f6787a30dc7c27c3f81ebbaa6acf7e05cb88288f"
+  },
+  "wordingSource": {
+    "repository": "worldk-web",
+    "branch": "feature/worldk-projection-governance-01",
+    "commit": "f4a32b9",
+    "file": "lib/worldk/narrative/classification-authority-bindings.data.json",
+    "fileSha256": "9198047701bd9c471422d155701e7ef4a9aaf2bea38515c5e97047a9a4ac4f84",
+    "ratifiedBy": "Owner, via AvatarK Central Command",
+    "recordedAt": "2026-12-09"
+  },
+  "supplementalWorldKDecisions": {
+    "$comment": "Recorded for the WorldK lane. Not cited by this directive; listed so the Face lane does not act on them silently.",
+    "decisions": [
+      {
+        "id": "OD-PQ-01",
+        "wording": "Bind the Ramayana creative-adaptation ruling to the ratified CC-OD06. Supply the exact twelve owner decisions."
+      },
+      {
+        "id": "OD-PQ-02",
+        "wording": "Authorize restricted Face re-pin to projection 0.5.0, retaining 0.4.0 as rollback and requiring integrated regression."
+      },
+      {
+        "id": "OD-PQ-03",
+        "wording": "Authorize preparation of classification register 1.1.0 as the repository default, subject to governance reconciliation and regression."
+      },
+      {
+        "id": "OD-PQ-04",
+        "wording": "Keep real Stories registry admission blocked until authoritative editorial content is recovered."
+      },
+      {
+        "id": "OD-PQ-05",
+        "wording": "Keep the WorldK successor branch local. No push, merge or deployment."
+      }
+    ],
+    "faceStanding": {
+      "OD-PQ-02": "Would authorise a Face re-pin to 0.5.0 (0.4.0 rollback). Outside this directive's cited authority and contrary to its FI04 instruction to report a different version: NOT applied. Central Command to confirm it binds the Face lane (OD-FI-01)."
+    }
   }
 }

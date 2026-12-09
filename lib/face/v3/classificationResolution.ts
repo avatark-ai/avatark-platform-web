@@ -121,7 +121,7 @@ export function classificationCodes(s: ClassificationSubject, real: boolean, reg
   }
   if (!real) return codes
   const published = isRec(s.editorial) && s.editorial.state === 'PUBLISHED'
-  // Face reads the adaptation from the narrative record only. Projection 0.3.0 carries it in `governance`, which Face
+  // Face reads the adaptation from the narrative record only (FI04: the pinned 0.4.0 emits it there). Projection 0.3.0 carried it in `governance`, which Face
   // never reads for rendering, so a PUBLISHED TRADITIONAL narrative needs WorldK to emit `narrative.adaptation` (CI03 gap C-1).
   if (published && s.kind === 'TRADITIONAL' && (!isRec(s.adaptation) || s.adaptation.class === 'UNCLASSIFIED')) codes.push('ADAPTATION_UNCLASSIFIED_PUBLISHED')
   if (!reg || classificationRegisterProblems(reg).length) { codes.push('CLASSIFICATION_REGISTER_UNAVAILABLE'); return codes }

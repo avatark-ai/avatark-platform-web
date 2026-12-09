@@ -28,6 +28,15 @@ export interface HandoffManifest {
   readonly documentVersion?: unknown
   readonly sha256?: unknown
   readonly sourceCommit?: unknown
+  /** Optional byte length (WorldK export rule X4). When present it must equal the received length. */
+  readonly bytes?: unknown
+}
+
+/** WorldK delivers `worldk-governed-projection-export-manifest/1.0.0` (append-only, one entry per version). This maps one
+ *  entry to the intake manifest. The producer is fixed: the handoff directory is WorldK engineering's (README). */
+export const WORLDK_EXPORT_MANIFEST_SCHEMA = 'worldk-governed-projection-export-manifest/1.0.0'
+export function manifestFromWorldKExport(handoffId: string, entry: Record<string, unknown>): HandoffManifest {
+  return { handoffId, producer: AUTHORIZED_PRODUCER, schema: entry.schema, documentVersion: entry.version, sha256: entry.sha256, sourceCommit: entry.producerCommit, bytes: entry.bytes }
 }
 
 export type IntakeCode =
@@ -37,6 +46,7 @@ export type IntakeCode =
   | 'SOURCE_COMMIT_INVALID'
   | 'DIGEST_FORMAT_INVALID'
   | 'DIGEST_MISMATCH'
+  | 'BYTE_LENGTH_MISMATCH'
   | 'NOT_JSON'
   | 'SCHEMA_IDENTITY_MISMATCH'
   | 'MANIFEST_SCHEMA_MISMATCH'
@@ -80,6 +90,8 @@ export function verifyProjectionHandoff(manifest: HandoffManifest, bytes: Uint8A
   if (typeof manifest.sourceCommit === 'string' && !COMMIT.test(manifest.sourceCommit)) codes.add('SOURCE_COMMIT_INVALID')
   if (typeof manifest.sha256 === 'string' && !SHA.test(manifest.sha256)) codes.add('DIGEST_FORMAT_INVALID')
   else if (manifest.sha256 !== sha256) codes.add('DIGEST_MISMATCH')
+  const length = typeof bytes === 'string' ? Buffer.byteLength(bytes) : bytes.byteLength
+  if (manifest.bytes !== undefined && manifest.bytes !== length) codes.add('BYTE_LENGTH_MISMATCH')
 
   let doc: unknown
   try { doc = JSON.parse(typeof bytes === 'string' ? bytes : new TextDecoder('utf-8', { fatal: true }).decode(bytes)) } catch { codes.add('NOT_JSON') }

@@ -12,7 +12,7 @@ import { spawnSync } from 'node:child_process'
 import { classificationCodes, WORLDK_CLASSIFICATION_REGISTER } from '../classificationResolution.ts'
 import { LIVING_FOREST_GOVERNED_PROJECTION, LIVING_FOREST_GOVERNED_PROJECTION_PIN } from '../livingForestChapters.ts'
 import { approveSynthetic } from '../testing/syntheticApprovals.ts'
-import { verifyProjectionHandoff, AUTHORIZED_HANDOFF_ID, AUTHORIZED_PRODUCER, AUTHORIZED_REPIN_VERSIONS } from './projectionIntake.ts'
+import { verifyProjectionHandoff, manifestFromWorldKExport, WORLDK_EXPORT_MANIFEST_SCHEMA, AUTHORIZED_HANDOFF_ID, AUTHORIZED_PRODUCER, AUTHORIZED_REPIN_VERSIONS } from './projectionIntake.ts'
 import { worldStoriesSections, sectionOf } from './storiesSections.ts'
 import { WORLD_NARRATIVE_PROJECTION } from '../worldStories.ts'
 import crosswalk from './owner-decision-crosswalk.1.0.0.json' with { type: 'json' }
@@ -23,7 +23,7 @@ const RULING = WORLDK_CLASSIFICATION_REGISTER.decisions.flatMap((d) => d.rulings
 const ADAPT = RULING.adaptation
 const FOREST = 'living-forest'
 
-/** A 0.4.0-shaped projection built in memory from the pinned 0.3.0 bytes plus the ruling's adaptation. Never pinned. */
+/** A 0.4.0-shaped projection built in memory from the pinned projection plus the ruling's adaptation. Never pinned. */
 function doc040(mut: (d: any, n: any) => void = () => {}) {
   const d = clone(LIVING_FOREST_GOVERNED_PROJECTION)
   const n = d.worlds.find((w: any) => w.world === FOREST).narratives[0]
@@ -38,10 +38,14 @@ const manifest = (bytes: string, over: Record<string, unknown> = {}) => ({ hando
 const intake = (mut?: (d: any, n: any) => void, over?: Record<string, unknown>) => { const b = doc040(mut); return verifyProjectionHandoff(manifest(b, over), b) }
 
 // ---------- FI02 ----------
-test('FI02: twelve owner-decision slots; cited set exactly CC-OD01–06 + CC-OD12; no wording invented', () => {
+test('FI02: twelve owner decisions, wording verbatim from the recorded source; cited set exactly CC-OD01–06 + CC-OD12; OD-PQ-02 not applied', () => {
   assert.equal(crosswalk.decisions.length, 12)
+  assert.deepEqual(crosswalk.decisions.map((d) => d.id), Array.from({ length: 12 }, (_, i) => `CC-OD${String(i + 1).padStart(2, '0')}`))
   assert.deepEqual(crosswalk.decisions.filter((d) => d.citedByDirective).map((d) => d.id), ['CC-OD01', 'CC-OD02', 'CC-OD03', 'CC-OD04', 'CC-OD05', 'CC-OD06', 'CC-OD12'])
-  for (const d of crosswalk.decisions) { assert.equal(d.wording, null); assert.equal(d.wordingStatus, 'NOT_RECEIVED') }
+  for (const d of crosswalk.decisions) { assert.equal(typeof d.wording, 'string'); assert.equal(d.wordingStatus, 'VERBATIM_FROM_WORLDK_RECORD') }
+  assert.equal(crosswalk.decisions[4].wording, 'Authorize restricted Face integration with WorldK projection 0.4.0, subject to regression.')
+  assert.match(crosswalk.wordingSource.fileSha256, /^[0-9a-f]{64}$/)
+  assert.match(crosswalk.supplementalWorldKDecisions.faceStanding['OD-PQ-02'], /NOT applied/)
   assert.equal(crosswalk.publicationAuthorized, false)
   for (const id of ['OD-H-01', 'OD-CR-03', 'OD-CR-07', 'OD-WI-01']) assert.ok(crosswalk.preservedOpenDecisions.ids.includes(id), id)
 })
@@ -87,10 +91,21 @@ test('FI04: a different, otherwise valid version is REQUIRES_AUTHORIZATION — n
   }
 })
 
-test('FI04 (BLOCKED until handoff): Face stays pinned to projection 0.3.0', () => {
-  assert.match(LIVING_FOREST_GOVERNED_PROJECTION_PIN.path, /local\.0\.3\.0\.json$/)
-  assert.equal(LIVING_FOREST_GOVERNED_PROJECTION_PIN.sha256, '4065a53e5170af3494210f44411d1bfff5eb399866ddb4b8200df0e3571eb9b8')
-  assert.equal(sha(readFileSync(LIVING_FOREST_GOVERNED_PROJECTION_PIN.path)), LIVING_FOREST_GOVERNED_PROJECTION_PIN.sha256)
+test('FI04: Face is pinned to the 0.4.0 handoff bytes (CC-OD05); 0.3.0 kept as rollback; 0.5.0 not pinned', () => {
+  assert.match(LIVING_FOREST_GOVERNED_PROJECTION_PIN.path, /local\.0\.4\.0\.json$/)
+  assert.equal(LIVING_FOREST_GOVERNED_PROJECTION_PIN.sha256, '0c9e5608e30b136fc58232aad6a8b67ac3674eeb651ced11a56dc5568491d0a9')
+  assert.equal(LIVING_FOREST_GOVERNED_PROJECTION_PIN.authority, 'CC-OD05')
+  const bytes = readFileSync(LIVING_FOREST_GOVERNED_PROJECTION_PIN.path)
+  assert.equal(sha(bytes), LIVING_FOREST_GOVERNED_PROJECTION_PIN.sha256)
+  assert.equal(sha(readFileSync(LIVING_FOREST_GOVERNED_PROJECTION_PIN.supersedes.path)), '4065a53e5170af3494210f44411d1bfff5eb399866ddb4b8200df0e3571eb9b8')
+  assert.equal(existsSync('lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.5.0.json'), false)
+  // The pinned bytes pass intake under the authorised handoff id (the recorded receipt decision).
+  const m = manifestFromWorldKExport(AUTHORIZED_HANDOFF_ID, { version: '0.4.0', schema: 'worldk-face-narrative-projection/0.2.0', sha256: sha(bytes), producerCommit: '851ef98caab8d22cbacf2860fdc7d565981af4e4', bytes: bytes.length })
+  assert.equal(verifyProjectionHandoff(m, bytes).decision, 'ACCEPT_FOR_REPIN')
+  assert.ok(verifyProjectionHandoff({ ...m, bytes: bytes.length + 1 }, bytes).codes.includes('BYTE_LENGTH_MISMATCH'))
+  const g = JSON.parse(bytes.toString('utf8'))
+  assert.deepEqual([g.synthetic, g.governance.mode, g.governance.publicNarrative, g.governance.media, g.governance.runtime], [false, 'LOCAL_INTEGRATION_ONLY', false, false, false])
+  for (const w of g.worlds) for (const n of w.narratives) assert.notEqual(n.editorial.state, 'PUBLISHED')
 })
 
 // ---------- FI05: F-WI-01 independent tests ----------
@@ -208,10 +223,20 @@ test('FI-WI (env WORLDK_WI_REPORT): the real 0.4.0 projection passes every conte
 })
 
 const PQ = process.env.WORLDK_PQ_HANDOFF
-test('FI04 (env WORLDK_PQ_HANDOFF): the authorised handoff verifies', { skip: !(PQ && existsSync(join(PQ, 'manifest.json'))) && 'BLOCKED: AVK-WORLDK-PROJECTION-QUALIFICATION-01 handoff not received' }, () => {
-  const m = JSON.parse(readFileSync(join(PQ!, 'manifest.json'), 'utf8'))
-  const r = verifyProjectionHandoff(m, readFileSync(join(PQ!, m.path)))
-  assert.notEqual(r.decision, 'REFUSED', r.codes.join(','))
+test('FI04 (env WORLDK_PQ_HANDOFF): the authorised handoff verifies — 0.4.0 ACCEPT_FOR_REPIN = pinned bytes; 0.5.0 REQUIRES_AUTHORIZATION', { skip: !(PQ && existsSync(join(PQ, 'projection-exports.manifest.json'))) && 'set WORLDK_PQ_HANDOFF' }, () => {
+  const sums = readFileSync(join(PQ!, 'SHA256SUMS'), 'utf8').trim().split('\n').map((l) => l.split(/\s+/))
+  for (const [h, f] of sums) assert.equal(sha(readFileSync(join(PQ!, f))), h, f)
+  const em = JSON.parse(readFileSync(join(PQ!, 'projection-exports.manifest.json'), 'utf8'))
+  assert.equal(em.schema, WORLDK_EXPORT_MANIFEST_SCHEMA)
+  const out: Record<string, string> = {}
+  for (const e of em.exports) {
+    const bytes = readFileSync(join(PQ!, e.file.split('/').pop()))
+    const r = verifyProjectionHandoff(manifestFromWorldKExport(AUTHORIZED_HANDOFF_ID, e), bytes)
+    assert.deepEqual(r.codes, [], e.version)
+    out[e.version] = r.decision
+  }
+  assert.deepEqual(out, { '0.4.0': 'ACCEPT_FOR_REPIN', '0.5.0': 'REQUIRES_AUTHORIZATION' })
+  assert.equal(sha(readFileSync(join(PQ!, 'living-forest-governed-projection.local.0.4.0.json'))), LIVING_FOREST_GOVERNED_PROJECTION_PIN.sha256)
 })
 
 test('FI05 regression: valid JSON that is not a projection object is REFUSED, never REQUIRES_AUTHORIZATION', () => {
