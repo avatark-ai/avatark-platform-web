@@ -1,0 +1,321 @@
+{
+ "schema": "avk-face-sacred-geometry-axioms/1.0.0",
+ "status": "RESTRICTED_RECONCILIATION_CANDIDATE",
+ "publicationAuthorized": false,
+ "decisionStanding": "NO_SIGNED_DECISION",
+ "generator": "AVK-FACE-CANON-RECONCILIATION-01/tools/build-registers.mjs",
+ "recoveredProvenance": {
+  "files": 202,
+  "blobMismatches": 0
+ },
+ "collection": "AXIOM_SEQUENCE",
+ "sources": [
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/plates/[slug]/page.tsx",
+   "sha256": "d546dadaf53d744096deeaf8ec763fbabb7edf2abb9084da9bf7630d33b48245",
+   "bytes": 14035,
+   "gitBlob": "4b1c034ce65f6fe70f92d00feaeae54d39e36c0c"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/plates/platesIndex.ts",
+   "sha256": "2ad4f3eedfff376e79d5e997a755648f0d3f44fb112f316f8a9707feaaa2c620",
+   "bytes": 2492,
+   "gitBlob": "69d4821762661d5fce2ea5b26e457a2075920010"
+  }
+ ],
+ "layer": "CANDIDATE separate intellectual layer (Central Command direction 3); not a plate collection",
+ "plateMapping": {
+  "status": "NONE_ASSERTED",
+  "rule": "No axiom is mapped to an artwork plate. A shared slug or title is recorded as a coincidence only. Any mapping needs the Canon authority (OD-CI-02)."
+ },
+ "axioms": [
+  {
+   "order": 1,
+   "numeral": "I",
+   "slug": "plate-i-orientation",
+   "plateLabel": "Plate I",
+   "title": "Orientation",
+   "axiom": "Before meaning, a system must decide what counts as signal.",
+   "invariants": [
+    "Every perception implies a boundary: foreground vs background.",
+    "Orientation precedes interpretation; it defines the frame.",
+    "When orientation fails, complexity feels like noise."
+   ],
+   "body": [
+    "Orientation defines how a system determines what is foreground, background, signal, and noise. It precedes interpretation.",
+    "Without orientation, perception collapses into undifferentiated experience. With orientation, structure becomes observable.",
+    "Orientation is the first constraint: it names what counts as data before any meaning is assigned."
+   ],
+   "sourcePrev": "plate-xii-crown",
+   "sourceNext": "plate-ii-axis",
+   "nameCoincidence": {
+    "artworkNumeral": "I",
+    "artworkSlug": "plate-i-orientation",
+    "artworkTitle": "Orientation",
+    "sameNumeral": true,
+    "asserted": false
+   },
+   "artworkPlate": null
+  },
+  {
+   "order": 2,
+   "numeral": "II",
+   "slug": "plate-ii-axis",
+   "plateLabel": "Plate II",
+   "title": "Axis",
+   "axiom": "A system becomes measurable only after it chooses an axis.",
+   "invariants": [
+    "Axis creates direction and comparability: before/after, inside/outside.",
+    "Stable axes convert drift into data; unstable axes confuse change with truth.",
+    "Multiple axes are possible, but one must lead for the frame to hold."
+   ],
+   "body": [
+    "Axis defines the primary dimension along which a system organizes experience. It creates direction: up/down, inside/outside, before/after, self/other.",
+    "When an axis is stable, the system can compare states and measure change. When an axis is unstable, the system confuses drift for discovery.",
+    "Axis is not a conclusion. It is a coordinate system—chosen, then tested by recurrence."
+   ],
+   "sourcePrev": "plate-i-orientation",
+   "sourceNext": "plate-iii-boundary",
+   "nameCoincidence": null,
+   "artworkPlate": null
+  },
+  {
+   "order": 3,
+   "numeral": "III",
+   "slug": "plate-iii-boundary",
+   "plateLabel": "Plate III",
+   "title": "Boundary",
+   "axiom": "No system exists without an edge-condition.",
+   "invariants": [
+    "Boundaries regulate exchange, not isolation.",
+    "Every boundary defines both protection and permeability.",
+    "When boundaries collapse, signal and noise lose distinction."
+   ],
+   "body": [
+    "Boundary defines the edge-condition of a system: what is included, what is excluded, and what can pass through.",
+    "A boundary is not a wall. It is a rule-set for interaction—filter, membrane, threshold.",
+    "Healthy boundaries preserve identity while allowing exchange. Broken boundaries collapse signal into noise."
+   ],
+   "sourcePrev": "plate-ii-axis",
+   "sourceNext": "plate-iv-rhythm",
+   "nameCoincidence": null,
+   "artworkPlate": null
+  },
+  {
+   "order": 4,
+   "numeral": "IV",
+   "slug": "plate-iv-rhythm",
+   "plateLabel": "Plate IV",
+   "title": "Rhythm",
+   "axiom": "Repetition converts change into intelligibility.",
+   "invariants": [
+    "Rhythm stabilizes expectation across time.",
+    "Coherent rhythm compounds energy; incoherent rhythm dissipates it.",
+    "Rhythm governs persistence more than intensity."
+   ],
+   "body": [
+    "Rhythm is the repeatable timing pattern of a system—its cadence of attention, action, rest, and renewal.",
+    "Rhythm converts change into intelligibility: it makes sequences comparable and establishes expectation.",
+    "When rhythm is coherent, energy compounds. When rhythm is chaotic, energy leaks through constant re-orientation."
+   ],
+   "sourcePrev": "plate-iii-boundary",
+   "sourceNext": "plate-v-symmetry",
+   "nameCoincidence": null,
+   "artworkPlate": null
+  },
+  {
+   "order": 5,
+   "numeral": "V",
+   "slug": "plate-v-symmetry",
+   "plateLabel": "Plate V",
+   "title": "Symmetry",
+   "axiom": "What survives transformation reveals structural truth.",
+   "invariants": [
+    "Symmetry expresses invariance under change of frame.",
+    "Perceived beauty often signals compression efficiency.",
+    "Broken symmetry introduces novelty and differentiation."
+   ],
+   "body": [
+    "Symmetry is invariance under transformation: what remains true when you rotate, reflect, scale, or translate the frame.",
+    "Symmetry reveals conservation laws—what the system refuses to lose even while it changes.",
+    "Symmetry is not aesthetic. It is compression: fewer rules generate more structure."
+   ],
+   "sourcePrev": "plate-iv-rhythm",
+   "sourceNext": "plate-vi-contrast",
+   "nameCoincidence": {
+    "artworkNumeral": "II",
+    "artworkSlug": "plate-ii-symmetry",
+    "artworkTitle": "Symmetry",
+    "sameNumeral": false,
+    "asserted": false
+   },
+   "artworkPlate": null
+  },
+  {
+   "order": 6,
+   "numeral": "VI",
+   "slug": "plate-vi-contrast",
+   "plateLabel": "Plate VI",
+   "title": "Contrast",
+   "axiom": "Difference is the precondition for perception.",
+   "invariants": [
+    "Contrast defines edges and separability.",
+    "Too little contrast yields ambiguity; too much yields fragmentation.",
+    "Contrast tuning regulates cognitive stability."
+   ],
+   "body": [
+    "Contrast is the measurable difference that allows perception to separate figure from ground.",
+    "Without contrast, edges disappear; without edges, orientation fails; without orientation, interpretation becomes projection.",
+    "Contrast must be tuned: too little yields blur; too much yields fracture."
+   ],
+   "sourcePrev": "plate-v-symmetry",
+   "sourceNext": "plate-vii-hierarchy",
+   "nameCoincidence": null,
+   "artworkPlate": null
+  },
+  {
+   "order": 7,
+   "numeral": "VII",
+   "slug": "plate-vii-hierarchy",
+   "plateLabel": "Plate VII",
+   "title": "Hierarchy",
+   "axiom": "Complexity becomes navigable only through layering.",
+   "invariants": [
+    "Hierarchy reduces processing load by ordering relevance.",
+    "Healthy hierarchies clarify; pathological hierarchies constrain.",
+    "Every layer inherits constraints from the layer above."
+   ],
+   "body": [
+    "Hierarchy is layered organization: levels of abstraction that allow complex systems to be navigated.",
+    "Good hierarchy reduces cognitive load: it tells you what matters now, what matters later, and what never matters.",
+    "Bad hierarchy is tyranny of structure—layers that exist to defend the layer, not to clarify the system."
+   ],
+   "sourcePrev": "plate-vi-contrast",
+   "sourceNext": "plate-viii-resonance",
+   "nameCoincidence": null,
+   "artworkPlate": null
+  },
+  {
+   "order": 8,
+   "numeral": "VIII",
+   "slug": "plate-viii-resonance",
+   "plateLabel": "Plate VIII",
+   "title": "Resonance",
+   "axiom": "Alignment amplifies without increasing force.",
+   "invariants": [
+    "Resonance emerges from frequency coherence.",
+    "True resonance increases stability and clarity simultaneously.",
+    "False resonance mimics pattern without structural coupling."
+   ],
+   "body": [
+    "Resonance is alignment of frequencies: when internal rhythm matches external rhythm and amplification occurs.",
+    "Resonance is how systems learn quickly—small inputs produce large, coherent outputs.",
+    "False resonance is mimicry. True resonance increases clarity and reduces entropy."
+   ],
+   "sourcePrev": "plate-vii-hierarchy",
+   "sourceNext": "plate-ix-fractal",
+   "nameCoincidence": null,
+   "artworkPlate": null
+  },
+  {
+   "order": 9,
+   "numeral": "IX",
+   "slug": "plate-ix-fractal",
+   "plateLabel": "Plate IX",
+   "title": "Fractal",
+   "axiom": "Recurrence across scale signals generative economy.",
+   "invariants": [
+    "Fractal structure preserves identity under magnification.",
+    "Local similarity enables global robustness.",
+    "Scale invariance reduces descriptive complexity."
+   ],
+   "body": [
+    "Fractal is self-similarity across scale: patterns that repeat whether you zoom in or zoom out.",
+    "Fractal structure makes systems robust: local failures do not destroy global form.",
+    "Fractal is the signature of recurrence—nature’s method for building complexity from simple rules."
+   ],
+   "sourcePrev": "plate-viii-resonance",
+   "sourceNext": "plate-x-proportion",
+   "nameCoincidence": {
+    "artworkNumeral": "IX",
+    "artworkSlug": "plate-ix-fractals",
+    "artworkTitle": "Fractals",
+    "sameNumeral": true,
+    "asserted": false
+   },
+   "artworkPlate": null
+  },
+  {
+   "order": 10,
+   "numeral": "X",
+   "slug": "plate-x-proportion",
+   "plateLabel": "Plate X",
+   "title": "Proportion",
+   "axiom": "Relative sizing governs functional harmony.",
+   "invariants": [
+    "Proportion preserves performance during growth or reduction.",
+    "Distortion often arises from proportion drift, not scale change.",
+    "Balanced systems regulate proportion implicitly."
+   ],
+   "body": [
+    "Proportion is relational sizing: parts-to-whole ratios that preserve harmony under change.",
+    "Proportion prevents distortion: it ensures growth does not collapse function.",
+    "In living systems, proportion is the quiet governor: it keeps speed, strength, and sensitivity in balance."
+   ],
+   "sourcePrev": "plate-ix-fractal",
+   "sourceNext": "plate-xi-aperture",
+   "nameCoincidence": null,
+   "artworkPlate": null
+  },
+  {
+   "order": 11,
+   "numeral": "XI",
+   "slug": "plate-xi-aperture",
+   "plateLabel": "Plate XI",
+   "title": "Aperture",
+   "axiom": "Observation capacity is constrained by sampling width.",
+   "invariants": [
+    "Wide apertures increase sensitivity but elevate noise exposure.",
+    "Narrow apertures increase stability but restrict discovery.",
+    "Aperture selection is situational, not absolute."
+   ],
+   "body": [
+    "Aperture is the opening through which a system samples reality—how much it allows in, and at what resolution.",
+    "Wide aperture increases sensitivity but risks overwhelm. Narrow aperture increases stability but risks blindness.",
+    "Aperture is an ethical instrument: it determines what the system is capable of noticing."
+   ],
+   "sourcePrev": "plate-x-proportion",
+   "sourceNext": "plate-xii-crown",
+   "nameCoincidence": null,
+   "artworkPlate": null
+  },
+  {
+   "order": 12,
+   "numeral": "XII",
+   "slug": "plate-xii-crown",
+   "plateLabel": "Plate XII",
+   "title": "Crown",
+   "axiom": "Integration is the test of structural coherence.",
+   "invariants": [
+    "Crown emerges from alignment of prior constraints.",
+    "Integration preserves differentiation while enabling unity.",
+    "Stable systems cyclically return to orientation."
+   ],
+   "body": [
+    "Crown is integration: the moment the system’s axes, boundaries, rhythm, and hierarchy produce a coherent whole.",
+    "Crown is not domination. It is stewardship—holding complexity without losing orientation.",
+    "A crowned system is legible: it can explain itself, repair itself, and evolve without betraying its invariants."
+   ],
+   "sourcePrev": "plate-xi-aperture",
+   "sourceNext": "plate-i-orientation",
+   "nameCoincidence": null,
+   "artworkPlate": null
+  }
+ ],
+ "sourceDefect": {
+  "id": "SD-1",
+  "text": "The canon-site plates index links artwork-sequence slugs to the detail route, which defines only axiom-sequence slugs; only plate-i-orientation resolves. Recorded, not repaired (Canon repository is read-only)."
+ }
+}

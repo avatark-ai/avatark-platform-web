@@ -1,0 +1,176 @@
+{
+ "schema": "avk-face-founder-letter-evidence/1.0.0",
+ "status": "RESTRICTED_RECONCILIATION_CANDIDATE",
+ "publicationAuthorized": false,
+ "decisionStanding": "NO_SIGNED_DECISION",
+ "generator": "AVK-FACE-CANON-RECONCILIATION-01/tools/build-registers.mjs",
+ "recoveredProvenance": {
+  "files": 202,
+  "blobMismatches": 0
+ },
+ "letters": [
+  {
+   "id": "founder-letter:v1-i",
+   "standing": "PROTECTED_SERVED (unchanged)",
+   "source": {
+    "set": "S3-avatark-platform-web-V1I-8d61a85",
+    "path": "content/foundation/founder-letter.md",
+    "sha256": "13da5b0d143bc569b598cf91b56fb73f9bde4d85ead4e0fd627ec59cc08ee0e5",
+    "bytes": 10895,
+    "gitBlob": "da881578852c9cf473dabd757e57f59d19861a1e"
+   },
+   "path": "content/foundation/founder-letter.md"
+  },
+  {
+   "id": "founder-letter:v1-l",
+   "standing": "HISTORICAL_NOT_SERVED",
+   "source": {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/founder-letter/page.tsx",
+    "sha256": "922b9c32065f6b6dbda385ee0ceadc061b378c212f9406fddfe8ddc9ed67667e",
+    "bytes": 5626,
+    "gitBlob": "d04e663afa0dbffde66cdf357fa39f55858c6eb9"
+   },
+   "title": "Founder Letter — From Possibility to Reality",
+   "extractedText": "Founder Letter From Possibility to Reality AvatarK did not begin as a software project. It began at BITS Pilani, in 1988, when I edited a campus magazine called Setpoint. Setpoint was not named for anything technical. It was named for the question behind the question — not where are you going, but what is your baseline? In a campus full of engineers learning to build systems, Setpoint was asking a different question: what builds the engineer? I left BITS in 1990 and spent the next three decades in technology. I watched complex systems do what complex systems always do — adapt in ways that could not be predicted, evolve in ways that could not be planned, become something no one originally designed. The limits of prediction became clear. What was less obvious was what to put in their place. The answer that gradually emerged was not better prediction. It was navigation. The ability to move through an unknown terrain not because you can see the destination, but because you have a reliable instrument, a clear direction, and a method for adjusting as conditions change. The Four Axes The first three axes come from the Indian philosophical tradition, which is uniquely strong on one question: how do you build a human being from the inside? Adhi Yogi gave the physiological foundation — breath, stillness. Krishna gave navigation. Rama gave purposeful action. These are not myths in the religious sense. They are the most precisely documented patterns we have for building a person vertically, from the inside outward. The fourth axis is Prometheus. He is Greek, not Indian — deliberately. The Indian tradition is exceptional at the vertical axis. It is less specific about what comes next: when a person is built, what do they create for others? Prometheus is the only archetype in the global record who captures that specific quality. He takes fire from those who hoarded it and gives it to people who did not have it. He pays for it. That is stewardship at cost. No Indian archetype maps exactly there. The Geometry The Indian archetypes build vertically. Prometheus builds perpendicularly. You need the vertical before the perpendicular is sustainable. A builder who has not done the inner work first is just moving resources around. A builder who has — who can see clearly, act without fear, create without ego — that builder gives fire in the original sense. The BITS Pilani campus understood this. The bhawans were named after these same figures: Ram Bhawan, Krishna Bhawan, Vishwakarma Bhawan. The campus was designed by people who understood that what you name your built environment shapes the people who live in it. What Has Been Built Setpoint is named after the BITS campus magazine because it is still asking the same question: what is your baseline? The Canon is the architecture for building that baseline and then transmitting it. The products — PrometheusK, StreamK, CinemaK, Atlas, ChronicleK — are the infrastructure through which that architecture becomes operational. They are live. AvatarK is not an invitation to believe something. It is an invitation to build something. Specifically: to build yourself vertically, and then to create perpendicularly for others. That is what possibility becoming reality actually means. Devendar Pallapati, Founder BITS Pilani, Class of 1990",
+   "extractedSha256": "d9d6ad44c600ae4af044094418c69ab034f18b9fc80d2928aa33c748f5eb99f8"
+  }
+ ],
+ "shortForm": {
+  "path": "lib/face/v3/editorial/founder-short-form.candidate.md",
+  "sha256": "2a68e09e209e02d4e0c2886e1544f03a087ef3b3fd7d7b401b16e216c5691216",
+  "standing": "RESTRICTED_LOCAL_REVIEW"
+ },
+ "claims": [
+  {
+   "id": "E-01",
+   "topic": "Year of arrival at BITS Pilani",
+   "evidence": {
+    "V1I": "In 1986, I arrived at BITS Pilani",
+    "V1L": null,
+    "SF": "BITS Pilani in 1986"
+   },
+   "assessment": "CONSISTENT. V1-L states no arrival year."
+  },
+  {
+   "id": "E-02",
+   "topic": "Year 1988 in V1-L",
+   "evidence": {
+    "V1I": null,
+    "V1L": "It began at BITS Pilani, in 1988, when I edited a campus magazine called Setpoint.",
+    "SF": null
+   },
+   "assessment": "V1-L dates the Setpoint editing to 1988; compatible with arrival in 1986. CORRECTS CI12 I-5, which reported \"1986 vs 1988\" as an arrival-year conflict."
+  },
+  {
+   "id": "E-03",
+   "topic": "Role on Setpoint (magazine)",
+   "evidence": {
+    "V1I": "had the privilege of working on the student magazine Setpoint",
+    "V1L": "I edited a campus magazine called Setpoint",
+    "SF": "founded SETPOINT"
+   },
+   "assessment": "CONFLICT for the short form: no source says \"founded\". V1-I \"working on\" and V1-L \"edited\" differ in specificity (founder to confirm)."
+  },
+  {
+   "id": "E-04",
+   "topic": "Leaving BITS / class year",
+   "evidence": {
+    "V1I": null,
+    "V1L": "I left BITS in 1990",
+    "SF": null
+   },
+   "assessment": "V1-L only (\"I left BITS in 1990\"; signature \"BITS Pilani, Class of 1990\"). Not in V1-I or the verified timeline. UNVERIFIED historical claim."
+  },
+  {
+   "id": "E-05",
+   "topic": "Degree(s) at BITS",
+   "evidence": {
+    "V1I": "to study engineering",
+    "V1L": null,
+    "SF": "dual degrees in Instrumentation Engineering and Biology"
+   },
+   "assessment": "PENDING_VERIFICATION (owner decision 3 recorded, unsigned; nomenclature pending)."
+  },
+  {
+   "id": "E-06",
+   "topic": "Master's degree",
+   "evidence": {
+    "V1I": "I pursued a master's degree in computer science in the United States",
+    "V1L": null,
+    "SF": null
+   },
+   "assessment": "V1-I only; short form omits."
+  },
+  {
+   "id": "E-07",
+   "topic": "Career span",
+   "evidence": {
+    "V1I": "more than thirty years",
+    "V1L": "spent the next three decades in technology",
+    "SF": null
+   },
+   "assessment": "CONSISTENT between letters."
+  },
+  {
+   "id": "E-08",
+   "topic": "IBM",
+   "evidence": {
+    "V1I": "IBM",
+    "V1L": null,
+    "SF": "Two decades of enterprise systems and industrial planning at IBM"
+   },
+   "assessment": "UNSUPPORTED duration and scope in the short form; V1-I says part of a career."
+  },
+  {
+   "id": "E-09",
+   "topic": "Early AI research",
+   "evidence": {
+    "V1I": null,
+    "V1L": null,
+    "SF": "Early research in neural networks and speech recognition"
+   },
+   "assessment": "UNSUPPORTED by either letter."
+  },
+  {
+   "id": "E-10",
+   "topic": "Bhawan names",
+   "evidence": {
+    "V1I": "Shankar, Krishna, Rama, Gandhi and Meera",
+    "V1L": "Ram Bhawan, Krishna Bhawan, Vishwakarma Bhawan",
+    "SF": null
+   },
+   "assessment": "VARIANT lists between letters (overlap Krishna, Rama/Ram). Founder to confirm; neither edited."
+  },
+  {
+   "id": "E-11",
+   "topic": "Krishna axis framing",
+   "evidence": {
+    "V1I": "Krishna",
+    "V1L": "Krishna gave navigation.",
+    "SF": null
+   },
+   "assessment": "See four-axes-terminology (Wisdom vs Relationship vs navigation)."
+  },
+  {
+   "id": "E-12",
+   "topic": "Products named as live",
+   "evidence": {
+    "V1I": null,
+    "V1L": "They are live.",
+    "SF": null
+   },
+   "assessment": "V1-L asserts PrometheusK, StreamK, CinemaK, Atlas, ChronicleK are live (historical). Not carried forward; current product status is governed by lib/release/productDestinations.ts."
+  },
+  {
+   "id": "E-13",
+   "topic": "Signature",
+   "evidence": {
+    "V1I": null,
+    "V1L": "Devendar Pallapati, Founder",
+    "SF": "Founder, AvatarK Holdings"
+   },
+   "assessment": "VARIANT; V1-I frontmatter role \"Founder, AvatarK\". Entity wording needs counsel."
+  }
+ ]
+}

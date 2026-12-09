@@ -1,0 +1,677 @@
+{
+ "schema": "avk-face-canon-material-inventory/1.0.0",
+ "status": "RESTRICTED_RECONCILIATION_CANDIDATE",
+ "publicationAuthorized": false,
+ "decisionStanding": "NO_SIGNED_DECISION",
+ "generator": "AVK-FACE-CANON-RECONCILIATION-01/tools/build-registers.mjs",
+ "recoveredProvenance": {
+  "files": 202,
+  "blobMismatches": 0
+ },
+ "operators": {
+  "set": "S1-avatark-canon-site-4d00d50",
+  "path": "apps/canon-site/app/canon/operators/page.tsx",
+  "sha256": "0e1a68e4a0dbf82ca46f1c33fa71462d1e060eecdea835e69cbae9e084b8110d",
+  "bytes": 2770,
+  "gitBlob": "4de591f4b87209475039da1305d17cf00dff7322",
+  "headings": [
+   "Operators",
+   "Ground — Stillness Operator",
+   "Dynamics — Play & Adaptation Operator",
+   "Structure — Coherence Operator",
+   "Emergence — Capability Operator",
+   "Canonical Constraint"
+  ]
+ },
+ "dynamics": {
+  "set": "S1-avatark-canon-site-4d00d50",
+  "path": "apps/canon-site/app/canon/dynamics/page.tsx",
+  "sha256": "2054cc3d631107079561295b673ff5fe82915405bfb3d814d31714060ea76f4d",
+  "bytes": 4632,
+  "gitBlob": "51d816596557fee5113a66f32040274166182914",
+  "headings": [
+   "Dynamics",
+   "Dominance Distributions",
+   "Canonical Constraint",
+   "Stability & Transformation Axes",
+   "Canonical Regimes",
+   "Transition Patterns",
+   "Imbalance Signatures",
+   "Canonical Meaning of Change"
+  ]
+ },
+ "alignment": {
+  "index": {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/alignment/page.tsx",
+   "sha256": "1f3831cea39d06450e0e0782662c6f0e7a25512a9cb912e9fcf516662ccf03c3",
+   "bytes": 4981,
+   "gitBlob": "fc131d8c73122eb4b9915470724a168ba5ebd965",
+   "headings": [
+    "Alignment",
+    "Canonical Definition",
+    "Operator Interpretation",
+    "Alignment Components",
+    "Misalignment Signatures",
+    "Alignment as Control",
+    "Human, Organizational, and AI Alignment",
+    "Canonical Alignment Principle"
+   ]
+  },
+  "arena": {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/alignment/arena/page.tsx",
+   "sha256": "3b55981957421e494ecda78eb91f3b9116219cbf3ffd9aba1b3e1707a7358a2a",
+   "bytes": 3154,
+   "gitBlob": "1595598d01e84d1b1cb0d8ea4689387094bcb524",
+   "headings": [
+    "Arena",
+    "Canonical Role",
+    "What Arena Measures",
+    "Arena Loop",
+    "Misalignment Signals",
+    "Canonical Summary"
+   ]
+  },
+  "setpoint": {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/alignment/setpoint/page.tsx",
+   "sha256": "e6cb2f41493c0c914b27fc64b4398320506cf6a7b9c6b82cacfaecf2ff5047b4",
+   "bytes": 5517,
+   "gitBlob": "486abc9a6b4e8444ca95555e3f779579bd7d95c3",
+   "headings": [
+    "SETPOINT · SPI (v1.0)"
+   ]
+  }
+ },
+ "portStatusFromCI13": {
+  "operators": "17/22 source sentences in V1-I port",
+  "dynamics": "25/31",
+  "alignmentIndexAndArena": "13/53 (condensed)",
+  "setpoint": "0/6 (not ported)"
+ },
+ "continuums": {
+  "status": "HISTORICAL_V1L_NOT_SERVED",
+  "index": {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/continuums/page.tsx",
+   "sha256": "656b3c0f7b5aab660dc8a6fea85b8ecea4208c67bf9c8131affa409b2d7969b2",
+   "bytes": 2505,
+   "gitBlob": "dc0a3469019ad8f3a84391a643ff2dfb106f8833"
+  },
+  "items": [
+   {
+    "archetype": "adhi-yogi",
+    "source": {
+     "set": "S2-avatark-web-4ecc50e",
+     "path": "app/canon/adhi-yogi/continuum/page.tsx",
+     "sha256": "d929db0a04c18c76a14654755a398006ddf475c0f71eec4c0eaac09fb971ac12",
+     "bytes": 2432,
+     "gitBlob": "cbbbfa5439156d5da58cda62ea99dd4f062dd026"
+    },
+    "title": "Adhi Yogi Continuum",
+    "stages": [
+     {
+      "stage": "Confusion",
+      "description": "Reality is unclear. Signals are mixed. The traveler reacts without seeing."
+     },
+     {
+      "stage": "Observation",
+      "description": "The traveler begins to notice. Attention becomes stable enough to perceive patterns."
+     },
+     {
+      "stage": "Awareness",
+      "description": "Patterns become recognizable. The traveler sees what is happening."
+     },
+     {
+      "stage": "Presence",
+      "description": "Awareness becomes embodied. The traveler can remain with reality without immediately escaping or reacting."
+     },
+     {
+      "stage": "Wisdom",
+      "description": "Presence becomes guidance. The traveler acts from clarity rather than compulsion."
+     }
+    ]
+   },
+   {
+    "archetype": "krishna",
+    "source": {
+     "set": "S2-avatark-web-4ecc50e",
+     "path": "app/canon/krishna/continuum/page.tsx",
+     "sha256": "4144a674c64f8096fbc0811045fd31111d4c52f61e1d2239edf3c0fd59b22718",
+     "bytes": 1793,
+     "gitBlob": "8f449eec64f399a69958448de2263bac02cc09de"
+    },
+    "title": "Krishna Continuum",
+    "stages": [
+     {
+      "stage": "Isolation",
+      "description": "The traveler exists apart. Meaning is private and connection is weak."
+     },
+     {
+      "stage": "Connection",
+      "description": "The traveler begins to relate. Trust and recognition become possible."
+     },
+     {
+      "stage": "Belonging",
+      "description": "Connection becomes identity. The traveler experiences place, friendship, and shared meaning."
+     },
+     {
+      "stage": "Community",
+      "description": "Belonging becomes structure. Relationships become resilient enough to carry culture."
+     },
+     {
+      "stage": "Culture",
+      "description": "Community becomes memory, rhythm, story, music, celebration, and continuity."
+     }
+    ]
+   },
+   {
+    "archetype": "rama",
+    "source": {
+     "set": "S2-avatark-web-4ecc50e",
+     "path": "app/canon/rama/continuum/page.tsx",
+     "sha256": "4910473927c95ad8fefd93a0ef93166beaf0555317d42a8f928fe09d3839a6e9",
+     "bytes": 1659,
+     "gitBlob": "084622aa09a8c9f9721b489fc273692ddb68a99b"
+    },
+    "title": "Rama Continuum",
+    "stages": [
+     {
+      "stage": "Duty",
+      "description": "The traveler recognizes that something must be carried."
+     },
+     {
+      "stage": "Stewardship",
+      "description": "Duty becomes care for what has been entrusted."
+     },
+     {
+      "stage": "Leadership",
+      "description": "Stewardship becomes responsibility for others."
+     },
+     {
+      "stage": "Institution",
+      "description": "Leadership becomes durable structure, governance, and continuity."
+     },
+     {
+      "stage": "Legacy",
+      "description": "Institutions carry meaning across generations."
+     }
+    ]
+   },
+   {
+    "archetype": "prometheus",
+    "source": {
+     "set": "S2-avatark-web-4ecc50e",
+     "path": "app/canon/prometheus/continuum/page.tsx",
+     "sha256": "dd69310be091a8a8e06cee9240a6bd12a8099f061e519601784b64fe63045a65",
+     "bytes": 1655,
+     "gitBlob": "8caf10adcb1ea2e9dc6cc43f854bc3b228628d54"
+    },
+    "title": "Prometheus Continuum",
+    "stages": [
+     {
+      "stage": "Curiosity",
+      "description": "The traveler senses an unexplored possibility."
+     },
+     {
+      "stage": "Discovery",
+      "description": "Curiosity becomes knowledge through investigation."
+     },
+     {
+      "stage": "Innovation",
+      "description": "Knowledge becomes new method, tool, or system."
+     },
+     {
+      "stage": "Creation",
+      "description": "Innovation becomes reality."
+     },
+     {
+      "stage": "Civilization",
+      "description": "Creation becomes durable world, institution, memory, and future."
+     }
+    ]
+   }
+  ]
+ },
+ "foundation": {
+  "status": "HISTORICAL_V1L_NOT_SERVED",
+  "corpus": [
+   {
+    "id": "constitution",
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/foundation/constitution.md",
+    "sha256": "29886cfa60d9abb5ae4e927c235ee1f377e046b50c81eeeaf2335794c7db131a",
+    "bytes": 5034,
+    "gitBlob": "302c5547f70790a6ed6e253f85a7ba5f97eb43a3",
+    "headings": [
+     {
+      "level": 1,
+      "text": "AvatarK Constitution v1"
+     },
+     {
+      "level": 2,
+      "text": "The Architecture of Adaptive Becoming"
+     },
+     {
+      "level": 2,
+      "text": "Preamble"
+     },
+     {
+      "level": 2,
+      "text": "Article I — First Principle"
+     },
+     {
+      "level": 2,
+      "text": "Article II — Living Spiral"
+     },
+     {
+      "level": 2,
+      "text": "Article III — Four Operators"
+     },
+     {
+      "level": 2,
+      "text": "Article IV — Four Civilizations"
+     },
+     {
+      "level": 2,
+      "text": "Article V — Four Scales"
+     },
+     {
+      "level": 2,
+      "text": "Article VI — Three Faces"
+     },
+     {
+      "level": 2,
+      "text": "Article VII — Creation Environment"
+     },
+     {
+      "level": 2,
+      "text": "Article VIII — Experience Engines"
+     },
+     {
+      "level": 2,
+      "text": "Article IX — Digital Twins"
+     },
+     {
+      "level": 2,
+      "text": "Article X — Transition Theory"
+     },
+     {
+      "level": 2,
+      "text": "Article XI — Continuum Theory"
+     },
+     {
+      "level": 2,
+      "text": "Article XII — Traveler Theory"
+     },
+     {
+      "level": 2,
+      "text": "Article XIII — Platform Responsibilities"
+     },
+     {
+      "level": 2,
+      "text": "Article XIV — Architectural Integrity"
+     },
+     {
+      "level": 2,
+      "text": "Article XV — North Star"
+     },
+     {
+      "level": 2,
+      "text": "Ratification Statement"
+     }
+    ]
+   },
+   {
+    "id": "declaration",
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/foundation/declaration.md",
+    "sha256": "a7bd50bbf42e071f6746e1fa93d5c964d741422b4174be913a4c810dfea95952",
+    "bytes": 1947,
+    "gitBlob": "9142481a63f9d0e758ad9a43eaf6aaee0b7bcd9c",
+    "headings": [
+     {
+      "level": 1,
+      "text": "The AvatarK Declaration"
+     },
+     {
+      "level": 2,
+      "text": "Becoming"
+     },
+     {
+      "level": 2,
+      "text": "Four Civilizations"
+     },
+     {
+      "level": 2,
+      "text": "Four Scales"
+     },
+     {
+      "level": 2,
+      "text": "Commitment"
+     },
+     {
+      "level": 2,
+      "text": "North Star"
+     },
+     {
+      "level": 2,
+      "text": "Closing"
+     }
+    ]
+   },
+   {
+    "id": "doctrine",
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/foundation/doctrine.md",
+    "sha256": "f8cb44e316b0922b4611c0eb8a49fed1c8a818d345506a4c055462c9cb8d0b2c",
+    "bytes": 3146,
+    "gitBlob": "281a81fa653558772bea64a75b6abc90f7d93bfd",
+    "headings": [
+     {
+      "level": 1,
+      "text": "AvatarK Doctrine v1"
+     },
+     {
+      "level": 2,
+      "text": "The Doctrine of Adaptive Becoming"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 1 — Possibility Comes First"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 2 — Becoming Is Continuous"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 3 — Awareness Precedes Transformation"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 4 — Relationship Precedes Scale"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 5 — Responsibility Precedes Power"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 6 — Creation Must Serve Life"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 7 — Experience Creates Meaning"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 8 — Twins Are Mirrors"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 9 — Navigation Matters More Than Prediction"
+     },
+     {
+      "level": 2,
+      "text": "Doctrine 10 — The Spiral Never Ends"
+     },
+     {
+      "level": 2,
+      "text": "The AvatarK Oath"
+     },
+     {
+      "level": 2,
+      "text": "Four Civilizational Commitments"
+     }
+    ]
+   },
+   {
+    "id": "living-spiral",
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/foundation/living-spiral.md",
+    "sha256": "5f9809263bddd5bbf6efce61ab83f48c553e15fa9ec1d7228189223478a02e7a",
+    "bytes": 3429,
+    "gitBlob": "e1864b401079b4f5202051fb4de7c3414d8d4e30",
+    "headings": [
+     {
+      "level": 1,
+      "text": "Living Spiral v1"
+     },
+     {
+      "level": 2,
+      "text": "The Universal Architecture of Adaptive Becoming"
+     },
+     {
+      "level": 2,
+      "text": "1. Possibility"
+     },
+     {
+      "level": 2,
+      "text": "2. Potential"
+     },
+     {
+      "level": 2,
+      "text": "3. Experience"
+     },
+     {
+      "level": 2,
+      "text": "4. Meaning"
+     },
+     {
+      "level": 2,
+      "text": "5. Awareness"
+     },
+     {
+      "level": 2,
+      "text": "6. Relationship"
+     },
+     {
+      "level": 2,
+      "text": "7. Responsibility"
+     },
+     {
+      "level": 2,
+      "text": "8. Creation"
+     },
+     {
+      "level": 2,
+      "text": "9. Direction"
+     },
+     {
+      "level": 2,
+      "text": "10. New Possibility"
+     },
+     {
+      "level": 2,
+      "text": "Why a Spiral?"
+     },
+     {
+      "level": 2,
+      "text": "Travelers"
+     },
+     {
+      "level": 2,
+      "text": "Civilizations"
+     },
+     {
+      "level": 2,
+      "text": "Applications"
+     },
+     {
+      "level": 2,
+      "text": "Closing Statement"
+     }
+    ]
+   }
+  ],
+  "pressStubs": [
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/press/foundation-book/index.mdx",
+    "sha256": "6440ae7913840d8e94e044b41e72650891f20debd5c227f97817a24b3109b59b",
+    "bytes": 103,
+    "gitBlob": "c3ff34cfac94723819b44e001630a1f68127df8a",
+    "frontmatterOnly": true,
+    "note": "frontmatter only; no book or reader text exists"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/press/readers/human-becoming/index.mdx",
+    "sha256": "df9ddcce8c6d65b8de1211306b0a5695175fbc79632b2d591fe288139c501409",
+    "bytes": 82,
+    "gitBlob": "ca33517e9ecaa883e82125ba36d3404f4a3406a4",
+    "frontmatterOnly": true,
+    "note": "frontmatter only; no book or reader text exists"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/press/readers/industrial-becoming/index.mdx",
+    "sha256": "4f8b8c4242452ee2ec7a3337c87c5e5cc509c19d0a758bf5d7bd0c57d739fc86",
+    "bytes": 87,
+    "gitBlob": "f6895c14a7926d4ff2bc1d92988c43f7f9670cc3",
+    "frontmatterOnly": true,
+    "note": "frontmatter only; no book or reader text exists"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/press/readers/media-becoming/index.mdx",
+    "sha256": "951088403b928a064d2d28bbf6d54e6c63a7bca89f950b6b2414e210db890a62",
+    "bytes": 82,
+    "gitBlob": "a85097f7afcac3eca0eb19de74fb0ef5ad0f7142",
+    "frontmatterOnly": true,
+    "note": "frontmatter only; no book or reader text exists"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/press/readers/collective-becoming/index.mdx",
+    "sha256": "971a3955e93dd6f218dd9e0266896742f93873c5e32c7033dd5f17ab3ed8e1f7",
+    "bytes": 87,
+    "gitBlob": "f1f620d52945772703f11b9d52b9ae77242621b8",
+    "frontmatterOnly": true,
+    "note": "frontmatter only; no book or reader text exists"
+   }
+  ],
+  "routes": [
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/foundation/page.tsx",
+    "sha256": "58c09c66cdd9f3a99ca377891de7734b37c35be0d54a83b069a7cace652ceef7",
+    "bytes": 2162,
+    "gitBlob": "6d14f4905f694618dafdb7372829c3fdb5950841"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/foundation/map/page.tsx",
+    "sha256": "edffa21c3f3a163553fcb8c421fac62a744307c117e4d6219f7b0cf0346d4ff4",
+    "bytes": 4049,
+    "gitBlob": "d56735041dda8c1701168ca787aade49f5f4f0a3"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/foundation/constitution/page.tsx",
+    "sha256": "4887f54962762f3a26f0193ef58a4d604f56ee7d263410a90837eda9017ad0ab",
+    "bytes": 1346,
+    "gitBlob": "9d5de40b12200c9848927a6bd69996430ce235e0"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/foundation/declaration/page.tsx",
+    "sha256": "415391c750fb7befeec0e7657899a1f532945ab6ded8d7e685d45bb11daae12e",
+    "bytes": 2158,
+    "gitBlob": "9e5a8fb5f9207e78e723accd7d65b2d22e9e32c9"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/foundation/doctrine/page.tsx",
+    "sha256": "4f35a82638ecb956e2304681cdc88d589aaafe38634bcc84b1f2d27444219f54",
+    "bytes": 1338,
+    "gitBlob": "fb99e2eb43ca21583cf398b55a288a6cd62bee66"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/foundation/living-spiral/page.tsx",
+    "sha256": "9fa3dc4a1fc04f617659039c1db9559d46cb593a8a84b9a4d021841b1ec53cf6",
+    "bytes": 1364,
+    "gitBlob": "782d573318578d8ff47cb4e6d1cb90b50bf1a8a8"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/foundation/continuum-theory/page.tsx",
+    "sha256": "d8ecf87456de45ec0a188d979dddd5a365338f38ba7751076b5d793a6254fd76",
+    "bytes": 1367,
+    "gitBlob": "3b438abcc52d6478b7f2e7368e7382b05c5f47b2"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/foundation/transition-theory/page.tsx",
+    "sha256": "e4c72a269da6e14a62cf7d92b1ab1c6f585b60445f08e3a356ffeb2410e7ccbd",
+    "bytes": 1815,
+    "gitBlob": "c44d356e9e1bf9841ff969607e0e4d95c5dc0dd2"
+   },
+   {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "app/foundation/traveler-theory/page.tsx",
+    "sha256": "a3cbfacba3da3a3db464cb27cb0c723e4a7ca6f61f3b42653947c81231247db9",
+    "bytes": 1739,
+    "gitBlob": "46b171a9af05d1651bb2fcad7cb41fcf7f842154"
+   }
+  ]
+ },
+ "books": [
+  {
+   "href": "/canon/origin/book-00",
+   "label": "Book 00 — Threshold",
+   "slug": "book-00",
+   "status": "MISSING_NO_SOURCE",
+   "source": null,
+   "searched": "all commits of avatark-canon-site, avatark-web, studiok-canon, avatark-platform-web, dt4m-os: no file"
+  },
+  {
+   "href": "/canon/origin/book-01-adhi-yogi",
+   "label": "Book 01 — Adhi Yogi: Stillness",
+   "slug": "book-01-adhi-yogi",
+   "status": "MISSING_NO_SOURCE",
+   "source": null,
+   "searched": "all commits of avatark-canon-site, avatark-web, studiok-canon, avatark-platform-web, dt4m-os: no file"
+  },
+  {
+   "href": "/canon/origin/book-02-krishna",
+   "label": "Book 02 — Krishna: Play",
+   "slug": "book-02-krishna",
+   "status": "MISSING_NO_SOURCE",
+   "source": null,
+   "searched": "all commits of avatark-canon-site, avatark-web, studiok-canon, avatark-platform-web, dt4m-os: no file"
+  },
+  {
+   "href": "/canon/origin/book-03-rama",
+   "label": "Book 03 — Rama: Order",
+   "slug": "book-03-rama",
+   "status": "MISSING_NO_SOURCE",
+   "source": null,
+   "searched": "all commits of avatark-canon-site, avatark-web, studiok-canon, avatark-platform-web, dt4m-os: no file"
+  },
+  {
+   "href": "/canon/origin/book-04-prometheus",
+   "label": "Book 04 — Prometheus: Construction & Instruments",
+   "slug": "book-04-prometheus",
+   "status": "PRESERVED",
+   "source": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/app/canon/origin/book-04-prometheus/page.tsx",
+    "sha256": "9c22f48681ffec33ee690adc487a6161fab3aef3dd5c3b59837150b6c6220f83",
+    "bytes": 2974,
+    "gitBlob": "6c0ff5c044fefcf2a9a1989aa1eb0de21abbf5c0",
+    "headings": [
+     "Book 04 — Prometheus: Construction & Instruments",
+     "Canonical Role",
+     "Operator Emphasis",
+     "Failure Modes",
+     "Remembrance Links"
+    ]
+   },
+   "searched": null
+  }
+ ]
+}

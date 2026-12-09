@@ -1,0 +1,224 @@
+{
+ "schema": "avk-face-intellectual-register/1.0.0",
+ "version": "1.0.0",
+ "status": "RECEIVING_SCHEMA_ONLY",
+ "publicationAuthorized": false,
+ "decisionStanding": "NO_SIGNED_DECISION",
+ "$comment": "AVK-FACE-CANON-RECONCILIATION-01 CR16. Labels for the seven capabilities and ten principles are copied verbatim from 03-FOUNDATION.md (FD02, FD04). No source names or defines the six anchors: their labels are null. All prose is MISSING; nothing is authored here.",
+ "labelSource": {
+  "package": "AVK-FACE-INSTITUTIONAL-EDITORIAL-V32-v0.2.0.zip",
+  "packageSha256": "a012b0957bc9b35506ccede8b4de4345b5e1d087492f580c5408d91c7c328c73",
+  "member": "03-FOUNDATION.md",
+  "memberSha256": "1029381355aeae6ed6c6829d4b4c679efb50ea683a2e76bb159637fd0c5eb0bf",
+  "standing": "editorial synthesis, not verbatim manuscript (00-README)"
+ },
+ "anchors": [
+  {
+   "id": "IR-A1",
+   "order": 1,
+   "label": null,
+   "prose": null,
+   "state": "MISSING_SOURCE"
+  },
+  {
+   "id": "IR-A2",
+   "order": 2,
+   "label": null,
+   "prose": null,
+   "state": "MISSING_SOURCE"
+  },
+  {
+   "id": "IR-A3",
+   "order": 3,
+   "label": null,
+   "prose": null,
+   "state": "MISSING_SOURCE"
+  },
+  {
+   "id": "IR-A4",
+   "order": 4,
+   "label": null,
+   "prose": null,
+   "state": "MISSING_SOURCE"
+  },
+  {
+   "id": "IR-A5",
+   "order": 5,
+   "label": null,
+   "prose": null,
+   "state": "MISSING_SOURCE"
+  },
+  {
+   "id": "IR-A6",
+   "order": 6,
+   "label": null,
+   "prose": null,
+   "state": "MISSING_SOURCE"
+  }
+ ],
+ "anchorCandidates": {
+  "asserted": false,
+  "note": "Six-element sets present in sources, recorded only so the owner can identify the intended anchors (OD-CR-07):",
+  "sets": [
+   {
+    "name": "historical six-stage framework",
+    "items": [
+     "Experience",
+     "Reflection",
+     "Practice",
+     "Evidence",
+     "Contribution",
+     "Inheritance"
+    ],
+    "source": "03-FOUNDATION.md line \"Preserve historical six-stage framework\""
+   },
+   {
+    "name": "six Living-World principles",
+    "items": [
+     "Place",
+     "Memory",
+     "Change",
+     "Return",
+     "Discovery",
+     "Participation"
+    ],
+    "source": "C01-B §1.2 (AVK-U03-LW-12..23-R)"
+   },
+   {
+    "name": "six Founder Journey chapters",
+    "items": [
+     "FJ01",
+     "FJ02",
+     "FJ03",
+     "FJ04",
+     "FJ05",
+     "FJ06"
+    ],
+    "source": "02-FOUNDER-OUTLINE.md"
+   }
+  ]
+ },
+ "capabilities": [
+  {
+   "id": "IR-C1",
+   "order": 1,
+   "label": "Observe",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C2",
+   "order": 2,
+   "label": "Represent",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C3",
+   "order": 3,
+   "label": "Investigate",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C4",
+   "order": 4,
+   "label": "Create",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C5",
+   "order": 5,
+   "label": "Participate",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C6",
+   "order": 6,
+   "label": "Remember",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C7",
+   "order": 7,
+   "label": "Adapt",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  }
+ ],
+ "principles": [
+  {
+   "id": "IR-P1",
+   "order": 1,
+   "label": "Physical Reality",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P2",
+   "order": 2,
+   "label": "Scientific Integrity",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P3",
+   "order": 3,
+   "label": "Computational Trust",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P4",
+   "order": 4,
+   "label": "Human Autonomy",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P5",
+   "order": 5,
+   "label": "Meaningful Continuity",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P6",
+   "order": 6,
+   "label": "Creative Integrity",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P7",
+   "order": 7,
+   "label": "Cultural Heritage",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P8",
+   "order": 8,
+   "label": "Engineering Discipline",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P9",
+   "order": 9,
+   "label": "Resource Stewardship",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P10",
+   "order": 10,
+   "label": "Institutional Accountability",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  }
+ ]
+}

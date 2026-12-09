@@ -1,0 +1,89 @@
+{
+ "schema": "avk-face-four-axes-terminology/1.0.0",
+ "status": "RESTRICTED_RECONCILIATION_CANDIDATE",
+ "publicationAuthorized": false,
+ "decisionStanding": "NO_SIGNED_DECISION",
+ "generator": "AVK-FACE-CANON-RECONCILIATION-01/tools/build-registers.mjs",
+ "recoveredProvenance": {
+  "files": 202,
+  "blobMismatches": 0
+ },
+ "rule": "Variants are preserved side by side and never reconciled silently. The served term is the V1-I term. Exclusive axis-to-product/world mappings are recorded as historical and are not carried forward (intake: \"No exclusive axis-to-world mappings\").",
+ "axes": [
+  {
+   "axis": "I",
+   "figureV1I": "Adiyogi",
+   "figureV1L": "Adhi Yogi",
+   "termV1I": "Awareness",
+   "termV1L": "Awareness",
+   "verbV1L": "Observe",
+   "questionV1L": "What is real?",
+   "historicalExclusiveMappingV1L": "SETPOINT / DT4H",
+   "variant": "SAME_TERM",
+   "served": "Awareness"
+  },
+  {
+   "axis": "II",
+   "figureV1I": "Krishna",
+   "figureV1L": "Krishna",
+   "termV1I": "Wisdom",
+   "termV1L": "Relationship",
+   "verbV1L": "Connect",
+   "questionV1L": "How do we relate?",
+   "historicalExclusiveMappingV1L": "GameK / ArenaK / CinemaK / StreamK / DT4M",
+   "variant": "TERM_VARIANT",
+   "served": "Wisdom"
+  },
+  {
+   "axis": "III",
+   "figureV1I": "Rama",
+   "figureV1L": "Rama",
+   "termV1I": "Responsibility",
+   "termV1L": "Responsibility",
+   "verbV1L": "Stabilize",
+   "questionV1L": "How should we act?",
+   "historicalExclusiveMappingV1L": "Care / Governance / DT4I",
+   "variant": "SAME_TERM",
+   "served": "Responsibility"
+  },
+  {
+   "axis": "IV",
+   "figureV1I": "Prometheus",
+   "figureV1L": "Prometheus",
+   "termV1I": "Creation",
+   "termV1L": "Creation",
+   "verbV1L": "Transform",
+   "questionV1L": "What can we create?",
+   "historicalExclusiveMappingV1L": "StudioK / Atlas / Navigator / DT4C",
+   "variant": "SAME_TERM",
+   "served": "Creation"
+  }
+ ],
+ "sources": [
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "content/foundation/canon.md",
+   "sha256": "847088e4982ef63612ff281d9797a22bdd37cb524ed2530a1d5ade4f878085d0",
+   "bytes": 1412,
+   "gitBlob": "8b15682c43aab3ba4e91fac89cb4fcd81c63a5a0"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/page.tsx",
+   "sha256": "09f79dd5d44d70c7a33be66a68847dde21774439ebf75e2bb0124806574f1693",
+   "bytes": 2411,
+   "gitBlob": "6cc0c396d35b6b418b413f8251545c076191fecf"
+  }
+ ],
+ "letterFraming": {
+  "source": {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/founder-letter/page.tsx",
+   "sha256": "922b9c32065f6b6dbda385ee0ceadc061b378c212f9406fddfe8ddc9ed67667e",
+   "bytes": 5626,
+   "gitBlob": "d04e663afa0dbffde66cdf357fa39f55858c6eb9"
+  },
+  "note": "V1-L Founder Letter names Krishna \"navigation\" (not Wisdom/Relationship). Recorded only."
+ },
+ "canonSiteOriginBooks": "S1 Origin series uses Adhi Yogi: Stillness / Krishna: Play / Rama: Order / Prometheus: Construction & Instruments (see canon-material-inventory books)."
+}

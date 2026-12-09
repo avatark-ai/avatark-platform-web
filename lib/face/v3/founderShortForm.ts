@@ -32,7 +32,7 @@ export interface Claim { readonly id: string; readonly text: string; readonly st
  * UNSUPPORTED claim must be resolved by the founder/editorial authority before any release; Face edits no text.
  */
 export const FOUNDER_SHORT_FORM_CLAIMS: readonly Claim[] = Object.freeze([
-  { id: 'K-1', text: 'BITS Pilani in 1986', status: 'CONSISTENT', against: 'Letter "In 1986, I arrived at BITS Pilani"; FS-FT-10 "1986". (Historical V1-L avatark-web letter says 1988: superseded text, recorded in the CI12 comparison.)' },
+  { id: 'K-1', text: 'BITS Pilani in 1986', status: 'CONSISTENT', against: 'Letter "In 1986, I arrived at BITS Pilani"; FS-FT-10 "1986". The historical V1-L letter states no arrival year; its "1988" dates the Setpoint editing (CR13 E-02 corrects CI12 I-5).' },
   { id: 'K-2', text: 'dual degrees in Instrumentation Engineering and Biology', status: 'PENDING_VERIFICATION', against: 'Letter/FS-FT-11 say only "to study engineering". Owner decision 3 records the dual degree; "exact degree nomenclature pending".' },
   { id: 'K-3', text: 'and founded SETPOINT', status: 'CONFLICT', against: 'Letter "had the privilege of working on the student magazine Setpoint"; FS-FT-11 "works on the student magazine Setpoint"; V1-L "edited a campus magazine called Setpoint". Also capitalisation SETPOINT vs Setpoint.' },
   { id: 'K-4', text: 'Early research in neural networks and speech recognition', status: 'UNSUPPORTED', against: 'No approved Face source mentions neural networks or speech recognition.' },

@@ -1,0 +1,141 @@
+{
+ "schema": "avk-face-living-spiral-versions/1.0.0",
+ "status": "RESTRICTED_RECONCILIATION_CANDIDATE",
+ "publicationAuthorized": false,
+ "decisionStanding": "NO_SIGNED_DECISION",
+ "generator": "AVK-FACE-CANON-RECONCILIATION-01/tools/build-registers.mjs",
+ "recoveredProvenance": {
+  "files": 202,
+  "blobMismatches": 0
+ },
+ "rule": "Both versions preserved under distinct identities. Neither supersedes the other (OD-CI-04 open). The served version is the V1-I five-stage model and stays unchanged.",
+ "versions": [
+  {
+   "id": "avk:canon:living-spiral:v1-l:10",
+   "label": "Living Spiral v1 — The Universal Architecture of Adaptive Becoming",
+   "stageCount": 10,
+   "stages": [
+    "Possibility",
+    "Potential",
+    "Experience",
+    "Meaning",
+    "Awareness",
+    "Relationship",
+    "Responsibility",
+    "Creation",
+    "Direction",
+    "New Possibility"
+   ],
+   "source": {
+    "set": "S2-avatark-web-4ecc50e",
+    "path": "content/foundation/living-spiral.md",
+    "sha256": "5f9809263bddd5bbf6efce61ab83f48c553e15fa9ec1d7228189223478a02e7a",
+    "bytes": 3429,
+    "gitBlob": "e1864b401079b4f5202051fb4de7c3414d8d4e30"
+   },
+   "sections": [
+    "The Universal Architecture of Adaptive Becoming",
+    "Why a Spiral?",
+    "Travelers",
+    "Civilizations",
+    "Applications",
+    "Closing Statement"
+   ],
+   "homepageGloss": {
+    "source": {
+     "set": "S2-avatark-web-4ecc50e",
+     "path": "app/page.tsx",
+     "sha256": "cbeb8f29033af71d603a733d7f9ac053d50648395429c7b9ef5ab372726edbb5",
+     "bytes": 12201,
+     "gitBlob": "dc84165554639af03c53e3a1879665c7002ef92d"
+    },
+    "entries": [
+     [
+      "Possibility",
+      "The starting state. Unrealised."
+     ],
+     [
+      "Potential",
+      "What becomes visible when attention arrives."
+     ],
+     [
+      "Experience",
+      "Engagement with what is real."
+     ],
+     [
+      "Meaning",
+      "What experience becomes when it is held."
+     ],
+     [
+      "Awareness",
+      "The capacity to see clearly. Adhi Yogi."
+     ],
+     [
+      "Relationship",
+      "Connection with others. Krishna."
+     ],
+     [
+      "Responsibility",
+      "Carrying what belongs to you. Rama."
+     ],
+     [
+      "Creation",
+      "Building for others. Prometheus."
+     ],
+     [
+      "Direction",
+      "Knowing where to go next."
+     ],
+     [
+      "New Possibility",
+      "The cycle opens again, wider."
+     ]
+    ]
+   },
+   "served": false,
+   "era": "V1-L avatark.ai"
+  },
+  {
+   "id": "avk:canon:living-spiral:v1-i:5",
+   "label": "The Living Spiral",
+   "stageCount": 5,
+   "stages": [
+    "Discover",
+    "Practice",
+    "Reflect",
+    "Adapt",
+    "Contribute"
+   ],
+   "source": {
+    "set": "S3-avatark-platform-web-V1I-8d61a85",
+    "path": "content/foundation/living-spiral.md",
+    "sha256": "6456cba9a2db357b8bc72b99b6a12d19021af6523827e704172f1c6b3f88ba79",
+    "bytes": 224,
+    "gitBlob": "de6c6aea75170df4a3eec365f22b6d37254bd9fa"
+   },
+   "diagram": {
+    "set": "S3-avatark-platform-web-V1I-8d61a85",
+    "path": "components/foundation/sections/LivingSpiral.tsx",
+    "sha256": "372b5b77fe029e6b90c0dace6284f15d3d238445f8ec6c7a551cbb3a9243fbf2",
+    "bytes": 5913,
+    "gitBlob": "3be80322702008ca188e80d66e00150088855f62"
+   },
+   "served": true,
+   "servedPin": "lib/face/canon/canonPreservation.test.ts CP-1",
+   "era": "V1-I institutional (served)"
+  }
+ ],
+ "artwork": {
+  "status": "NONE_EXISTS",
+  "searched": [
+   "S1",
+   "S2",
+   "S3",
+   "S4"
+  ]
+ },
+ "intakeTranscription": {
+  "text": "Discover, Practice, Reflect, Adapt, Contribute (historical screenshot transcription)",
+  "matches": "avk:canon:living-spiral:v1-i:5"
+ }
+}

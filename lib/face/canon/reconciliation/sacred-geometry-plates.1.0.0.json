@@ -1,0 +1,394 @@
+{
+ "schema": "avk-face-sacred-geometry-plates/1.0.0",
+ "status": "RESTRICTED_RECONCILIATION_CANDIDATE",
+ "publicationAuthorized": false,
+ "decisionStanding": "NO_SIGNED_DECISION",
+ "generator": "AVK-FACE-CANON-RECONCILIATION-01/tools/build-registers.mjs",
+ "recoveredProvenance": {
+  "files": 202,
+  "blobMismatches": 0
+ },
+ "collection": "ARTWORK_SEQUENCE",
+ "orderSource": {
+  "set": "S1-avatark-canon-site-4d00d50",
+  "path": "apps/canon-site/lib/plates.ts",
+  "sha256": "8a9fcfe4066fc31826f2c7d27affc32c73c9a1775d761428c7b8b2b55ff829a9",
+  "bytes": 1641,
+  "gitBlob": "80a7fad77ecee3fd89cafa098c9767732450771d"
+ },
+ "evaluation": "CANDIDATE principal Sacred Geometry collection (Central Command direction 3); ruling OD-CI-02 open",
+ "plates": [
+  {
+   "order": 1,
+   "numeral": "I",
+   "slug": "plate-i-orientation",
+   "title": "Orientation",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-i-orientation.webp",
+    "sha256": "d1bbd6d178807b7e946d36a629a9409e26f714fb740c58f56eda0bd1e52f6af9",
+    "bytes": 2386577,
+    "gitBlob": "ef408b947677c6f0e1d190f55f953d72c7b29a5d"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-i-orientation.md",
+    "sha256": "c636cd4b5d56a98db9026e923293e609346600cd9f0d532a945723872858131f",
+    "bytes": 1205,
+    "gitBlob": "fb9fda082a5425a74d8f2cf7c205993b6164a9e3"
+   },
+   "readerTitle": "Plate I — Orientation",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "orientation",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-i-orientation.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 2,
+   "numeral": "II",
+   "slug": "plate-ii-symmetry",
+   "title": "Symmetry",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-ii-symmetry.webp",
+    "sha256": "f8b46e4ac0b26662a0c016347da9f0b8cd0139be0904fa2df2ef3568444df57d",
+    "bytes": 2489754,
+    "gitBlob": "143668d4aee866f27909dbdf687d69ca0fae114a"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-ii-symmetry.md",
+    "sha256": "1a5692d9042515db4a221fcf2e865427038aa2dfd14c36198543c1e8c7a1f17f",
+    "bytes": 1146,
+    "gitBlob": "519f189584f2aff952ad1594abfae4bc91b44327"
+   },
+   "readerTitle": "Plate II — Symmetry",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "symmetry",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-ii-symmetry.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 3,
+   "numeral": "III",
+   "slug": "plate-iii-repetition",
+   "title": "Repetition",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-iii-repetition.webp",
+    "sha256": "0a2d9050380be4cd4e5c1687821d091b7b18b6ac49fcc8a7e5a6cc937461ae6b",
+    "bytes": 2504674,
+    "gitBlob": "2557ae2e8dfb7343dc2500760ef0ee985742f116"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-iii-repetition.md",
+    "sha256": "5c88eee9047c3c312f4add50b65eab3efff44ee789482a6401e7a9ca8b7fadc2",
+    "bytes": 1152,
+    "gitBlob": "ded84c071521c385c0ee254ae94b2c7033cebbd3"
+   },
+   "readerTitle": "Plate III — Repetition",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "repetition",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-iii-repetition.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 4,
+   "numeral": "IV",
+   "slug": "plate-iv-verticality",
+   "title": "Verticality",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-iv-verticality.webp",
+    "sha256": "752a0b7acdfd9daa8e85022cb05492c32bbf4bf34c8390e334d0ba866c33fe24",
+    "bytes": 2049148,
+    "gitBlob": "cc70bbcd56f6b45bd969154dd556376d548e8357"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-iv-verticality.md",
+    "sha256": "399195057a825630e0bbb8201259b69524ad31192c7b514055f4608f4cb49089",
+    "bytes": 1185,
+    "gitBlob": "643f029cece7c0f006a478be329b4d84631821a9"
+   },
+   "readerTitle": "Plate IV — Verticality",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "verticality",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-iv-verticality.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 5,
+   "numeral": "V",
+   "slug": "plate-v-threshold",
+   "title": "Threshold",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-v-threshold.webp",
+    "sha256": "248b2644341ca81cad4547eaec9d3a9ad0fd7b92c5e5750f87b1b011b899129e",
+    "bytes": 2145758,
+    "gitBlob": "831403dbda37ecedb3645cc748bcf123e4d90565"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-v-threshold.md",
+    "sha256": "4c782ffaeaa61d9f9749b094c1f9f77078bb1d87b941a34e7ace4c72a082bf1c",
+    "bytes": 1086,
+    "gitBlob": "648c51f852790e8eddb67180fcf2426d7ed26569"
+   },
+   "readerTitle": "Plate V — Threshold",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "threshold",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-v-threshold.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 6,
+   "numeral": "VI",
+   "slug": "plate-vi-precision",
+   "title": "Precision",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-vi-precision.webp",
+    "sha256": "2097a449f288091951d540b91638a2a7ebadb869b08d43544e2c444d0d01c6a3",
+    "bytes": 3741470,
+    "gitBlob": "facab8bacdfe99d8f183fbf0ed03351694f4db3d"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-vi-precision.md",
+    "sha256": "65bad41b6e8f16068a1840d4480871c0bd83d5aee6bbcbc16e2242441f55aa3c",
+    "bytes": 1085,
+    "gitBlob": "e572695d6ef961090f94eb7d2dd1734e6acc3fe4"
+   },
+   "readerTitle": "Plate VI — Precision",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "precision",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-vi-precision.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 7,
+   "numeral": "VII",
+   "slug": "plate-vii-circumambulation",
+   "title": "Circumambulation",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-vii-circumambulation.webp",
+    "sha256": "e5ec65ff93e37eae586e55a3c822dec57fd9f06e9e1daafe8ea57ca476d62ea7",
+    "bytes": 2165932,
+    "gitBlob": "21c858c4fb77421aa4482bcf62f3e11d6f7959ec"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-vii-circumambulation.md",
+    "sha256": "796bccdd7bb38f03138efc9e230635df7ad1590b630392ddde8c9481426f54ef",
+    "bytes": 1113,
+    "gitBlob": "de359254c6d6f5c1e43034e40de8c7822e87e0b3"
+   },
+   "readerTitle": "Plate VII — Circumambulation",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "circumambulation",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-vii-circumambulation.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 8,
+   "numeral": "VIII",
+   "slug": "plate-viii-material-logic",
+   "title": "Material Logic",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-viii-material-logic.webp",
+    "sha256": "eb1da07acd63e9de4548d28ad4448e583ece223acddbff6fcd011541faeb20e2",
+    "bytes": 3000712,
+    "gitBlob": "a67941b8d7a43fe5d0afc9174cc9b1ea3a1de707"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-viii-material-logic.md",
+    "sha256": "b5c0062bc72b300dc8c65580983522fb50ba6add495942ee331dbde7dfff05a6",
+    "bytes": 1089,
+    "gitBlob": "7e99730d447007317ba2886e3bb45962d1a57356"
+   },
+   "readerTitle": "Plate VIII — Material Logic",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "material-logic",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-viii-material-logic.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 9,
+   "numeral": "IX",
+   "slug": "plate-ix-fractals",
+   "title": "Fractals",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-ix-fractals.webp",
+    "sha256": "9f98a5d8d081a6f938e30326d481b7dfe936937672c234ae61a22b056d27b49a",
+    "bytes": 2320180,
+    "gitBlob": "d5184cfe0800745bed4b4f67e3f33c824b62e95e"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-ix-fractals.md",
+    "sha256": "60026176f0014c14577d7dacb9a67b757e8766cb86944df1c7b04d5d96faec69",
+    "bytes": 1116,
+    "gitBlob": "99c19683a7a1d06c1d0a9dfee5081773b39a6d90"
+   },
+   "readerTitle": "Plate IX — Fractals",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "fractals",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-ix-fractals.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 10,
+   "numeral": "X",
+   "slug": "plate-x-time",
+   "title": "Time",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-x-time.webp",
+    "sha256": "82f22a911d3ced319aa712ae0ce09070afc4fc189b409c78c389435ce85b9f3c",
+    "bytes": 3842332,
+    "gitBlob": "da242e92cd38839f0f9b67633ff5767daf93c804"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-x-time.md",
+    "sha256": "85f6a467e5b00a760c79d7af4247dae8f085e0e7215f274b5c7c88fbe08d9ef5",
+    "bytes": 1103,
+    "gitBlob": "817a16677c1d6be506611aa582f7e64c65245315"
+   },
+   "readerTitle": "Plate X — Time",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "time",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-x-time.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 11,
+   "numeral": "XI",
+   "slug": "plate-xi-erosion",
+   "title": "Erosion",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-xi-erosion.webp",
+    "sha256": "3e0edb0e8940d6b416b843d7df257e117dc165ef4479bef7bd669e329fa7c6df",
+    "bytes": 3513398,
+    "gitBlob": "fa2bf34165cb7f854644f415f5268ff27386ee38"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-xi-erosion.md",
+    "sha256": "e9619f93ff7fd403d3965cc63789f0b7d7bdc9b0b2cae052771a60a4ff767f3a",
+    "bytes": 1113,
+    "gitBlob": "b1821d110d5fe05f703f6878132cb3ac33f2ded3"
+   },
+   "readerTitle": "Plate XI — Erosion",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "erosion",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-xi-erosion.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  },
+  {
+   "order": 12,
+   "numeral": "XII",
+   "slug": "plate-xii-synthesis",
+   "title": "Synthesis",
+   "artwork": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/public/canon/plates/plate-xii-synthesis.webp",
+    "sha256": "f38136ba4be97552767a4c24a4fb957e9b0a2effaafabf48de5d573894b78add",
+    "bytes": 2613134,
+    "gitBlob": "2df5858101706b2c0d88d6e263e4de8abd08dcb3"
+   },
+   "reader": {
+    "set": "S1-avatark-canon-site-4d00d50",
+    "path": "apps/canon-site/content/architect/plate-xii-synthesis.md",
+    "sha256": "b5531b4e44ffbc12502ae9e39c41439010ab60caaad56d03be769b68f27918a1",
+    "bytes": 1146,
+    "gitBlob": "626b0967b80209859a917e8d5b7908e95e744cfc"
+   },
+   "readerTitle": "Plate XII — Synthesis",
+   "readerSections": [
+    "Structural intent",
+    "What must be observable",
+    "Common failure modes",
+    "UI / system translation (non-symbolic)"
+   ],
+   "readerTitleMatches": true,
+   "servedPortSlug": "synthesis",
+   "hostedUrl": "https://canon.avatark.ai/canon/plates/plate-xii-synthesis.webp",
+   "reconciliation": "MATCHED_BY_SLUG"
+  }
+ ]
+}

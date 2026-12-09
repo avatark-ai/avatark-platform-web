@@ -1,0 +1,1676 @@
+{
+ "schema": "avk-face-canon-source-lineage/1.0.0",
+ "status": "RESTRICTED_RECONCILIATION_CANDIDATE",
+ "publicationAuthorized": false,
+ "decisionStanding": "NO_SIGNED_DECISION",
+ "generator": "AVK-FACE-CANON-RECONCILIATION-01/tools/build-registers.mjs",
+ "recoveredProvenance": {
+  "files": 202,
+  "blobMismatches": 0
+ },
+ "authorityCandidate": {
+  "set": "S1-avatark-canon-site-4d00d50",
+  "repository": "github.com/avatark-ai/avatark-canon-site",
+  "visibility": "private",
+  "commit": "4d00d50eb41511abbbd2367d12087d1babe885e4",
+  "basis": [
+   "serves canon.avatark.ai: all 12 hosted plate files byte-identical to this commit (public GET 2026-12-08, CI evidence G5-hotlink-vs-repo.tsv)",
+   "only source containing Sacred Geometry, Operators, Dynamics and Alignment"
+  ],
+  "standing": "EVIDENCED_CANDIDATE_NOT_SIGNED (OD-CI-01 open)"
+ },
+ "sources": [
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "repository": "github.com/avatark-ai/avatark-canon-site",
+   "commit": "4d00d50eb41511abbbd2367d12087d1babe885e4",
+   "role": "CANON_AUTHORITY_CANDIDATE",
+   "era": "canon.avatark.ai (last push 2026-02-21)"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "repository": "github.com/avatark-ai/avatark-web",
+   "commit": "4ecc50ebfdfe3432869870c7cd39cc473846701e",
+   "role": "HISTORICAL_PUBLIC_FACE_V1L",
+   "era": "avatark.ai V1-L (2026-06..07)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "repository": "github.com/avatark-ai/avatark-platform-web",
+   "commit": "8d61a85a6dcef161c0e29329cf452bee0af41253",
+   "role": "INSTITUTIONAL_PORT_V1I_SERVED",
+   "era": "V1-I release candidate; identical on these paths to c6806df and ebcca73"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "repository": "local studiok-canon (no remote)",
+   "commit": "c6bc297235d5cc04dd40596603f1982a57f4eb09",
+   "role": "NOT_AUTHORITY_LIVING_VRINDAVAN_CANON",
+   "era": "Living Vrindavan STK-CAN-001..006; Sacred Geometry/Operators folders are TODO stubs"
+  }
+ ],
+ "intakePackage": {
+  "name": "AVK-FACE-INSTITUTIONAL-EDITORIAL-V32-v0.2.0.zip",
+  "sha256": "a012b0957bc9b35506ccede8b4de4345b5e1d087492f580c5408d91c7c328c73",
+  "standing": "PARTIAL_EDITORIAL_INTAKE; synthesis not verbatim; unsigned decisions",
+  "namesAuthority": "studiok-canon (name collision: see CI05)"
+ },
+ "files": [
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": ".gitignore",
+   "sha256": "7e47ee27ef6d69e73377e46f9e0271a24d76ce800b0ae63a46f10f86049ea591",
+   "bytes": 34,
+   "gitBlob": "decf58db2820342d5efa5e9aa318cb65f1a636a9",
+   "lastCommit": "ceb7503fc818cb373cf8e1a269c8b983316d3b16 2026-01-08 chore: ignore local env and vercel metadata"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "README.md",
+   "sha256": "ae0190336ff561f49d7c11cd22031bb5c4faf8336564486dfee267ab6296f98d",
+   "bytes": 43,
+   "gitBlob": "ad7e6ac179d38a9cf1df234a8069212bc011043d",
+   "lastCommit": "312e0aa07643cfb7651732882ffe069a15fcd30d 2026-01-03 Initial commit"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/.gitignore",
+   "sha256": "87b6fd628430b064d620b2296f829feec3c3a8463f7fad859f4f5237f37dc3bf",
+   "bytes": 597,
+   "gitBlob": "7944cb8eae54f514117589f93c114e97b73e4e54",
+   "lastCommit": "cf3cafbe4f6d5b2d8127c15b2d0e78624932bff5 2026-01-08 feat: add /canon/plates + sacred-geometry + temples index (12-tile grids)"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/README.md",
+   "sha256": "60b55ff7df79af72590f9524208e46642bc32bdc175cdad41349681c0e2f958f",
+   "bytes": 1450,
+   "gitBlob": "e215bc4ccf138bbc38ad58ad57e92135484b3c0f",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/architect/ArchitectIndexClient.tsx",
+   "sha256": "57a0a6725fa9e48c28beb5f2500b8bdeda0c4943f6a285bfda2996df3b4e0ba5",
+   "bytes": 2343,
+   "gitBlob": "1726672d0676a805478ef6a66fe567e0bf0edbcb",
+   "lastCommit": "8485be8b3b9483d712e7c85d017a009106c0016b 2026-01-08 fix: client-safe plate index data for architect grid"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/architect/[...slug]/page.tsx",
+   "sha256": "bd51a0c9c23f9fa627326d7e0276dedeecc51245435c24c043f5d701d6647bb5",
+   "bytes": 1900,
+   "gitBlob": "1d49bb11886ecaacd60f1b8a25a320b4f2af9d51",
+   "lastCommit": "1bf9b2c7afb272ddc5283eecb59853a1a7bdb626 2026-01-06 Fix canon/architect routing and restore grid index pages"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/architect/layout.tsx",
+   "sha256": "998b451bf888612a2b7e3c5aa4a6490a4e4c96f6cbd71d05d773cb4b90f47705",
+   "bytes": 597,
+   "gitBlob": "d52f4bbaf6fd460f0e623ba64fb0b5b0e732ed1e",
+   "lastCommit": "4b75306d84b8fd6fc7fe670187c8b574c5258d40 2026-01-08 feat: add architect left sidebar nav tree"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/architect/page.tsx",
+   "sha256": "bf378a98e1f54f362c8691cbb5997b52069a874e6c7f31f143d01a960474cf02",
+   "bytes": 603,
+   "gitBlob": "8a46773a915ad74c7c4eb559d87f82625514909d",
+   "lastCommit": "3ad97e2a3bf34b354aea7c41dae94492a528a57f 2026-02-13 Update page.tsx"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/[...slug]/page.tsx",
+   "sha256": "ff781cc4969b38d41dd4f5c864355958e76e432ece924dc97a4b30053fe8f755",
+   "bytes": 2029,
+   "gitBlob": "54cba5dc20957f6914873aeee7d33c92a51636ad",
+   "lastCommit": "c1e1ac7d172f218aca6811af6eeecc11a5a22b0b 2026-02-18 Canon: semantic remembrance routing layer"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/_components/CanonShell.tsx",
+   "sha256": "66cc0931cc28ac4df991361ec5629bf8fe5b7553f89ae07289d9e8f283a68181",
+   "bytes": 925,
+   "gitBlob": "8359fe4d97a23e86272a02cb407efdca9f919e4b",
+   "lastCommit": "18a984bc043e2d6d1dd81fa3404bfb18dc438e1b 2026-02-17 Canon: mobile order + gold title + footer; fix plates copy"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/_components/CanonSidebar.tsx",
+   "sha256": "9c3466632d51f1c059aa8201f1502ec7c5ac5b90fa9cf63cc2e91bbe73d14382",
+   "bytes": 7166,
+   "gitBlob": "cffe9eae98786d3858dfa6ca356d6c16b6cb1e5b",
+   "lastCommit": "4eda99ce3f5dd2694b1f37de954d423c0770470f 2026-02-21 Canon: sidebar add Book 04 + split Plates section"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/_components/EditionToggle.tsx",
+   "sha256": "0815170a682d798f2628deb880cda255624e78c1c7e43a25555f58fb37495282",
+   "bytes": 1421,
+   "gitBlob": "d798d59d12ec6709b0d21954e63772d5593a219e",
+   "lastCommit": "9d15112bab7cb30a3ce880f896b9d2abbfd3baf8 2026-02-17 Fix: wrap EditionToggle in Suspense for /canon prerender"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/alignment/arena/page.tsx",
+   "sha256": "3b55981957421e494ecda78eb91f3b9116219cbf3ffd9aba1b3e1707a7358a2a",
+   "bytes": 3154,
+   "gitBlob": "1595598d01e84d1b1cb0d8ea4689387094bcb524",
+   "lastCommit": "f81f14cb2f5a518650353acb3095eec29c15978a 2026-02-20 Add Arena alignment page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/alignment/page.tsx",
+   "sha256": "1f3831cea39d06450e0e0782662c6f0e7a25512a9cb912e9fcf516662ccf03c3",
+   "bytes": 4981,
+   "gitBlob": "fc131d8c73122eb4b9915470724a168ba5ebd965",
+   "lastCommit": "3eecb780094e79e2a42e67474794eee6d58198ed 2026-02-20 Alignment page stabilized"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/alignment/setpoint/page.tsx",
+   "sha256": "e6cb2f41493c0c914b27fc64b4398320506cf6a7b9c6b82cacfaecf2ff5047b4",
+   "bytes": 5517,
+   "gitBlob": "486abc9a6b4e8444ca95555e3f779579bd7d95c3",
+   "lastCommit": "6bb37eba52a3a928180817d176aac8c2a6c4e1e1 2026-02-18 Canon: Block D regulation hint in SETPOINT field"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/applications/page.tsx",
+   "sha256": "1192c518b85933af718956acd081d1f7a08301f058944d0f16f610163516c270",
+   "bytes": 4774,
+   "gitBlob": "86d0633242bb75f4ef94d3a6aa0c6e4bb0ff842e",
+   "lastCommit": "756a0f4776604f640615749e66ef68f30be1a7f7 2026-02-20 Applications page stabilized"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/canon.css",
+   "sha256": "51ec6f5a1c436aef3ba8367a682b0264b41d9652732e5ea4b980b5cca5be3ba7",
+   "bytes": 13871,
+   "gitBlob": "f1eb649a916044a72223c1b0521cd30c103c34cb",
+   "lastCommit": "7ef830b324519c3cecc36cc356b7faa3b5a93aa3 2026-02-18 Canon: Plates index Canon styling refinement"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/dynamics/page.tsx",
+   "sha256": "2054cc3d631107079561295b673ff5fe82915405bfb3d814d31714060ea76f4d",
+   "bytes": 4632,
+   "gitBlob": "51d816596557fee5113a66f32040274166182914",
+   "lastCommit": "b59b24613d0b68286ae8d1a329fa3710fbcd1dc2 2026-02-20 Dynamics page stabilized"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/framework/constraints/page.tsx",
+   "sha256": "e9e199f83782af2ba10a89a3de6f1054ea157b39db45c951e907855ff53b03ba",
+   "bytes": 400,
+   "gitBlob": "dfee13827a49a40c0c21ea06a0b0b41fb1b1ad0a",
+   "lastCommit": "7642a082b9a6dda1e33220ac3c609f3afc2a36c0 2026-02-21 Canon: add book tags + Moments book filter + Prometheus book page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/framework/grammar/page.tsx",
+   "sha256": "81115f62998dd88b2e942df759becad71f7eb7e4817dc9c9b9c35efed3d1ba9d",
+   "bytes": 411,
+   "gitBlob": "7e006cff9eaf846539ada99a3213ae5322e181ab",
+   "lastCommit": "7642a082b9a6dda1e33220ac3c609f3afc2a36c0 2026-02-21 Canon: add book tags + Moments book filter + Prometheus book page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/framework/observation/page.tsx",
+   "sha256": "219b1758b4b78967a6445d2d0d0c23407df51b5fe98d519f3d90d3a120afb2a9",
+   "bytes": 417,
+   "gitBlob": "75d1e58009a6ae9f8cc0490a52090072643fa826",
+   "lastCommit": "7642a082b9a6dda1e33220ac3c609f3afc2a36c0 2026-02-21 Canon: add book tags + Moments book filter + Prometheus book page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/framework/page.tsx",
+   "sha256": "b70541ccd7bbb737aefd95c6c29414a54ce16e550e609424aabde8ddfd18e238",
+   "bytes": 405,
+   "gitBlob": "f4a183df6fff7f54a06be224c199b3d9248371ab",
+   "lastCommit": "7642a082b9a6dda1e33220ac3c609f3afc2a36c0 2026-02-21 Canon: add book tags + Moments book filter + Prometheus book page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/framework/semantics/page.tsx",
+   "sha256": "85f4a4cd968c4833b39531fe5195b02093f9d40f6dc4ef8568efbd15523bafa6",
+   "bytes": 439,
+   "gitBlob": "d79feb5b573f40823feac0bb92f5d32325b20e25",
+   "lastCommit": "7642a082b9a6dda1e33220ac3c609f3afc2a36c0 2026-02-21 Canon: add book tags + Moments book filter + Prometheus book page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/layout.tsx",
+   "sha256": "6546217dd8b930848ae3e587779a2e9f323fd3254915161f96e8bc0111518b0d",
+   "bytes": 267,
+   "gitBlob": "2d0b011630582e105c3aa17f566db586c6d736a0",
+   "lastCommit": "9d15112bab7cb30a3ce880f896b9d2abbfd3baf8 2026-02-17 Fix: wrap EditionToggle in Suspense for /canon prerender"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/notes/page.tsx",
+   "sha256": "40124db9f4453f47f1dc58d6f60a20fe8e433554b838eff508a2352bf392b151",
+   "bytes": 3929,
+   "gitBlob": "6f3673d29824cfc3da5946aa8b83d519c3aa56e3",
+   "lastCommit": "4de180509a88f9a9f143cb7781832086bf46293e 2026-02-20 Notes page stabilized"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/operators/page.tsx",
+   "sha256": "0e1a68e4a0dbf82ca46f1c33fa71462d1e060eecdea835e69cbae9e084b8110d",
+   "bytes": 2770,
+   "gitBlob": "4de591f4b87209475039da1305d17cf00dff7322",
+   "lastCommit": "ab7d31d227d045d4797a066fe3c27172350dd769 2026-02-20 Operators page stabilized"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/origin/book-04-prometheus/page.tsx",
+   "sha256": "9c22f48681ffec33ee690adc487a6161fab3aef3dd5c3b59837150b6c6220f83",
+   "bytes": 2974,
+   "gitBlob": "6c0ff5c044fefcf2a9a1989aa1eb0de21abbf5c0",
+   "lastCommit": "7642a082b9a6dda1e33220ac3c609f3afc2a36c0 2026-02-21 Canon: add book tags + Moments book filter + Prometheus book page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/page.tsx",
+   "sha256": "e89f9a85c2d6f5d8b95286394fa35ca52211c3e90159613b3f4bd3691cbea530",
+   "bytes": 3748,
+   "gitBlob": "f61c7f2d570dd677989bcdf25042579cf375c2be",
+   "lastCommit": "52b04a1e977b48614f914682a087e3c892965603 2026-02-20 Canon page stabilized"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/plates/page.tsx",
+   "sha256": "83acd5b96ebb8649f998abf3a1fc7b9e3549994c69c9a99e2893a8ee6fa5639c",
+   "bytes": 2871,
+   "gitBlob": "6476151d576c65ce03cdaa678ae65a60391c91f7",
+   "lastCommit": "7ef830b324519c3cecc36cc356b7faa3b5a93aa3 2026-02-18 Canon: Plates index Canon styling refinement"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/page.tsx",
+   "sha256": "90d7195bdd73f9da7a8615096fd412d7f5f8eb3ae70517396fb7a44be27ad021",
+   "bytes": 1829,
+   "gitBlob": "993d99a97bc1e7dce58915ce61c423cfc6b0f863",
+   "lastCommit": "1915704f535c5145b09ccdf2deebe4ecd8218888 2026-02-17 Canon: fix reader route + sacred-geometry rows + remove duplicate Open"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/plates/[slug]/page.tsx",
+   "sha256": "d546dadaf53d744096deeaf8ec763fbabb7edf2abb9084da9bf7630d33b48245",
+   "bytes": 14035,
+   "gitBlob": "4b1c034ce65f6fe70f92d00feaeae54d39e36c0c",
+   "lastCommit": "9c64edd450a34ec79a67e577456c8b7c31560252 2026-02-17 Canon plates: add Block B axiom/invariants + plate routing + styling"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/plates/page.tsx",
+   "sha256": "b0f5bb336b24ca787f29f16c6f38fa02ca574ebb1cf154d08907faa188300728",
+   "bytes": 2431,
+   "gitBlob": "37d21a96cc7e0c66611b2b591fbe8caaad6f9996",
+   "lastCommit": "e0556ab0752e316c152305e8080cb44728f3db74 2026-02-17 Canon: style sacred-geometry plates grid with canon shell + guard slugs"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/plates/platesIndex.ts",
+   "sha256": "2ad4f3eedfff376e79d5e997a755648f0d3f44fb112f316f8a9707feaaa2c620",
+   "bytes": 2492,
+   "gitBlob": "69d4821762661d5fce2ea5b26e457a2075920010",
+   "lastCommit": "29da5f858af966b377771f4b95e3af3b6629f60f 2026-02-18 Canon: plate links type + include axiom in subPlates"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/plates/sacred-geometry/temples/page.tsx",
+   "sha256": "e82f19e10a06f5500c52eff6c420c7fb098d2a6a5095f597b85323f4246a9621",
+   "bytes": 1746,
+   "gitBlob": "21c04913f27e35ae889df0fa57c8ab6628363f44",
+   "lastCommit": "cf3cafbe4f6d5b2d8127c15b2d0e78624932bff5 2026-01-08 feat: add /canon/plates + sacred-geometry + temples index (12-tile grids)"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/remembrance/moments/MomentsClient.tsx",
+   "sha256": "503f680fa77c997c314f3b4b0dd470d0cbdc13692e13e89faa9f02194e824ce5",
+   "bytes": 19169,
+   "gitBlob": "c5dc382afd545aef69cee0815427801bb32fa3f2",
+   "lastCommit": "4d00d50eb41511abbbd2367d12087d1babe885e4 2026-02-21 Moments: operator signature readout as percent integers"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/remembrance/moments/[id]/page.tsx",
+   "sha256": "c12e9bd2649fc86b45da06a49e7549c10f852ba49a732068356e9a2c559fa089",
+   "bytes": 7855,
+   "gitBlob": "5f3fec3852c76b3450a664a287084bb855813a83",
+   "lastCommit": "7642a082b9a6dda1e33220ac3c609f3afc2a36c0 2026-02-21 Canon: add book tags + Moments book filter + Prometheus book page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/remembrance/moments/momentsRegistry.ts",
+   "sha256": "118cdaf10583dc1fca01e28b498f729f79920c41c57f89488673b6cc7ef6514a",
+   "bytes": 2572,
+   "gitBlob": "b4f2f87704e11d4a4b6efe312dc6ab731fa4208d",
+   "lastCommit": "7642a082b9a6dda1e33220ac3c609f3afc2a36c0 2026-02-21 Canon: add book tags + Moments book filter + Prometheus book page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/remembrance/moments/page.tsx",
+   "sha256": "e05d4b682cd2c2c9c30bbfb048621156b89ac68f3181b75f188c8a3088dbcf72",
+   "bytes": 8116,
+   "gitBlob": "e438785f2d27ae5d9914633f265c53e1a0da0b89",
+   "lastCommit": "e3e3eecfcf93a615f659d9099963776ee856bd05 2026-02-21 Moments: add Operator Legend anchor section"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/remembrance/plates/page.tsx",
+   "sha256": "c9b9fc5d347f00b265c2bb234c484a300765071c7d3bd100814acf3f8485fe54",
+   "bytes": 1762,
+   "gitBlob": "7c1407141c6928b194299716aaa756401d2edcf1",
+   "lastCommit": "c1e1ac7d172f218aca6811af6eeecc11a5a22b0b 2026-02-18 Canon: semantic remembrance routing layer"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/canon/systems/page.tsx",
+   "sha256": "b91eede7d6ac60f58a6749da19047b86ff57b1eb03e2bb194de8eda5ad572edc",
+   "bytes": 3663,
+   "gitBlob": "d13b24cdce2df3e71301ffb8da6f809e62ea62ab",
+   "lastCommit": "3d9d849f4d265f2e8c3fed615f753bf97e0f592f 2026-02-20 Systems page stabilized"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/edition.css",
+   "sha256": "29ff1639625540565a9f2e25a42b1ea7bb93ee48ef8e84dfc466db6f0046fa3a",
+   "bytes": 1028,
+   "gitBlob": "5c28aba6eb1fc9fc5717785627999d8b6c500b27",
+   "lastCommit": "1bf9b2c7afb272ddc5283eecb59853a1a7bdb626 2026-01-06 Fix canon/architect routing and restore grid index pages"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/favicon.ico",
+   "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+   "bytes": 25931,
+   "gitBlob": "718d6fea4835ec2d246af9800eddb7ffb276240c",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/globals.css",
+   "sha256": "6b3b152915dc83a908e7e80288a30c5c4236cd7b8db45016aae9fc51154ac004",
+   "bytes": 1129,
+   "gitBlob": "ef134b324e9084d7b457d1296afd24885f0b8ed8",
+   "lastCommit": "23fa6be8d0d4a6b8e8c2bd6c273c8117854453c4 2026-02-14 Strengthen Canon gold visual hierarchy"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/layout.tsx",
+   "sha256": "e73528d537ac71c5ce2708ff48e654db9a5798d51b0fa97d826efd12841f1b9b",
+   "bytes": 390,
+   "gitBlob": "021bbc0e10305b21b8e6e7db188674bca2e18dfa",
+   "lastCommit": "99a9f851f26014efa62d2bfbcf40ca3e994ea13c 2026-02-13 Update layout.tsx"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/page.tsx",
+   "sha256": "108cd84839dff799e0b56d22fddc3dd1e41e6e5bf64117cabb75b3d1ae1ab8da",
+   "bytes": 103,
+   "gitBlob": "d08c193a6e4e85a95f51dfa7f462fe92c46d3f6a",
+   "lastCommit": "72dae936e550332f55848444dd36b55c2c890bcf 2026-02-13 Update page.tsx"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/app/reader/page.tsx",
+   "sha256": "27f56f178ae62439e41689954bc986e15ea449d70df4580d636933c78d434279",
+   "bytes": 463,
+   "gitBlob": "01d0997148431661e4d80b63370018a9f1715ee7",
+   "lastCommit": "1915704f535c5145b09ccdf2deebe4ecd8218888 2026-02-17 Canon: fix reader route + sacred-geometry rows + remove duplicate Open"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/components/ArchitectMarkdown.tsx",
+   "sha256": "c7b889cd0f1a6b7f17312c3001c916fdd34be304ed4b0ad95f507236dcb829ba",
+   "bytes": 1287,
+   "gitBlob": "3cec4691cf7272fba059748d7dcd5a1b8355527d",
+   "lastCommit": "1bf9b2c7afb272ddc5283eecb59853a1a7bdb626 2026-01-06 Fix canon/architect routing and restore grid index pages"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/components/PlateRenderer.tsx",
+   "sha256": "4d97ab457343770be19ab7677765217832776db0086a86b12ac58686b16d6c61",
+   "bytes": 7305,
+   "gitBlob": "95c6f75ec2d2358dda1d560928db860604653290",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/components/SidebarTree.tsx",
+   "sha256": "bd34cd11e2b83087d733b13edf052956c9128ca9ee0a9c2f138aa64433659655",
+   "bytes": 3423,
+   "gitBlob": "23ef210f3f60917a8013a75812795a3851df8cee",
+   "lastCommit": "4b75306d84b8fd6fc7fe670187c8b574c5258d40 2026-01-08 feat: add architect left sidebar nav tree"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/components/SiteFooter.tsx",
+   "sha256": "8e53432538c08d13a00fdcfd7906dafaf3aa8b696e2a89816ed1b2975163fa35",
+   "bytes": 3017,
+   "gitBlob": "5b882674a6b3e4bde78e3e881b48ebe562be205f",
+   "lastCommit": "ee91c8d1b91c37214802f033f886060996f7756b 2026-02-18 Canon: semantic remembrance routing layer"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-i-orientation.md",
+   "sha256": "c636cd4b5d56a98db9026e923293e609346600cd9f0d532a945723872858131f",
+   "bytes": 1205,
+   "gitBlob": "fb9fda082a5425a74d8f2cf7c205993b6164a9e3",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-ii-symmetry.md",
+   "sha256": "1a5692d9042515db4a221fcf2e865427038aa2dfd14c36198543c1e8c7a1f17f",
+   "bytes": 1146,
+   "gitBlob": "519f189584f2aff952ad1594abfae4bc91b44327",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-iii-repetition.md",
+   "sha256": "5c88eee9047c3c312f4add50b65eab3efff44ee789482a6401e7a9ca8b7fadc2",
+   "bytes": 1152,
+   "gitBlob": "ded84c071521c385c0ee254ae94b2c7033cebbd3",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-iv-verticality.md",
+   "sha256": "399195057a825630e0bbb8201259b69524ad31192c7b514055f4608f4cb49089",
+   "bytes": 1185,
+   "gitBlob": "643f029cece7c0f006a478be329b4d84631821a9",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-ix-fractals.md",
+   "sha256": "60026176f0014c14577d7dacb9a67b757e8766cb86944df1c7b04d5d96faec69",
+   "bytes": 1116,
+   "gitBlob": "99c19683a7a1d06c1d0a9dfee5081773b39a6d90",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-v-threshold.md",
+   "sha256": "4c782ffaeaa61d9f9749b094c1f9f77078bb1d87b941a34e7ace4c72a082bf1c",
+   "bytes": 1086,
+   "gitBlob": "648c51f852790e8eddb67180fcf2426d7ed26569",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-vi-precision.md",
+   "sha256": "65bad41b6e8f16068a1840d4480871c0bd83d5aee6bbcbc16e2242441f55aa3c",
+   "bytes": 1085,
+   "gitBlob": "e572695d6ef961090f94eb7d2dd1734e6acc3fe4",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-vii-circumambulation.md",
+   "sha256": "796bccdd7bb38f03138efc9e230635df7ad1590b630392ddde8c9481426f54ef",
+   "bytes": 1113,
+   "gitBlob": "de359254c6d6f5c1e43034e40de8c7822e87e0b3",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-viii-material-logic.md",
+   "sha256": "b5c0062bc72b300dc8c65580983522fb50ba6add495942ee331dbde7dfff05a6",
+   "bytes": 1089,
+   "gitBlob": "7e99730d447007317ba2886e3bb45962d1a57356",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-x-time.md",
+   "sha256": "85f6a467e5b00a760c79d7af4247dae8f085e0e7215f274b5c7c88fbe08d9ef5",
+   "bytes": 1103,
+   "gitBlob": "817a16677c1d6be506611aa582f7e64c65245315",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-xi-erosion.md",
+   "sha256": "e9619f93ff7fd403d3965cc63789f0b7d7bdc9b0b2cae052771a60a4ff767f3a",
+   "bytes": 1113,
+   "gitBlob": "b1821d110d5fe05f703f6878132cb3ac33f2ded3",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/architect/plate-xii-synthesis.md",
+   "sha256": "b5531b4e44ffbc12502ae9e39c41439010ab60caaad56d03be769b68f27918a1",
+   "bytes": 1146,
+   "gitBlob": "626b0967b80209859a917e8d5b7908e95e744cfc",
+   "lastCommit": "900d657d38d5d419af741142a645bdb60dff8bc7 2026-01-05 Architect Edition: fill Plates I–XII structural content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/canon/PLATE-IMAGE-PAIRING-CHECKLIST.md",
+   "sha256": "8716aabe8ba8705a92ec8142ca2672abd5fed865d786a8ce6f30ac9b184212ad",
+   "bytes": 19437,
+   "gitBlob": "7aafc8f236ae753e741c2ca77bed05fed540c514",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/canon/moments/moments.v1.json",
+   "sha256": "d8ebc4986ab2c84764b71f31d2dd02be502253c7165dcefd2331513d14dac4cc",
+   "bytes": 2103,
+   "gitBlob": "3cc8c603cb8ab0353a40303b998ac5b911e76209",
+   "lastCommit": "b996c1171447a795ba7673c539802826b8334b17 2026-02-20 Canon: moments registry v1"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/content/canon/moments/momentsRegistry.content.ts.not used",
+   "sha256": "5fa9ab4a43a0b437822bf802427bbe955a5b8c0a7df0b654dd9a07de39e1f2f7",
+   "bytes": 2437,
+   "gitBlob": "3d6193607550382a40759990e9ffe9d1e31467db",
+   "lastCommit": "7642a082b9a6dda1e33220ac3c609f3afc2a36c0 2026-02-21 Canon: add book tags + Moments book filter + Prometheus book page"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/eslint.config.mjs",
+   "sha256": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493",
+   "bytes": 465,
+   "gitBlob": "05e726d1b4201bc8c7716d2b058279676582e8c0",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/architect.ts",
+   "sha256": "1fd1f77f1394ac223c12077424bd17a2c1330b24123599c18db641b069e03414",
+   "bytes": 570,
+   "gitBlob": "33be5045f63a6b368236dae7c331a091974b9bde",
+   "lastCommit": "f7118a4aac09bdf5d6fc2ca374f6cee7b5988c63 2026-01-05 Architect Edition: index + plate pages (derived from Canon v1.0)"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/canonIndex.ts",
+   "sha256": "8c2c1ea1248a2c70a27f42d72a3e79ac0f5a041f957a78c2f89876f1f748137c",
+   "bytes": 2462,
+   "gitBlob": "fa5a5027f37f61508782f0349ca70942bb077910",
+   "lastCommit": "1bf9b2c7afb272ddc5283eecb59853a1a7bdb626 2026-01-06 Fix canon/architect routing and restore grid index pages"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/content.server.ts",
+   "sha256": "a8b24cbe5f9fa7cf4c918e8579684391ac2eda8370572c08cc35177c1f387f96",
+   "bytes": 1347,
+   "gitBlob": "f7e5fae9d322967520efb8d606ee42992aee4428",
+   "lastCommit": "fb9542b4060eaaa202ca0f96d1504a8f5c6fa601 2026-01-08 fix: separate client plate metadata from server fs content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/content.ts",
+   "sha256": "c7281cba5145f8d2506f3fc381545c3c25cd8630dbd4ae202ab734b13da05566",
+   "bytes": 208,
+   "gitBlob": "a6d065fe4da4e3591cfe9048ad00be271146ca27",
+   "lastCommit": "fb9542b4060eaaa202ca0f96d1504a8f5c6fa601 2026-01-08 fix: separate client plate metadata from server fs content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/contentIndex.ts",
+   "sha256": "29184b0579aadb1d39ea2fe888c07ab80adcd852d18608a2b1ca638322b7ee9f",
+   "bytes": 51,
+   "gitBlob": "7d304759f0f7307181f36c53fdc433d4f3293086",
+   "lastCommit": "fb9542b4060eaaa202ca0f96d1504a8f5c6fa601 2026-01-08 fix: separate client plate metadata from server fs content"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/nav/architectNav.ts",
+   "sha256": "4dfa5d3ce5dd3bd7e349f1e9ba43fd1090c46675ac62f9f5b9aca00546c83e71",
+   "bytes": 1664,
+   "gitBlob": "64a2562ad75370718cfa087660e9a6a7a43adb0e",
+   "lastCommit": "43050165619f723a023555c0d646504a2192cefa 2026-01-08 fix: use listPlates slugs in architect sidebar"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/plates.ts",
+   "sha256": "8a9fcfe4066fc31826f2c7d27affc32c73c9a1775d761428c7b8b2b55ff829a9",
+   "bytes": 1641,
+   "gitBlob": "80a7fad77ecee3fd89cafa098c9767732450771d",
+   "lastCommit": "8485be8b3b9483d712e7c85d017a009106c0016b 2026-01-08 fix: client-safe plate index data for architect grid"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/spi/fixture.ts",
+   "sha256": "7fd8445824701f07eee48aa36b5a0df4ca468f335f6dc23297e5858adb6a166b",
+   "bytes": 1657,
+   "gitBlob": "12d461bfbb64a62edad67b4b194382023b27e1b7",
+   "lastCommit": "2d30ca65e246e36894bc0b09eec14818fd5d3609 2026-02-18 Canon: UI + SPI field stabilization"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/spi/fsm.ts",
+   "sha256": "25639bdf751368020e86d7bb652e5659fcdbc8db6cb2b79e6d92773b01e29340",
+   "bytes": 4351,
+   "gitBlob": "9be7157fe75d1e1df12373397dae1d5140bc91a4",
+   "lastCommit": "2d30ca65e246e36894bc0b09eec14818fd5d3609 2026-02-18 Canon: UI + SPI field stabilization"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/spi/spec.ts",
+   "sha256": "cbd30a69a869aa79b889ca4209d51d72ddb430f4fccb169912b1491eaa80a5e4",
+   "bytes": 1080,
+   "gitBlob": "ea28504cda86ef52d4fcc903a261b893397c0dae",
+   "lastCommit": "2d30ca65e246e36894bc0b09eec14818fd5d3609 2026-02-18 Canon: UI + SPI field stabilization"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/spi/spi.ts",
+   "sha256": "b50ff15c14268dc91dd763b3417189011b3ae9edf0ae737140d9e423d0d250c6",
+   "bytes": 5157,
+   "gitBlob": "9b76d3cb28dcf8178ada8bb81240557c91ea9e38",
+   "lastCommit": "2d30ca65e246e36894bc0b09eec14818fd5d3609 2026-02-18 Canon: UI + SPI field stabilization"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/lib/spi/useSpiField.ts",
+   "sha256": "9c83697ed0a89f084689527c058f5579a29a5f15a680a213f82a844acf84ed2e",
+   "bytes": 3910,
+   "gitBlob": "477f17eecc74083e2d8619e11e907544ea0fda2a",
+   "lastCommit": "2d30ca65e246e36894bc0b09eec14818fd5d3609 2026-02-18 Canon: UI + SPI field stabilization"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/next.config.js",
+   "sha256": "a1488d555c5897b9f10a5ca437c27b503f7b67f84713ace12a4e6732d3ef465f",
+   "bytes": 452,
+   "gitBlob": "9b1679d15194be0fd1ae23245b6797cee33bc08e",
+   "lastCommit": "88143f487707586d01333150f06b9bdb52be1769 2026-01-08 fix: remove self-redirect loops; normalize canon paths; correct legacy plate alias"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/next.config.ts",
+   "sha256": "20eb43f9a8da932e555640b31cda329313945051dc226118e9ab8cf1b7f61b56",
+   "bytes": 501,
+   "gitBlob": "bade7a97e4a80c8e08f82d8cbbef4acea03d88c6",
+   "lastCommit": "1bf9b2c7afb272ddc5283eecb59853a1a7bdb626 2026-01-06 Fix canon/architect routing and restore grid index pages"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/package-lock.json",
+   "sha256": "e5e413eb6d1a55e2e4fba1b2a9f54088ab5689ab7400f0fff3e0788252e511cd",
+   "bytes": 285854,
+   "gitBlob": "f7069b94e16ea11d0e0d1c46a77e0aa1070abad7",
+   "lastCommit": "aa8764f0a97964f669133dc24bee82e45e93944c 2026-02-14 Fix Tailwind v4 PostCSS config (ESM)"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/package.json",
+   "sha256": "f158f488604566c1fdc47d4a45c5940b743968eedb7512ae3eceaa3f38feb12e",
+   "bytes": 632,
+   "gitBlob": "09dd674c017999d33c23128bef4d3db8e7ad88da",
+   "lastCommit": "f43be7da2708cc3217d80a177ec0805ca7d6c179 2026-02-13 Update package.json"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/postcss.config.mjs",
+   "sha256": "c41dd0266ae737b76db66f9fa93e7a47bf35fcde4b58e73f6e303168faacaf41",
+   "bytes": 130,
+   "gitBlob": "69bbb0c0bf0ff4b12f3da87a83946bdb280b4ca9",
+   "lastCommit": "4474220d8a18e6848fc4255364f297a6566458ab 2026-02-13 Update postcss.config.mjs"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-i-orientation.webp",
+   "sha256": "d1bbd6d178807b7e946d36a629a9409e26f714fb740c58f56eda0bd1e52f6af9",
+   "bytes": 2386577,
+   "gitBlob": "ef408b947677c6f0e1d190f55f953d72c7b29a5d",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-ii-symmetry.webp",
+   "sha256": "f8b46e4ac0b26662a0c016347da9f0b8cd0139be0904fa2df2ef3568444df57d",
+   "bytes": 2489754,
+   "gitBlob": "143668d4aee866f27909dbdf687d69ca0fae114a",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-iii-repetition.webp",
+   "sha256": "0a2d9050380be4cd4e5c1687821d091b7b18b6ac49fcc8a7e5a6cc937461ae6b",
+   "bytes": 2504674,
+   "gitBlob": "2557ae2e8dfb7343dc2500760ef0ee985742f116",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-iv-verticality.webp",
+   "sha256": "752a0b7acdfd9daa8e85022cb05492c32bbf4bf34c8390e334d0ba866c33fe24",
+   "bytes": 2049148,
+   "gitBlob": "cc70bbcd56f6b45bd969154dd556376d548e8357",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-ix-fractals.webp",
+   "sha256": "9f98a5d8d081a6f938e30326d481b7dfe936937672c234ae61a22b056d27b49a",
+   "bytes": 2320180,
+   "gitBlob": "d5184cfe0800745bed4b4f67e3f33c824b62e95e",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-v-threshold.webp",
+   "sha256": "248b2644341ca81cad4547eaec9d3a9ad0fd7b92c5e5750f87b1b011b899129e",
+   "bytes": 2145758,
+   "gitBlob": "831403dbda37ecedb3645cc748bcf123e4d90565",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-vi-precision.webp",
+   "sha256": "2097a449f288091951d540b91638a2a7ebadb869b08d43544e2c444d0d01c6a3",
+   "bytes": 3741470,
+   "gitBlob": "facab8bacdfe99d8f183fbf0ed03351694f4db3d",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-vii-circumambulation.webp",
+   "sha256": "e5ec65ff93e37eae586e55a3c822dec57fd9f06e9e1daafe8ea57ca476d62ea7",
+   "bytes": 2165932,
+   "gitBlob": "21c858c4fb77421aa4482bcf62f3e11d6f7959ec",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-viii-material-logic.webp",
+   "sha256": "eb1da07acd63e9de4548d28ad4448e583ece223acddbff6fcd011541faeb20e2",
+   "bytes": 3000712,
+   "gitBlob": "a67941b8d7a43fe5d0afc9174cc9b1ea3a1de707",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-x-time.webp",
+   "sha256": "82f22a911d3ced319aa712ae0ce09070afc4fc189b409c78c389435ce85b9f3c",
+   "bytes": 3842332,
+   "gitBlob": "da242e92cd38839f0f9b67633ff5767daf93c804",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-xi-erosion.webp",
+   "sha256": "3e0edb0e8940d6b416b843d7df257e117dc165ef4479bef7bd669e329fa7c6df",
+   "bytes": 3513398,
+   "gitBlob": "fa2bf34165cb7f854644f415f5268ff27386ee38",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/canon/plates/plate-xii-synthesis.webp",
+   "sha256": "f38136ba4be97552767a4c24a4fb957e9b0a2effaafabf48de5d573894b78add",
+   "bytes": 2613134,
+   "gitBlob": "2df5858101706b2c0d88d6e263e4de8abd08dcb3",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/file.svg",
+   "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4",
+   "bytes": 391,
+   "gitBlob": "004145cddf3f9db91b57b9cb596683c8eb420862",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/globe.svg",
+   "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf",
+   "bytes": 1035,
+   "gitBlob": "567f17b0d7c7fb662c16d4357dd74830caf2dccb",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/next.svg",
+   "sha256": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc",
+   "bytes": 1375,
+   "gitBlob": "5174b28c565c285e3e312ec5178be64fbeca8398",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/vercel.svg",
+   "sha256": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4",
+   "bytes": 128,
+   "gitBlob": "77053960334e2e34dc584dea8019925c3b4ccca9",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/public/window.svg",
+   "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1",
+   "bytes": 385,
+   "gitBlob": "b2b2a44f6ebc70c450043c05a002e7a93ba5d651",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/tailwind.config.ts",
+   "sha256": "f88f601162b0a75570d9e8bcc1dcced20411781a1cc87bfd5bfadc3df1294aa8",
+   "bytes": 282,
+   "gitBlob": "5eff7a0e0c1de2f44b50547feb54d3dddea9423d",
+   "lastCommit": "2d154ba8ad6a642c54fe73946be900de3e8c8d09 2026-02-13 Create tailwind.config.ts"
+  },
+  {
+   "set": "S1-avatark-canon-site-4d00d50",
+   "path": "apps/canon-site/tsconfig.json",
+   "sha256": "be18523b23b78b6e1a876ddd107d330f0168bddf09d751b57e0b5edce69c66f3",
+   "bytes": 666,
+   "gitBlob": "3a13f90a773b0facb675bf5b1a8239c8f33d36f5",
+   "lastCommit": "48c8cd21ffd204b572446887599eb2710382df06 2026-01-05 Canon: add canon-site app and plate images I–XII"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/adhi-yogi/continuum/page.tsx",
+   "sha256": "d929db0a04c18c76a14654755a398006ddf475c0f71eec4c0eaac09fb971ac12",
+   "bytes": 2432,
+   "gitBlob": "cbbbfa5439156d5da58cda62ea99dd4f062dd026",
+   "lastCommit": "e3b0105ff5d85ed5b266de0c6b30b49974e5d6f1 2026-06-02 Add Adhi Yogi continuum page"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/adhi-yogi/page.tsx",
+   "sha256": "e674afda71812490e69bd7bcab497f95fee613358ac4d88b19eca5a6c3fe8f01",
+   "bytes": 2174,
+   "gitBlob": "653713fe2b10b27999deea1b5cb0e188a2331a5a",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/continuums/page.tsx",
+   "sha256": "656b3c0f7b5aab660dc8a6fea85b8ecea4208c67bf9c8131affa409b2d7969b2",
+   "bytes": 2505,
+   "gitBlob": "dc0a3469019ad8f3a84391a643ff2dfb106f8833",
+   "lastCommit": "9e6546c5513df29fff77868dee647af1f7053457 2026-06-02 Add canon civilization continuums index"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/krishna/continuum/page.tsx",
+   "sha256": "4144a674c64f8096fbc0811045fd31111d4c52f61e1d2239edf3c0fd59b22718",
+   "bytes": 1793,
+   "gitBlob": "8f449eec64f399a69958448de2263bac02cc09de",
+   "lastCommit": "e7f13122fdb03cff37093671509286fb23cdce1c 2026-06-02 Add civilization continuum pages"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/krishna/page.tsx",
+   "sha256": "c0595b30aef59548c817525e56124f7c01199538691aae9b866c88e028ac3d05",
+   "bytes": 2198,
+   "gitBlob": "0c347bf4046c1d1231bc402e9b29b60b68f6f267",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/page.tsx",
+   "sha256": "09f79dd5d44d70c7a33be66a68847dde21774439ebf75e2bb0124806574f1693",
+   "bytes": 2411,
+   "gitBlob": "6cc0c396d35b6b418b413f8251545c076191fecf",
+   "lastCommit": "9e6546c5513df29fff77868dee647af1f7053457 2026-06-02 Add canon civilization continuums index"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/prometheus/continuum/page.tsx",
+   "sha256": "dd69310be091a8a8e06cee9240a6bd12a8099f061e519601784b64fe63045a65",
+   "bytes": 1655,
+   "gitBlob": "8caf10adcb1ea2e9dc6cc43f854bc3b228628d54",
+   "lastCommit": "e7f13122fdb03cff37093671509286fb23cdce1c 2026-06-02 Add civilization continuum pages"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/prometheus/page.tsx",
+   "sha256": "1ae20e7272880bc9e9cf1f176e65af376ffaef319c2bf8fa3dd06a5bfc7bd5df",
+   "bytes": 2198,
+   "gitBlob": "f64523de249b4aa0ccc169471fddb66354c4828a",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/rama/continuum/page.tsx",
+   "sha256": "4910473927c95ad8fefd93a0ef93166beaf0555317d42a8f928fe09d3839a6e9",
+   "bytes": 1659,
+   "gitBlob": "084622aa09a8c9f9721b489fc273692ddb68a99b",
+   "lastCommit": "e7f13122fdb03cff37093671509286fb23cdce1c 2026-06-02 Add civilization continuum pages"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/canon/rama/page.tsx",
+   "sha256": "b2eae3014d2a03328de35702c3a901252777560d680726f84edb5705a98cfd2b",
+   "bytes": 2234,
+   "gitBlob": "a1bca8f88df118a48aa99d690a82c731fecf0356",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/continuum/page.tsx",
+   "sha256": "b459b2f331e74c9dc8084592087fea120c0fccffc681c05735f5bf2988929424",
+   "bytes": 4609,
+   "gitBlob": "033fecc045df78210780fb870ff3ade2268b2d66",
+   "lastCommit": "d3384a05161e73ff5d54e9bda79fbdbfdfdcaa18 2026-06-05 Align Continuum page with DT4C architecture"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/foundation/constitution/page.tsx",
+   "sha256": "4887f54962762f3a26f0193ef58a4d604f56ee7d263410a90837eda9017ad0ab",
+   "bytes": 1346,
+   "gitBlob": "9d5de40b12200c9848927a6bd69996430ce235e0",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/foundation/continuum-theory/page.tsx",
+   "sha256": "d8ecf87456de45ec0a188d979dddd5a365338f38ba7751076b5d793a6254fd76",
+   "bytes": 1367,
+   "gitBlob": "3b438abcc52d6478b7f2e7368e7382b05c5f47b2",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/foundation/declaration/page.tsx",
+   "sha256": "415391c750fb7befeec0e7657899a1f532945ab6ded8d7e685d45bb11daae12e",
+   "bytes": 2158,
+   "gitBlob": "9e5a8fb5f9207e78e723accd7d65b2d22e9e32c9",
+   "lastCommit": "662ffe0cceddbfb85e1d041df48147374072e169 2026-07-03 feat: Canon nav, headline, Canon is Live section, Prometheus four-axis, Declaration prose, Architecture cards, Roadmap Experience Era"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/foundation/doctrine/page.tsx",
+   "sha256": "4f35a82638ecb956e2304681cdc88d589aaafe38634bcc84b1f2d27444219f54",
+   "bytes": 1338,
+   "gitBlob": "fb99e2eb43ca21583cf398b55a288a6cd62bee66",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/foundation/living-spiral/page.tsx",
+   "sha256": "9fa3dc4a1fc04f617659039c1db9559d46cb593a8a84b9a4d021841b1ec53cf6",
+   "bytes": 1364,
+   "gitBlob": "782d573318578d8ff47cb4e6d1cb90b50bf1a8a8",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/foundation/map/page.tsx",
+   "sha256": "edffa21c3f3a163553fcb8c421fac62a744307c117e4d6219f7b0cf0346d4ff4",
+   "bytes": 4049,
+   "gitBlob": "d56735041dda8c1701168ca787aade49f5f4f0a3",
+   "lastCommit": "414939efff2e5e196675aad12fb4ffe89d1686b7 2026-06-02 Polish Foundation Map text wrapping"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/foundation/page.tsx",
+   "sha256": "58c09c66cdd9f3a99ca377891de7734b37c35be0d54a83b069a7cace652ceef7",
+   "bytes": 2162,
+   "gitBlob": "6d14f4905f694618dafdb7372829c3fdb5950841",
+   "lastCommit": "35bd77b18c013e6610f42463f7620f7d2fda9101 2026-06-05 Clean founder letter links"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/foundation/transition-theory/page.tsx",
+   "sha256": "e4c72a269da6e14a62cf7d92b1ab1c6f585b60445f08e3a356ffeb2410e7ccbd",
+   "bytes": 1815,
+   "gitBlob": "c44d356e9e1bf9841ff969607e0e4d95c5dc0dd2",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/foundation/traveler-theory/page.tsx",
+   "sha256": "a3cbfacba3da3a3db464cb27cb0c723e4a7ca6f61f3b42653947c81231247db9",
+   "bytes": 1739,
+   "gitBlob": "46b171a9af05d1651bb2fcad7cb41fcf7f842154",
+   "lastCommit": "c6a04f01715167ede7f5c433c95497f4de44f062 2026-06-03 Remove redundant page back links after global nav"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/founder-letter/page.tsx",
+   "sha256": "922b9c32065f6b6dbda385ee0ceadc061b378c212f9406fddfe8ddc9ed67667e",
+   "bytes": 5626,
+   "gitBlob": "d04e663afa0dbffde66cdf357fa39f55858c6eb9",
+   "lastCommit": "eacc3fa0b7db2952094e1b01e94599c617f8dfbc 2026-07-03 feat: add BITS threshold entry flow"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/page.tsx",
+   "sha256": "cbeb8f29033af71d603a733d7f9ac053d50648395429c7b9ef5ab372726edbb5",
+   "bytes": 12201,
+   "gitBlob": "dc84165554639af03c53e3a1879665c7002ef92d",
+   "lastCommit": "0d42c2ce47104ba4850448e44f09dca1f6ffc06e 2026-07-04 Point homepage 'Discover Your Echo' button to /echo/create"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/foundation-book/[chapter]/page.tsx",
+   "sha256": "ab05136921a647b55e722570f449af78266dd28b40176e0d9ef44c842e1c66ec",
+   "bytes": 536,
+   "gitBlob": "d1b96b8d006aa8ada694fc3ed76ffedb52bf41b7",
+   "lastCommit": "f863be19353e3b24bec94f40bccef28ca3b4dce4 2026-07-02 fix: stabilize foundation book static chapter routing"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/foundation-book/[chapter]/safe-map.ts",
+   "sha256": "6d33cdf0313804a029dd9f7d5d6ed17d078b6c87e7719add9cebe86ee02b6745",
+   "bytes": 327,
+   "gitBlob": "8f06b104244ded46c59d70f66d1dec139ac59e13",
+   "lastCommit": "f863be19353e3b24bec94f40bccef28ca3b4dce4 2026-07-02 fix: stabilize foundation book static chapter routing"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/foundation-book/globals.css",
+   "sha256": "4bc14ad6111aaaf1feb5c539dac143273a6a570c0d2c1979b48c0de33fbd3e4a",
+   "bytes": 235,
+   "gitBlob": "7f5daef06d80f5014fec5694f683905abf2e2b7c",
+   "lastCommit": "e4436f7f58579ebc516b6a3b4e6ca1497f99a978 2026-06-05 feat(press): unify design system + typography + layout primitives"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/foundation-book/layout.tsx",
+   "sha256": "b1fee27f19061741c9dca84e37aeda266fbd5a1243efe5888500b2685a1fa3c1",
+   "bytes": 189,
+   "gitBlob": "89d26e9643ee4bc6674f7203eb83fd64acc8434d",
+   "lastCommit": "e4436f7f58579ebc516b6a3b4e6ca1497f99a978 2026-06-05 feat(press): unify design system + typography + layout primitives"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/foundation-book/page.tsx",
+   "sha256": "ea879476ad564bf88632080bf06f9ac40d17d1c181edbcd4345a03b9b2b72f4f",
+   "bytes": 131,
+   "gitBlob": "89f40686316f33693da18443704c9cc737e75497",
+   "lastCommit": "e4436f7f58579ebc516b6a3b4e6ca1497f99a978 2026-06-05 feat(press): unify design system + typography + layout primitives"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/layout.tsx",
+   "sha256": "baa07b65d30b4cf2bf51282bc070e227479a51be67c4423af968e22fc51402bd",
+   "bytes": 332,
+   "gitBlob": "eb4c8318792dfabb406a0415f3e9b53b780d1d23",
+   "lastCommit": "8879a7474f0f67544d41d460374f83c98acf9698 2026-06-05 feat(press): add AvatarK Press MVP v1"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/library/page.tsx",
+   "sha256": "169e9418de2dc86af6f1357c99bafdbf555dd1c47ebb91bffde1ca1eb6bd3a04",
+   "bytes": 637,
+   "gitBlob": "5e81db95e99a703564558eb409918141e68e5912",
+   "lastCommit": "8879a7474f0f67544d41d460374f83c98acf9698 2026-06-05 feat(press): add AvatarK Press MVP v1"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/page.tsx",
+   "sha256": "34039683f518e07dac5fda22fe655f16d3e06211b2e1ab8e01ed3d474c2821db",
+   "bytes": 896,
+   "gitBlob": "60bdcd8198ed90fa912ebfdd0ffeaa708f29b193",
+   "lastCommit": "8879a7474f0f67544d41d460374f83c98acf9698 2026-06-05 feat(press): add AvatarK Press MVP v1"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/readers/collective-becoming/page.tsx",
+   "sha256": "64be82c3add1b7c478b112ce675d2089576e4b5858b825b86323f8465e1b6fb1",
+   "bytes": 1330,
+   "gitBlob": "0a1a38e76d7651be7228bc423573d681191e1f20",
+   "lastCommit": "1f12769774de462e290d6740576c13ff384fcc17 2026-06-06 fix(press): normalize citation usage across reader pages"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/readers/human-becoming/page.tsx",
+   "sha256": "ab444b1ccc86e281cb64af530813ee60c3e5e5375377c8566e00ceea4abea7b0",
+   "bytes": 1239,
+   "gitBlob": "cf535fd60ee5e1953f61b70662ebdcfb9f184462",
+   "lastCommit": "1f12769774de462e290d6740576c13ff384fcc17 2026-06-06 fix(press): normalize citation usage across reader pages"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/readers/industrial-becoming/page.tsx",
+   "sha256": "9a27c891559dbedbce698fe67ecfd608bec9c85e33ad1b7e4531f1269d7ef30e",
+   "bytes": 1244,
+   "gitBlob": "eb694cc04b9ecb9d2d1c2878b350b8c23aad48ad",
+   "lastCommit": "1f12769774de462e290d6740576c13ff384fcc17 2026-06-06 fix(press): normalize citation usage across reader pages"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/readers/media-becoming/page.tsx",
+   "sha256": "61a77a5d901744b64e6f8ac4bea269edbe30af9a9398a5486bbe9e039e88120e",
+   "bytes": 1239,
+   "gitBlob": "01e6fe86da8292c324957bbdfdf0a8c6a37563a7",
+   "lastCommit": "1f12769774de462e290d6740576c13ff384fcc17 2026-06-06 fix(press): normalize citation usage across reader pages"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/press/readers/page.tsx",
+   "sha256": "6faca3d958ac385e43ed13e351f392fcac70f1602a6a2fbbf3e87af2e4be5382",
+   "bytes": 613,
+   "gitBlob": "96e4a145bd334817b85e826f2e466b46e73b9fde",
+   "lastCommit": "8879a7474f0f67544d41d460374f83c98acf9698 2026-06-05 feat(press): add AvatarK Press MVP v1"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "app/prometheus/page.tsx",
+   "sha256": "6732ca52b9124dd80bc9b0c581e2e19be3abece55becf72fb1061c2ad3584486",
+   "bytes": 5794,
+   "gitBlob": "a72694284abb0437ba81a5790e1fad0dbd60d805",
+   "lastCommit": "662ffe0cceddbfb85e1d041df48147374072e169 2026-07-03 feat: Canon nav, headline, Canon is Live section, Prometheus four-axis, Declaration prose, Architecture cards, Roadmap Experience Era"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "components/CanonLiveSection.tsx",
+   "sha256": "c63c8ebf01e2c044bf70c5c5fe41b376fafc1844d50d3bde4360baaee1855d35",
+   "bytes": 3188,
+   "gitBlob": "8f8e5ef3865c0e8b4d0fadedd333ea51be4043a3",
+   "lastCommit": "662ffe0cceddbfb85e1d041df48147374072e169 2026-07-03 feat: Canon nav, headline, Canon is Live section, Prometheus four-axis, Declaration prose, Architecture cards, Roadmap Experience Era"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/archetypes/the-returner.json",
+   "sha256": "a7a9f5de6908ad8113ad96e30006917733fe775b4a88d6bdf77dd329dbda2c88",
+   "bytes": 200,
+   "gitBlob": "e8d523b3d3304112fca39766d841923914220bad",
+   "lastCommit": "b62549e030f92ff41ded6569c9f0a1144f5461bd 2026-07-05 Lineage Runtime v3: entity-linked nodes, object-based evidence, review status, founder notes, Cohort dashboard"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/foundation/constitution.md",
+   "sha256": "29886cfa60d9abb5ae4e927c235ee1f377e046b50c81eeeaf2335794c7db131a",
+   "bytes": 5034,
+   "gitBlob": "302c5547f70790a6ed6e253f85a7ba5f97eb43a3",
+   "lastCommit": "33a08d228fdfa5cb895122c9a108c2c54300a102 2026-06-02 Publish AvatarK Constitution foundation document"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/foundation/declaration.md",
+   "sha256": "a7bd50bbf42e071f6746e1fa93d5c964d741422b4174be913a4c810dfea95952",
+   "bytes": 1947,
+   "gitBlob": "9142481a63f9d0e758ad9a43eaf6aaee0b7bcd9c",
+   "lastCommit": "857f248e97d40409e24bdf26a67993ca970ba123 2026-06-02 Publish AvatarK Declaration foundation document"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/foundation/doctrine.md",
+   "sha256": "f8cb44e316b0922b4611c0eb8a49fed1c8a818d345506a4c055462c9cb8d0b2c",
+   "bytes": 3146,
+   "gitBlob": "281a81fa653558772bea64a75b6abc90f7d93bfd",
+   "lastCommit": "c5c42d7a3e76c72f4c0e80ed09cae5af486fa4b2 2026-06-02 Publish AvatarK Doctrine foundation document"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/foundation/living-spiral.md",
+   "sha256": "5f9809263bddd5bbf6efce61ab83f48c553e15fa9ec1d7228189223478a02e7a",
+   "bytes": 3429,
+   "gitBlob": "e1864b401079b4f5202051fb4de7c3414d8d4e30",
+   "lastCommit": "80a8a16ab5889ca57fe8045b387afc1a245f4a85 2026-06-02 Add Living Spiral v1 markdown content"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/press/foundation-book/index.mdx",
+   "sha256": "6440ae7913840d8e94e044b41e72650891f20debd5c227f97817a24b3109b59b",
+   "bytes": 103,
+   "gitBlob": "c3ff34cfac94723819b44e001630a1f68127df8a",
+   "lastCommit": "8879a7474f0f67544d41d460374f83c98acf9698 2026-06-05 feat(press): add AvatarK Press MVP v1"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/press/readers/collective-becoming/index.mdx",
+   "sha256": "971a3955e93dd6f218dd9e0266896742f93873c5e32c7033dd5f17ab3ed8e1f7",
+   "bytes": 87,
+   "gitBlob": "f1f620d52945772703f11b9d52b9ae77242621b8",
+   "lastCommit": "8879a7474f0f67544d41d460374f83c98acf9698 2026-06-05 feat(press): add AvatarK Press MVP v1"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/press/readers/human-becoming/index.mdx",
+   "sha256": "df9ddcce8c6d65b8de1211306b0a5695175fbc79632b2d591fe288139c501409",
+   "bytes": 82,
+   "gitBlob": "ca33517e9ecaa883e82125ba36d3404f4a3406a4",
+   "lastCommit": "8879a7474f0f67544d41d460374f83c98acf9698 2026-06-05 feat(press): add AvatarK Press MVP v1"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/press/readers/industrial-becoming/index.mdx",
+   "sha256": "4f8b8c4242452ee2ec7a3337c87c5e5cc509c19d0a758bf5d7bd0c57d739fc86",
+   "bytes": 87,
+   "gitBlob": "f6895c14a7926d4ff2bc1d92988c43f7f9670cc3",
+   "lastCommit": "8879a7474f0f67544d41d460374f83c98acf9698 2026-06-05 feat(press): add AvatarK Press MVP v1"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "content/press/readers/media-becoming/index.mdx",
+   "sha256": "951088403b928a064d2d28bbf6d54e6c63a7bca89f950b6b2414e210db890a62",
+   "bytes": 82,
+   "gitBlob": "a85097f7afcac3eca0eb19de74fb0ef5ad0f7142",
+   "lastCommit": "8879a7474f0f67544d41d460374f83c98acf9698 2026-06-05 feat(press): add AvatarK Press MVP v1"
+  },
+  {
+   "set": "S2-avatark-web-4ecc50e",
+   "path": "public/marks/trishul.svg",
+   "sha256": "00835705614f66031d1d4c83fbc25c5e846170b52168c920161c22c28eb6bc62",
+   "bytes": 805,
+   "gitBlob": "c7749c57440dc289e009a3a28869b36790442169",
+   "lastCommit": "e3da0b1dadc3fdb0428639601d4872922e6c694a 2026-02-12 AvatarK.ai threshold landing (static export)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "app/canon/alignment/page.tsx",
+   "sha256": "0082994c9015e8794ff2d766c1d7c54c6bc33115f1a99b6eecc82c0557568cde",
+   "bytes": 3524,
+   "gitBlob": "1d1bf0e0e6e45b6c06ded98f13ae9cf9b63a6c5c",
+   "lastCommit": "fac83f2a877d43f8774ab755f1bca80e769bc9af 2026-11-06 fix(a11y): AVK-PROD-A11Y-01B institutional contrast, focus and rail remediation (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "app/canon/dynamics/page.tsx",
+   "sha256": "dd7815ee6314f142790fb5d46b20f87877649846454abc6aa65ffb7a3857b9c0",
+   "bytes": 5347,
+   "gitBlob": "913cbd2e97ff202fd1eef78c7d4c1aefabeb24bf",
+   "lastCommit": "fac83f2a877d43f8774ab755f1bca80e769bc9af 2026-11-06 fix(a11y): AVK-PROD-A11Y-01B institutional contrast, focus and rail remediation (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "app/canon/operators/page.tsx",
+   "sha256": "95b995c1f6ab56e0b1818b1e6871a7c8549d5dbd8a754616a040f7f3dd2267d2",
+   "bytes": 2604,
+   "gitBlob": "174b061e8188091ac6fc448bc3c8264c281d7cad",
+   "lastCommit": "fac83f2a877d43f8774ab755f1bca80e769bc9af 2026-11-06 fix(a11y): AVK-PROD-A11Y-01B institutional contrast, focus and rail remediation (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "app/canon/page.tsx",
+   "sha256": "c7ac4c7dbcab7e22a5cf560baa6bf7b26667a92f683697547e3ec80ec89e911e",
+   "bytes": 2828,
+   "gitBlob": "6dc61c0513f2d74217c2fa61dadd596c213e4fb8",
+   "lastCommit": "fac83f2a877d43f8774ab755f1bca80e769bc9af 2026-11-06 fix(a11y): AVK-PROD-A11Y-01B institutional contrast, focus and rail remediation (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "app/canon/sacred-geometry/[slug]/page.tsx",
+   "sha256": "dd0cbf8077317fb585af276adc48a6cf732aed796b2b3d9969d9c3bca57c12c8",
+   "bytes": 5723,
+   "gitBlob": "aff430badc089a280f49772b81307d067283638a",
+   "lastCommit": "fac83f2a877d43f8774ab755f1bca80e769bc9af 2026-11-06 fix(a11y): AVK-PROD-A11Y-01B institutional contrast, focus and rail remediation (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "app/canon/sacred-geometry/page.tsx",
+   "sha256": "0fd81d8aa6c7437326fb289dd8bd232087db01c5c8d2e3a5291a3c3afc5e7d7d",
+   "bytes": 3298,
+   "gitBlob": "2b458a011256b4e2faa94b38bd1d2641f1431007",
+   "lastCommit": "fac83f2a877d43f8774ab755f1bca80e769bc9af 2026-11-06 fix(a11y): AVK-PROD-A11Y-01B institutional contrast, focus and rail remediation (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "components/foundation/canon/CanonContemporaryReading.tsx",
+   "sha256": "8c9bf44511e01171c7a32c5926fdff50c2596cc4aaf45e694535d4cdcc71db4b",
+   "bytes": 2750,
+   "gitBlob": "b0fde5de0955895b3aa89778a200ec2cae88406c",
+   "lastCommit": "fac83f2a877d43f8774ab755f1bca80e769bc9af 2026-11-06 fix(a11y): AVK-PROD-A11Y-01B institutional contrast, focus and rail remediation (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "components/foundation/canon/CanonFormula.tsx",
+   "sha256": "f3c0a9d71fd152a781061f0e35bf8e17e038d3272504507dfdea319d0ff6a057",
+   "bytes": 515,
+   "gitBlob": "83d3b08c7cb2bba57934343b78256577bf742720",
+   "lastCommit": "4adfa075ddc06bbae7eb60f1a564031163122e1f 2026-07-26 feat: turn the Canon gateway into a real in-shell reader"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "components/foundation/canon/CanonGateway.tsx",
+   "sha256": "870b817691b6b7e7d3bc2fa11b1004d953e99ab4c677c3f21243b7a3c55fafd2",
+   "bytes": 2658,
+   "gitBlob": "ae89c98c17a18f53f030746ea62fa037ff1e6faf",
+   "lastCommit": "fac83f2a877d43f8774ab755f1bca80e769bc9af 2026-11-06 fix(a11y): AVK-PROD-A11Y-01B institutional contrast, focus and rail remediation (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "components/foundation/canon/CanonPageLayout.tsx",
+   "sha256": "ccb29968d167d230767b8a1d13768fe09f07aceae36c733c900db90c30d40963",
+   "bytes": 1430,
+   "gitBlob": "46deeb3239e6c3fef71c1beae1ffb40d624682f7",
+   "lastCommit": "4adfa075ddc06bbae7eb60f1a564031163122e1f 2026-07-26 feat: turn the Canon gateway into a real in-shell reader"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "components/foundation/canon/CanonPairGrid.tsx",
+   "sha256": "28c10c761cd338960708470b04a950fb1245503147152a2b2b9b8f9763db4e5b",
+   "bytes": 1072,
+   "gitBlob": "8cd0a5135e2937b6e2f2a625e544f7f58b379e1a",
+   "lastCommit": "2733353a38d96d14f3109648c0ac05c9e7b03681 2026-07-31 feat(platform): extract shared workspace packages (Workstream D Phase 1)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "components/foundation/canon/CanonRail.tsx",
+   "sha256": "b0506fbb37911a3a412f2b3e8244cb2cc71c2fdb66cba9b00e080368449069ee",
+   "bytes": 5896,
+   "gitBlob": "97b342f24d55440df8a7cfe6b5e1eff90868e714",
+   "lastCommit": "fac83f2a877d43f8774ab755f1bca80e769bc9af 2026-11-06 fix(a11y): AVK-PROD-A11Y-01B institutional contrast, focus and rail remediation (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "components/foundation/sections/LivingSpiral.tsx",
+   "sha256": "372b5b77fe029e6b90c0dace6284f15d3d238445f8ec6c7a551cbb3a9243fbf2",
+   "bytes": 5913,
+   "gitBlob": "3be80322702008ca188e80d66e00150088855f62",
+   "lastCommit": "2733353a38d96d14f3109648c0ac05c9e7b03681 2026-07-31 feat(platform): extract shared workspace packages (Workstream D Phase 1)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "content/foundation/architecture.md",
+   "sha256": "ad9b70069cc30b1dae09642c1c7e004d6540c301c4043faba477e3c69cba9952",
+   "bytes": 854,
+   "gitBlob": "14d211b5041a652bf74075b01bf753200e819cea",
+   "lastCommit": "fa0e1abfb11276735d330a5c3c6a4340fdacacd4 2026-07-25 feat: AvatarK institutional foundation site"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "content/foundation/canon.md",
+   "sha256": "847088e4982ef63612ff281d9797a22bdd37cb524ed2530a1d5ade4f878085d0",
+   "bytes": 1412,
+   "gitBlob": "8b15682c43aab3ba4e91fac89cb4fcd81c63a5a0",
+   "lastCommit": "fa0e1abfb11276735d330a5c3c6a4340fdacacd4 2026-07-25 feat: AvatarK institutional foundation site"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "content/foundation/ecosystem.md",
+   "sha256": "086be19e029e015fc97ce1922f9bbbd74ed5c932469be81052a15f96fb0cd5a4",
+   "bytes": 1218,
+   "gitBlob": "c8fc7d7fa35b14d9fe2298972ca27843cb655f4c",
+   "lastCommit": "fa0e1abfb11276735d330a5c3c6a4340fdacacd4 2026-07-25 feat: AvatarK institutional foundation site"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "content/foundation/founder-letter.md",
+   "sha256": "13da5b0d143bc569b598cf91b56fb73f9bde4d85ead4e0fd627ec59cc08ee0e5",
+   "bytes": 10895,
+   "gitBlob": "da881578852c9cf473dabd757e57f59d19861a1e",
+   "lastCommit": "a1092d1c03f97e997cd0b5013a5d860e762fea27 2026-11-05 feat(founder): AVK-FOUNDER-SCIENCE-02 Founder lead-in, Chapter 3 science framing, timeline and closing transition (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "content/foundation/living-spiral.md",
+   "sha256": "6456cba9a2db357b8bc72b99b6a12d19021af6523827e704172f1c6b3f88ba79",
+   "bytes": 224,
+   "gitBlob": "de6c6aea75170df4a3eec365f22b6d37254bd9fa",
+   "lastCommit": "fa0e1abfb11276735d330a5c3c6a4340fdacacd4 2026-07-25 feat: AvatarK institutional foundation site"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "content/foundation/roadmap.md",
+   "sha256": "4f5f5d4c9c6cd8d782b664c2c9fe1af99db9d1d3c79b8b915beee67dc81d29bc",
+   "bytes": 1240,
+   "gitBlob": "c2946e8ee3c0089509529a107ee88038a87e6cba",
+   "lastCommit": "fa0e1abfb11276735d330a5c3c6a4340fdacacd4 2026-07-25 feat: AvatarK institutional foundation site"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "lib/content/canonNav.ts",
+   "sha256": "fd4394c98f6b280acb9dba149d81bc64c6d7e456fb28142553ab0848123dcbf3",
+   "bytes": 5302,
+   "gitBlob": "ace5babcfb8906e8f651f9dbafab3be9792427b6",
+   "lastCommit": "8a3b566447c308941a92ad84becae00f6f0b9532 2026-07-30 feat(platform): rc5 final polish and canon refinement"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "lib/content/canonPlates.ts",
+   "sha256": "2505f8f6c5d246a6567a75b6d263c5b6aa6ac1a0cb59e57e0d8c60a25443f1e2",
+   "bytes": 4762,
+   "gitBlob": "4aefbcd81812e2b0b558342a6af2c7ffc7bd3370",
+   "lastCommit": "8a3b566447c308941a92ad84becae00f6f0b9532 2026-07-30 feat(platform): rc5 final polish and canon refinement"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "lib/content/canonReaders.ts",
+   "sha256": "450f13c3c9558f29ad7a5edd33ea8f0fdd178f26054fd60802bf44c1bae3ea46",
+   "bytes": 8694,
+   "gitBlob": "e508b5083a52da0aa0b1d161bfde02210fdcaf8b",
+   "lastCommit": "4adfa075ddc06bbae7eb60f1a564031163122e1f 2026-07-26 feat: turn the Canon gateway into a real in-shell reader"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "lib/content/foundation.ts",
+   "sha256": "124f8374ccf0fc48ba26c49b8537947007e45fc209bead5c385fbd4bc4b00580",
+   "bytes": 4972,
+   "gitBlob": "66e680ae97efcedf41341dac1df22d999cce9673",
+   "lastCommit": "e26f01d77672f47e15e4b0225ba91262f1efa3ef 2026-11-04 feat(institutional): AVK-FOUNDER-LIVING-WORLDS-02 Founder Letter and Living Worlds editorial (local)"
+  },
+  {
+   "set": "S3-avatark-platform-web-V1I-8d61a85",
+   "path": "lib/content/founderLetter.test.ts",
+   "sha256": "c64ea07d5cbcc1c29d915013a6913953f3e0d71459797667daea1ed4d9017e8b",
+   "bytes": 6942,
+   "gitBlob": "7f37963e3100b95a996d07a6303dc448f59d7b5a",
+   "lastCommit": "a1092d1c03f97e997cd0b5013a5d860e762fea27 2026-11-05 feat(founder): AVK-FOUNDER-SCIENCE-02 Founder lead-in, Chapter 3 science framing, timeline and closing transition (local)"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+   "sha256": "96e25e494536aa2bacb3186b57aa48184f033f7671b9885d3b1598e43898f62a",
+   "bytes": 170,
+   "gitBlob": "87db9b741385978a752b97fd702b37bc502bd4b4",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+   "sha256": "0cd1ad81da70420c3af30169d0404a9bb60f043b12a24e7d3d8fc3b86590debe",
+   "bytes": 367,
+   "gitBlob": "12b2cbefb53566711a0aaa4a11d7406dee30afe6",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": ".github/ISSUE_TEMPLATE/work_order_request.md",
+   "sha256": "59a378172ec3c1ee97a9f7612086220d94f19ca099eccc8cea676ba4b61fe9c4",
+   "bytes": 347,
+   "gitBlob": "b1e14c5d448ecb49d33165e32d0953bba7810651",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": ".github/PULL_REQUEST_TEMPLATE.md",
+   "sha256": "cc8eba9b113821f9d003338d72353ff1d763c5137458a70096117643dbc1ef0b",
+   "bytes": 468,
+   "gitBlob": "86f7d7da3ff2828b37aedfeb5147ad06df23ba4f",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": ".github/workflows/ci.yml",
+   "sha256": "be25d04161c6903e362655206ae54919351f9851f9c0721ecc78dc2cacbdd7d3",
+   "bytes": 863,
+   "gitBlob": "678faee1a0d113acd8a42cafe3252f97fb828a21",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": ".gitignore",
+   "sha256": "2f9aebd7a15d0a9e62d69bff1c888bb93ec5eab506a9db272de622defda4735c",
+   "bytes": 30,
+   "gitBlob": "3c4593898b1d436e8bae6bcf93d33dfdf968ea61",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": ".markdownlint-cli2.jsonc",
+   "sha256": "a3212a84abadb174ace40de8bd04c2957643d7eb406f1df3eb00c402feaa4d87",
+   "bytes": 856,
+   "gitBlob": "94c85661447a6e59e6f89fe75a8ca5a176252d2d",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "CHANGELOG.md",
+   "sha256": "6ec07a809cef4dd44f44c9793bab01ab0c1e0e98d4acb68663fda806c8afa5a2",
+   "bytes": 2134,
+   "gitBlob": "fe3fb8f89c4909d64ee6698f1558edce52162b1f",
+   "lastCommit": "c6bc297235d5cc04dd40596603f1982a57f4eb09 2026-08-08 chore(canon): STK-CAN-006 Proposed -> Approved, cut v0.2.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "CODEOWNERS",
+   "sha256": "65372947d91d2d81432b5d8b0dd4259032e0deb5410714ed2892fe5487982a4d",
+   "bytes": 398,
+   "gitBlob": "bd6f194832f36cd93f6d17a96dfa087eafc5d1a6",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "CONTRIBUTING.md",
+   "sha256": "3236af2e811b1e9f59625217027729b3b9cec78a9269d06d458c923b20379a7e",
+   "bytes": 1327,
+   "gitBlob": "6ebc44f732a35c03ecce887ef5d7eade5d8244c3",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "LICENSE",
+   "sha256": "221e0715d17e8019196293d00796f2798041b174b98aecf1d434f4f49e80d9fd",
+   "bytes": 341,
+   "gitBlob": "6c5ee633843545f5e68cbf1db1c7fb360fc0523c",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "README.md",
+   "sha256": "9df4303ab51f3f3caaf0e0e81b1c1609f8cd996949a068a338ce50d70bdf05e6",
+   "bytes": 1510,
+   "gitBlob": "46fca2d883308a53538e03b16549bf8d4ee9c161",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "alignment/README.md",
+   "sha256": "c6f0e963734df68088bb4a3c178d68dd124408f9863b320c950ce689aad4ebf6",
+   "bytes": 838,
+   "gitBlob": "f307d1a3949b03dc8e77844d2139dac92e2392db",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "canon-manifest.json",
+   "sha256": "900b62e01e13de44717c332fcf9b75bbd263510ccac92353274e375a5c67c11f",
+   "bytes": 1052,
+   "gitBlob": "c209e696845e969f271e6ec8e4c2437fd4d159f1",
+   "lastCommit": "c6bc297235d5cc04dd40596603f1982a57f4eb09 2026-08-08 chore(canon): STK-CAN-006 Proposed -> Approved, cut v0.2.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "dynamics/README.md",
+   "sha256": "3c8d0d9aebc09e9c3ee2d1cc755a4d0eb303b8c8a92d2d5a4e00b9756f551a12",
+   "bytes": 836,
+   "gitBlob": "d7ebfe26fc790459ff4d18eda1e91115e34a8fec",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "human-questions/README.md",
+   "sha256": "5f425eee1a9e0f1665d65e97a5f4ac74ac23fa1df07bc887af47681be1d9ef64",
+   "bytes": 965,
+   "gitBlob": "41ac36b8c280946289e6519e88a404a0e617f784",
+   "lastCommit": "85bcfb0b44dab5e4859b7b33496dd77c8a5bf0bc 2026-08-08 chore(canon): STK-CAN-001..005 Proposed -> Approved, cut v0.1.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "human-questions/STK-CAN-003-living-vrindavan-human-questions.md",
+   "sha256": "17cf17085e4eec6efdf083b4fd1f1cb5624f877dd0aa79b32e4552ce163b2aaa",
+   "bytes": 2141,
+   "gitBlob": "5d83ce62f074b70e68f8517b09516c44bcf17c26",
+   "lastCommit": "85bcfb0b44dab5e4859b7b33496dd77c8a5bf0bc 2026-08-08 chore(canon): STK-CAN-001..005 Proposed -> Approved, cut v0.1.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "living-laws/README.md",
+   "sha256": "9d30de5d60576daae56b164c31567a12e50dde04590b98ceb380e166e1d4fde8",
+   "bytes": 1078,
+   "gitBlob": "05d7d5e9ea91fda347e9999a65cbef65a6377ef9",
+   "lastCommit": "85bcfb0b44dab5e4859b7b33496dd77c8a5bf0bc 2026-08-08 chore(canon): STK-CAN-001..005 Proposed -> Approved, cut v0.1.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "living-laws/STK-CAN-004-living-world-privacy-principle.md",
+   "sha256": "8ad2fa44d8a8aceab51238a9f7e76bc122c3a5435e2cf0e5d2f9e42baa30b6f7",
+   "bytes": 1963,
+   "gitBlob": "9135a3ebe9eecfc46f1887839b99d3590a1febe8",
+   "lastCommit": "85bcfb0b44dab5e4859b7b33496dd77c8a5bf0bc 2026-08-08 chore(canon): STK-CAN-001..005 Proposed -> Approved, cut v0.1.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "living-laws/STK-CAN-005-living-world-renderer-principle.md",
+   "sha256": "48b3497958051923b74672afc61adbebc5419729174fb1ed3e1f35fa444d7597",
+   "bytes": 1656,
+   "gitBlob": "3d22628ff314a110f24a1eba6905a526f6b8fbd5",
+   "lastCommit": "85bcfb0b44dab5e4859b7b33496dd77c8a5bf0bc 2026-08-08 chore(canon): STK-CAN-001..005 Proposed -> Approved, cut v0.1.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "operators/README.md",
+   "sha256": "4aeef3cc9169381003171a7828e893770eab5e45b0221aa361f1425539ed566d",
+   "bytes": 838,
+   "gitBlob": "5954a5bbb2508edb30d3685783e5da43427a6e24",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "registry.md",
+   "sha256": "d37fc3d2006bb4e4e47cbaa5474734ea6ce5342dd143825913d150bcec1dc4d3",
+   "bytes": 2891,
+   "gitBlob": "0229a3661c0882d7629980e670d92819a70ae6bd",
+   "lastCommit": "c6bc297235d5cc04dd40596603f1982a57f4eb09 2026-08-08 chore(canon): STK-CAN-006 Proposed -> Approved, cut v0.2.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "sacred-geometry/README.md",
+   "sha256": "770437a8afd5fa2617c6eb14fe38d537baca53c255f56583a42ca2ab6116b369",
+   "bytes": 850,
+   "gitBlob": "afcac6abd5df45948d7c5f1707249d4d1d0a5fcf",
+   "lastCommit": "ca69fab225b77f50b02c19ea00819cff697b7aee 2026-08-04 Scaffold studiok-canon: pillar stubs, registry, manifest, CI"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "world-design/README.md",
+   "sha256": "4bac74826ce2b0beca368caaa02ad44133300866dfa25a88b309088ed4effa78",
+   "bytes": 956,
+   "gitBlob": "5a9962e08d5fb49be5516e2231658f2b072b670d",
+   "lastCommit": "85bcfb0b44dab5e4859b7b33496dd77c8a5bf0bc 2026-08-08 chore(canon): STK-CAN-001..005 Proposed -> Approved, cut v0.1.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "world-design/STK-CAN-001-living-vrindavan-world-design.md",
+   "sha256": "474692a9b9b051a28b9bd8866e59b89d23b0403e3619589ea33ce1c67d3608bf",
+   "bytes": 4397,
+   "gitBlob": "cf82d44d8d3c54a180ee665cbd3c147e2ce66428",
+   "lastCommit": "85bcfb0b44dab5e4859b7b33496dd77c8a5bf0bc 2026-08-08 chore(canon): STK-CAN-001..005 Proposed -> Approved, cut v0.1.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "world-design/STK-CAN-006-living-vrindavan-seasonal-identity.md",
+   "sha256": "eb013d2cacd72b0bc19f5ebadd677655f1e5681dacb41f0c712418e6706f1959",
+   "bytes": 3755,
+   "gitBlob": "879d7856b1fcaed7dcbc4739098ad0a930becb93",
+   "lastCommit": "c6bc297235d5cc04dd40596603f1982a57f4eb09 2026-08-08 chore(canon): STK-CAN-006 Proposed -> Approved, cut v0.2.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "world-philosophy/README.md",
+   "sha256": "3283029884617067e1d5a1d63a87dfdf977f69718356559666d9b7b45d0e9e07",
+   "bytes": 973,
+   "gitBlob": "738c06d2f93a171ef7ce86ccc30464012dd28126",
+   "lastCommit": "85bcfb0b44dab5e4859b7b33496dd77c8a5bf0bc 2026-08-08 chore(canon): STK-CAN-001..005 Proposed -> Approved, cut v0.1.0"
+  },
+  {
+   "set": "S4-studiok-canon-c6bc297",
+   "path": "world-philosophy/STK-CAN-002-living-vrindavan-experience-principles.md",
+   "sha256": "4c3ad65cb0cacb7f9a1dedc07c949a466bd90e007c605a6249bd32420551af33",
+   "bytes": 2028,
+   "gitBlob": "d62ba55040e1a8b77626df7da6b618cf93d6e4f8",
+   "lastCommit": "85bcfb0b44dab5e4859b7b33496dd77c8a5bf0bc 2026-08-08 chore(canon): STK-CAN-001..005 Proposed -> Approved, cut v0.1.0"
+  }
+ ]
+}

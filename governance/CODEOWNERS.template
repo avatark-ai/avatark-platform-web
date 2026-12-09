@@ -1,0 +1,16 @@
+# AVK-FACE-CANON-RECONCILIATION-01 CR18 — G-4 preparation ONLY. INACTIVE.
+# GitHub reads CODEOWNERS only from /, /docs or /.github; this template lives in /governance and has no effect.
+# No owner identities are invented. To activate, the owner supplies the reviewers for each path, replaces every
+# <OWNER-REQUIRED> with real GitHub handles or teams, and moves the file to .github/CODEOWNERS in a reviewed change.
+#
+# Protected institutional content (V1-I preservation pins; G-1)
+/content/foundation/                    <OWNER-REQUIRED>
+/lib/content/                           <OWNER-REQUIRED>
+# Release scope, guards and gates (I-3..I-8)
+/lib/release/                           <OWNER-REQUIRED>
+/proxy.ts                               <OWNER-REQUIRED>
+# Canon reconciliation candidates and recovered Canon reader sources
+/lib/face/canon/                        <OWNER-REQUIRED>
+# Restricted editorial candidates and manuscript receiving
+/lib/face/v3/editorial/                 <OWNER-REQUIRED>
+/lib/face/v3/receiving/                 <OWNER-REQUIRED>
