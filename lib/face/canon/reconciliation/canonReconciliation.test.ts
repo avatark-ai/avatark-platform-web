@@ -177,3 +177,22 @@ test('CR-R (env CANON_RECOVERY_DIR + CANON_INTAKE_DIR + CANON_REGISTER_TOOL): re
     for (const p of SACRED_GEOMETRY_PLATES.plates) assert.equal(sha(readFileSync(join(tmp, SG_READER_SOURCE_DIR, `${p.slug}.md`))), p.reader.sha256)
   } finally { rmSync(tmp, { recursive: true, force: true }) }
 })
+
+test('CR-13 (CR17, WorldK F-WI-01 / OD-WI-03): an adaptation with the ruling class but a different basis is refused (fail-closed)', () => {
+  const proj = JSON.parse(readFileSync('lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.3.0.json', 'utf8'))
+  const n = { ...proj.worlds[0].narratives[0], editorial: { state: 'PUBLISHED' }, adaptation: proj.governance.classification.adaptation }
+  assert.deepEqual(classificationCodes(n, true), [])
+  assert.deepEqual(classificationCodes({ ...n, adaptation: { ...n.adaptation, basis: 'A different basis text.' } }, true), ['CLASSIFICATION_ADAPTATION_BASIS_CONFLICT'])
+  assert.deepEqual(classificationCodes({ ...n, adaptation: { ...n.adaptation, class: 'SOURCE_RETELLING' } }, true), ['CLASSIFICATION_ADAPTATION_CONFLICT'], 'class conflict reported once, not also as basis conflict')
+  assert.deepEqual(classificationCodes({ ...n, adaptation: { ...n.adaptation, basis: 'x' } }, false), [], 'synthetic payloads keep WorldK verdicts (no register rules)')
+})
+
+test('CR-WI (env WORLDK_WI_REPORT): the WorldK-emitted projection 0.4.0 (851ef98, C-1) is compatible with Face receiving; a changed basis is refused', { skip: !process.env.WORLDK_WI_REPORT && 'set WORLDK_WI_REPORT' }, () => {
+  const f = join(process.env.WORLDK_WI_REPORT!, 'receiving/living-forest-governed-projection.local.0.4.0.json')
+  const b = readFileSync(f); assert.equal(sha(b), '0c9e5608e30b136fc58232aad6a8b67ac3674eeb651ced11a56dc5568491d0a9')
+  const j = JSON.parse(b.toString()); const n = j.worlds[0].narratives[0]
+  assert.deepEqual(n.adaptation, j.governance.classification.adaptation)
+  assert.deepEqual(classificationCodes(n, true), [])
+  assert.deepEqual(classificationCodes({ ...n, editorial: { state: 'PUBLISHED' } }, true), [])
+  assert.deepEqual(classificationCodes({ ...n, adaptation: { ...n.adaptation, basis: 'changed' } }, true), ['CLASSIFICATION_ADAPTATION_BASIS_CONFLICT'])
+})

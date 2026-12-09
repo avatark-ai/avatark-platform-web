@@ -13,7 +13,9 @@ import { approveSynthetic } from './testing/syntheticApprovals.ts'
 // AVK-FACE-CANON-INSTITUTIONAL-01 CI03 (CC-AM-05 classification) and CI04 (F-WE-02 non-string diagnostics).
 const FOREST = 'living-forest'
 const clone = (x: unknown): any => JSON.parse(JSON.stringify(x))
-const ADAPT = { class: 'CREATIVE_ADAPTATION', basis: 'CC-AM-05' }
+// CR17 (F-WI-01): a conforming record carries the IN_FORCE ruling's exact adaptation (class AND basis), so the fixture is
+// taken from the pinned register rather than a placeholder basis.
+const ADAPT = WORLDK_CLASSIFICATION_REGISTER.decisions.flatMap((d) => d.rulings as any[]).find((r) => r.narrativeId === 'nar:ramayana')!.adaptation
 const PUB = { state: 'PUBLISHED' }
 /** The governed projection, made showable apart from classification, as a SYNTHETIC payload with synthetic approvals. */
 function showable(mut: (n: any) => void = () => {}) {

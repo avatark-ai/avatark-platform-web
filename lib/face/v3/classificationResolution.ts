@@ -34,6 +34,9 @@ export type ClassificationCode =
   | 'CLASSIFICATION_IDENTITY_MISMATCH'
   | 'CLASSIFICATION_KIND_CONFLICT'
   | 'CLASSIFICATION_ADAPTATION_CONFLICT'
+  /** Face-only (CR17, WorldK F-WI-01 / OD-WI-03): the record carries the ruling's class but a different basis. WorldK's
+   *  receiver refuses this as RX_ADAPTATION_RULING_CONTRADICTION; its validator compares the class only. */
+  | 'CLASSIFICATION_ADAPTATION_BASIS_CONFLICT'
 
 interface Ruling { narrativeId: string; lineageIds: string[]; identityTitles: string[]; kind: string; adaptation: { class: string; basis: string }; adaptationValueStanding: string }
 interface Decision { id: string; status: string; text: string; decidedBy: string; decidedAt: string; recordedFrom: string; synthetic?: boolean; rulings: Ruling[] }
@@ -128,6 +131,7 @@ export function classificationCodes(s: ClassificationSubject, real: boolean, reg
     if (s.kind !== hit.ruling.kind) codes.push('CLASSIFICATION_KIND_CONFLICT')
     const a = isRec(s.adaptation) ? s.adaptation : {}
     if (a.class !== hit.ruling.adaptation.class) codes.push('CLASSIFICATION_ADAPTATION_CONFLICT')
+    else if (s.adaptation !== undefined && a.basis !== hit.ruling.adaptation.basis) codes.push('CLASSIFICATION_ADAPTATION_BASIS_CONFLICT')
   }
   return codes
 }
