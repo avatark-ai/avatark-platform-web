@@ -1,0 +1,46 @@
+{
+  "schema": "avk-face-owner-decision-crosswalk/1.0.0",
+  "gate": "AVK-FACE-WORLDK-INTEGRATION-01",
+  "status": "RESTRICTED_ENGINEERING_GOVERNANCE",
+  "publicationAuthorized": false,
+  "$comment": "FI02. The directive cites CC-OD01–CC-OD06 and CC-OD12 as its authority and refers to 'the twelve owner decisions'. Their per-item wording was NOT included in the directive and no copy exists in the workspace. Each slot therefore records the citation only; no wording, scope or effect is inferred. The CC-OD-01..08 series recorded on 2026-12-08 (AVK-FACE-V32-CONTENT-CONVERGENCE-01 doc 03) uses a hyphenated numbering, and its identity with this series is NOT asserted.",
+  "decisions": [
+    { "id": "CC-OD01", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD02", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD03", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD04", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD05", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD06", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD07", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD08", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD09", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD10", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD11", "citedByDirective": false, "wording": null, "wordingStatus": "NOT_RECEIVED" },
+    { "id": "CC-OD12", "citedByDirective": true, "wording": null, "wordingStatus": "NOT_RECEIVED" }
+  ],
+  "operativeRestrictions": {
+    "$comment": "Engineering governance actually in force for this gate: the directive's own restriction text, verbatim.",
+    "source": "AVK-FACE-WORLDK-INTEGRATION-01 directive, Restrictions and Inter-lane coordination",
+    "rules": [
+      "No push, merge, deploy, publication or public route activation.",
+      "Do not modify protected Preview #4 or Preview #5.",
+      "Do not expose restricted Canon readers, axioms, Founder manuscripts or unapproved Living Forest material.",
+      "Do not invent missing Canon Books, Founder Journey manuscripts, Foundation manuscripts or Stories.",
+      "Preserve both Living Spiral versions and the ratified contemporary Wisdom presentation.",
+      "WorldK engineering is the projection authority.",
+      "Do not modify the WorldK repository.",
+      "If WorldK delivers a different version, report the additional authorization requirement rather than silently re-pin."
+    ]
+  },
+  "preservedOpenDecisions": {
+    "$comment": "Historical Canon and editorial decisions that stay OPEN. None is closed by this gate.",
+    "ids": ["OD-H-01", "OD-CI-01", "OD-CI-02", "OD-CI-03", "OD-CI-04", "OD-CI-05", "OD-CI-06", "OD-CI-07", "OD-CI-08", "OD-CI-09", "OD-CI-10", "OD-CR-01", "OD-CR-02", "OD-CR-03", "OD-CR-04", "OD-CR-05", "OD-CR-06", "OD-CR-07", "OD-CR-08", "OD-WI-01"]
+  },
+  "protectedBaselines": {
+    "preview4": "266df1776e168ed9d1f2f78a82306133a594e5a0",
+    "preview5Candidate": "c6806df18312b754e1cecad84f34a8c176a55484",
+    "preview5Tag": "avk-face-preview5-candidate-fh16",
+    "ciSuccessor": "ebcca7329e7ad8b11ae5a54d8339fc415a4aecec",
+    "crSuccessor": "f6787a30dc7c27c3f81ebbaa6acf7e05cb88288f"
+  }
+}
