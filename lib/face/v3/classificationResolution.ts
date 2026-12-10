@@ -8,7 +8,7 @@
 //     schema error; Face previously did not check kind at all);
 //   - for real payloads the pinned WorldK classification register is the only register (no caller substitution).
 // Synthetic payloads keep WorldK's rule that publication-time classification checks apply to real data only.
-// AVK-FACE-WORLDK-INTEGRATION-02 FI12 (OD-FI-02 → OD-PQ-03, PG01–PG05): the pinned register is 1.1.0, the exact register WorldK
+// FI12 (OD-PQ-03, WorldK PG01–PG05): the pinned register is 1.1.0, the exact register WorldK
 // binds to projection 0.5.0 (PROJECTION_VERSION_REGISTER, WorldK f4a32b9). 1.0.0 is kept byte-identical as the rollback register
 // bound to projection 0.4.0. The registers differ only in governance: CC-AM-05 SUPERSEDED, CC-PQ01-WS03 IN_FORCE with the same
 // kind, class and basis, so every narrative resolves identically under either.
@@ -22,14 +22,14 @@ export const CLASSIFICATION_STATUSES = ['IN_FORCE', 'SUPERSEDED', 'REVOKED'] as 
 export const CLASSIFICATION_REF = /^(?:CC|OD)-[A-Z0-9]+(?:-[A-Z0-9]+)*$/
 
 /** Byte identity of the pinned register (WorldK d0dbeb6/f4a32b9 lib/worldk/narrative/classifications.1.1.0.data.json, delivered in the
- *  AVK-WORLDK-PROJECTION-QUALIFICATION-01 handoff). `rollback` is the previous pin, still bound to projection 0.4.0. */
+ *  shared WorldK projection handoff). `rollback` is the previous pin, still bound to projection 0.4.0. */
 export const WORLDK_CLASSIFICATION_REGISTER_PIN = {
   file: 'lib/face/v3/receiving/worldk/narrative-classification-register.1.1.0.json',
   sha256: 'a1ea8edda97daa094ec5e80a1e8278020a4b7dc6a7090b3cf28e3df35d9371e6',
   version: '1.1.0',
-  source: '_handoffs/shared/worldk-to-face/AVK-WORLDK-PROJECTION-QUALIFICATION-01/narrative-classification-register.1.1.0.json (worldk-web 1ce68a7; unchanged at f4a32b9)',
+  source: 'worldk-web lib/worldk/narrative/classifications.1.1.0.data.json @ 1ce68a7 (unchanged at f4a32b9), via the shared WorldK projection handoff',
   decision: 'CC-PQ01-WS03',
-  authority: 'OD-PQ-03 via OD-FI-02 (AVK-FACE-WORLDK-INTEGRATION-02)',
+  authority: 'OD-PQ-03',
   rollback: {
     file: 'lib/face/v3/receiving/worldk/narrative-classification-register.1.0.0.json',
     sha256: 'f7a31a67e6f4d315636d1ae4ebeb48c77e6a51d86794c20b51bd83e2827823e7',
