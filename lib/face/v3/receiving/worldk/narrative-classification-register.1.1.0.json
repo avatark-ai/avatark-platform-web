@@ -1,0 +1,59 @@
+{
+  "schema": "worldk-narrative-classification-register/1.0.0",
+  "version": "1.1.0",
+  "note": "Central Command and owner classification rulings (AVK-WORLDK-EDITORIAL-INTAKE-01 WE03). A ruling sets kind and the separate adaptation axis for one narrative identity. It never approves text, never grants publication and never satisfies provenance, sensitivity, community review or rights. Version 1.1.0 (AVK-WORLDK-PROJECTION-QUALIFICATION-01 WS03) supersedes 1.0.0; 1.0.0 is preserved unchanged in classifications.data.json.",
+  "decisions": [
+    {
+      "id": "CC-AM-05",
+      "status": "SUPERSEDED",
+      "text": "Classify Ramayana as traditional narrative with a separate adaptation classification.",
+      "decidedBy": "AvatarK Central Command (ratified owner decision)",
+      "decidedAt": "2026-12-08",
+      "recordedFrom": "AVK-WORLDK-EDITORIAL-INTAKE-01 directive, section 'Ratified owner decisions'",
+      "rulings": [
+        {
+          "narrativeId": "nar:ramayana",
+          "lineageIds": [
+            "sc:ramayana"
+          ],
+          "identityTitles": [
+            "The Ramayana",
+            "Ramayana"
+          ],
+          "kind": "TRADITIONAL",
+          "adaptation": {
+            "class": "CREATIVE_ADAPTATION",
+            "basis": "CC-AM-05 requires a separate adaptation classification. Value derived from owner-approved copy: F7-SC-R4 'Inspired by the Ramayana epic tradition, drawing on the Valmiki Ramayana and other traditions where specifically identified.' (sha256 f7250ec316074db7697f6b5f0996a8802f3aaefd36c6e006b2667adb3de6d795) and the W2 Atlas master's separation of 'In the Story' (epic tradition) from 'Our Reconstruction' (StudioK's artistic interpretation) (sha256 dea477ad0bb47a5920fa48133bec8efd862947d52e7919abb6dc406bbbed83ac)."
+          },
+          "adaptationValueStanding": "DERIVED"
+        }
+      ]
+    },
+    {
+      "id": "CC-PQ01-WS03",
+      "status": "IN_FORCE",
+      "text": "Apply CREATIVE_ADAPTATION classification to the eligible Ramayana candidate, preserving its documented adaptation basis. Do not invent missing source evidence.",
+      "decidedBy": "AvatarK Central Command (directive authority cited: CC-OD05, CC-OD06, CC-OD07; per-item text not received)",
+      "decidedAt": "2026-12-09",
+      "recordedFrom": "AVK-WORLDK-PROJECTION-QUALIFICATION-01 directive, assignment WS03 (verbatim). Supersedes CC-AM-05 for nar:ramayana: kind and basis unchanged, the adaptation class is now the decision's own words.",
+      "rulings": [
+        {
+          "narrativeId": "nar:ramayana",
+          "lineageIds": [
+            "sc:ramayana"
+          ],
+          "identityTitles": [
+            "The Ramayana",
+            "Ramayana"
+          ],
+          "kind": "TRADITIONAL",
+          "adaptation": {
+            "class": "CREATIVE_ADAPTATION",
+            "basis": "CC-AM-05 requires a separate adaptation classification. Value derived from owner-approved copy: F7-SC-R4 'Inspired by the Ramayana epic tradition, drawing on the Valmiki Ramayana and other traditions where specifically identified.' (sha256 f7250ec316074db7697f6b5f0996a8802f3aaefd36c6e006b2667adb3de6d795) and the W2 Atlas master's separation of 'In the Story' (epic tradition) from 'Our Reconstruction' (StudioK's artistic interpretation) (sha256 dea477ad0bb47a5920fa48133bec8efd862947d52e7919abb6dc406bbbed83ac)."
+          },
+          "adaptationValueStanding": "RULED"
+        }
+      ]
+    }
+  ]
+}

@@ -19,8 +19,14 @@
 // verification (projectionIntake.ts: ACCEPT_FOR_REPIN). 0.4.0 carries `narrative.adaptation` (gap C-1 closed); every state is
 // unchanged (IN_REVIEW, LOCAL_INTEGRATION_ONLY). 0.3.0 is kept byte-identical as lineage and rollback. 0.5.0 is NOT pinned:
 // it is a different version (FI04 rule) and needs its authorization confirmed for this lane (OD-PQ-02).
+// AVK-FACE-WORLDK-INTEGRATION-02 FI12 (OD-FI-01 resolved through OD-PQ-02 "Authorize restricted Face re-pin to projection 0.5.0,
+// retaining 0.4.0 as rollback and requiring integrated regression"): re-pinned to projection 0.5.0 from the same immutable handoff
+// after intake verification (ACCEPT_FOR_REPIN, bound register 1.1.0). 0.5.0 differs from 0.4.0 in governance only (CC-PQ01-WS03
+// RULED); the narrative records, adaptation basis, approved text and every state are byte-identical. 0.4.0 is the tested rollback
+// (LIVING_FOREST_GOVERNED_PROJECTION_ROLLBACK, register 1.0.0); 0.3.0 and 0.2.0 stay as lineage.
 import data from './livingForestChapters.od-wr-04.json' with { type: 'json' }
-import governed from './receiving/worldk/living-forest-governed-projection.local.0.4.0.json' with { type: 'json' }
+import governed from './receiving/worldk/living-forest-governed-projection.local.0.5.0.json' with { type: 'json' }
+import rollbackGoverned from './receiving/worldk/living-forest-governed-projection.local.0.4.0.json' with { type: 'json' }
 import { WORLDK_APPROVAL_REGISTER, textSha256 } from './approvalResolution.ts'
 import { explainProjectionApprovals, resolveWorldNarratives, type RecordApproval, type ResolveOptions } from './worldNarratives.ts'
 
@@ -56,16 +62,32 @@ export type ChapterSurface =
 
 /** FH05: receiving identity of the governed WorldK projection (NQ21). LOCAL_INTEGRATION_ONLY; bytes pinned by test. */
 export const LIVING_FOREST_GOVERNED_PROJECTION_PIN = Object.freeze({
-  path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.4.0.json',
-  sha256: '0c9e5608e30b136fc58232aad6a8b67ac3674eeb651ced11a56dc5568491d0a9',
-  documentVersion: '0.4.0',
-  source: '_handoffs/shared/worldk-to-face/AVK-WORLDK-PROJECTION-QUALIFICATION-01/living-forest-governed-projection.local.0.4.0.json',
-  manifest: 'worldk-governed-projection-export-manifest/1.0.0 (producerCommit 851ef98caab8d22cbacf2860fdc7d565981af4e4; all activation false)',
-  authority: 'CC-OD05',
-  supersedes: { path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.3.0.json', sha256: '4065a53e5170af3494210f44411d1bfff5eb399866ddb4b8200df0e3571eb9b8' },
-  lineage: [{ path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.2.0.json', sha256: '7c420459dbcb35ef182ad18f2f9eb8153f221e9379087e9b81910590f8f96988' }],
+  path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.5.0.json',
+  sha256: '8969e3d7e242772771dfe60e6959910fd6548fc9f0cd1473e55e606b768c11be',
+  bytes: 10437,
+  documentVersion: '0.5.0',
+  classificationRegister: { version: '1.1.0', sha256: 'a1ea8edda97daa094ec5e80a1e8278020a4b7dc6a7090b3cf28e3df35d9371e6', inForceDecision: 'CC-PQ01-WS03' },
+  source: '_handoffs/shared/worldk-to-face/AVK-WORLDK-PROJECTION-QUALIFICATION-01/living-forest-governed-projection.local.0.5.0.json',
+  manifest: 'worldk-governed-projection-export-manifest/1.0.0 (producerCommit 1ce68a761a48f348ef77318bab0e7301d49040f4; all activation false)',
+  authority: 'OD-PQ-02',
+  /** FI12: the tested rollback (previous pin, CC-OD05). Restoring it is a revert of the FI12 commit; bytes kept identical. */
+  rollback: {
+    path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.4.0.json',
+    sha256: '0c9e5608e30b136fc58232aad6a8b67ac3674eeb651ced11a56dc5568491d0a9',
+    bytes: 10335,
+    documentVersion: '0.4.0',
+    classificationRegister: { version: '1.0.0', sha256: 'f7a31a67e6f4d315636d1ae4ebeb48c77e6a51d86794c20b51bd83e2827823e7', inForceDecision: 'CC-AM-05' },
+    authority: 'CC-OD05',
+  },
+  supersedes: { path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.4.0.json', sha256: '0c9e5608e30b136fc58232aad6a8b67ac3674eeb651ced11a56dc5568491d0a9' },
+  lineage: [
+    { path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.3.0.json', sha256: '4065a53e5170af3494210f44411d1bfff5eb399866ddb4b8200df0e3571eb9b8' },
+    { path: 'lib/face/v3/receiving/worldk/living-forest-governed-projection.local.0.2.0.json', sha256: '7c420459dbcb35ef182ad18f2f9eb8153f221e9379087e9b81910590f8f96988' },
+  ],
 } as const)
 export const LIVING_FOREST_GOVERNED_PROJECTION: unknown = governed
+/** FI12 rollback projection 0.4.0 (CC-OD05). Not read by any surface; exercised by the rollback tests only. */
+export const LIVING_FOREST_GOVERNED_PROJECTION_ROLLBACK: unknown = rollbackGoverned
 
 /**
  * The only way a public surface may obtain these chapters. Fail-closed, in order:

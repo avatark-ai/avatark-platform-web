@@ -1,0 +1,244 @@
+{
+  "schema": "worldk-face-narrative-projection/0.2.0",
+  "synthetic": false,
+  "source": {
+    "registrySchema": "worldk-narrative-registry/0.2.0",
+    "registrySha256": "4726de4e437207c48ec052179ea588ccc4fc5c1688d7291d5fb1a15f00501347",
+    "publishedAt": "2026-12-08T00:00:00Z",
+    "approvalRef": "OD-WR-04"
+  },
+  "worlds": [
+    {
+      "world": "living-forest",
+      "collections": [],
+      "narratives": [
+        {
+          "id": "nar:ramayana",
+          "title": "The Ramayana",
+          "kind": "TRADITIONAL",
+          "adaptation": {
+            "class": "CREATIVE_ADAPTATION",
+            "basis": "CC-AM-05 requires a separate adaptation classification. Value derived from owner-approved copy: F7-SC-R4 'Inspired by the Ramayana epic tradition, drawing on the Valmiki Ramayana and other traditions where specifically identified.' (sha256 f7250ec316074db7697f6b5f0996a8802f3aaefd36c6e006b2667adb3de6d795) and the W2 Atlas master's separation of 'In the Story' (epic tradition) from 'Our Reconstruction' (StudioK's artistic interpretation) (sha256 dea477ad0bb47a5920fa48133bec8efd862947d52e7919abb6dc406bbbed83ac)."
+          },
+          "editorial": {
+            "state": "IN_REVIEW"
+          },
+          "primaryWorld": "living-forest",
+          "provenance": {
+            "traditions": [],
+            "sensitivity": "UNASSESSED",
+            "communityReview": "NOT_STARTED"
+          },
+          "expressions": [],
+          "chapters": [
+            {
+              "id": "chp:ramayana/chitrakoot-and-dandakaranya",
+              "order": 1,
+              "title": "Forest of Exile",
+              "editorial": {
+                "state": "APPROVED",
+                "approvalRef": "OD-WR-04",
+                "approvedOn": "2026-12-08"
+              }
+            },
+            {
+              "id": "chp:ramayana/panchavati-and-godavari",
+              "order": 2,
+              "title": "Forest of Memory",
+              "editorial": {
+                "state": "APPROVED",
+                "approvalRef": "OD-WR-04",
+                "approvedOn": "2026-12-08"
+              }
+            },
+            {
+              "id": "chp:ramayana/jatayu-and-lepakshi",
+              "order": 3,
+              "title": "Forest of Sacrifice",
+              "editorial": {
+                "state": "APPROVED",
+                "approvalRef": "OD-WR-04",
+                "approvedOn": "2026-12-08"
+              }
+            },
+            {
+              "id": "chp:ramayana/shabari-and-kishkindha",
+              "order": 4,
+              "title": "Forest of Search",
+              "editorial": {
+                "state": "APPROVED",
+                "approvalRef": "OD-WR-04",
+                "approvedOn": "2026-12-08"
+              }
+            },
+            {
+              "id": "chp:ramayana/forest-meets-the-sea",
+              "order": 5,
+              "title": "Forest Meets the Sea",
+              "editorial": {
+                "state": "APPROVED",
+                "approvalRef": "OD-WR-04",
+                "approvedOn": "2026-12-08"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvedText": [
+    {
+      "registryChapterId": "chp:ramayana/chitrakoot-and-dandakaranya",
+      "field": "title",
+      "textId": "F7-CH1-T",
+      "text": "Forest of Exile",
+      "sha256": "0bf6cd068c7ff9c6d71df5a735cda72617d08f067dafa43893decbfa1f24c86a"
+    },
+    {
+      "registryChapterId": "chp:ramayana/chitrakoot-and-dandakaranya",
+      "field": "hook",
+      "textId": "F7-CH1-H",
+      "text": "Leaving home, three travelers learn to live within the forest.",
+      "sha256": "0db93ac70fd8ef8f33d83c1c55987cb74f48ac43c0fe1c5eca10cd4a48cd02a0"
+    },
+    {
+      "registryChapterId": "chp:ramayana/chitrakoot-and-dandakaranya",
+      "field": "intro",
+      "textId": "F7-CH1-I",
+      "text": "Rama, Sita and Lakshmana leave Ayodhya behind. In Chitrakoot and the deepening woods of Dandakaranya, exile becomes a new way of living.",
+      "sha256": "416ba19acee715c350efcd3e1878fe4e0dffeb2d51054f0a43dca1b721b35dad"
+    },
+    {
+      "registryChapterId": "chp:ramayana/panchavati-and-godavari",
+      "field": "title",
+      "textId": "F7-CH2-T",
+      "text": "Forest of Memory",
+      "sha256": "e92c552295eda5ac8171b3840cca68ccebab0067e6b128495bff742ad057759a"
+    },
+    {
+      "registryChapterId": "chp:ramayana/panchavati-and-godavari",
+      "field": "hook",
+      "textId": "F7-CH2-H",
+      "text": "A home in the forest, and a place the story never forgets.",
+      "sha256": "d01e5c14f1f8aae1e27bb9aba9ab35ef57655d80f86672405b62110e514d19cb"
+    },
+    {
+      "registryChapterId": "chp:ramayana/panchavati-and-godavari",
+      "field": "intro",
+      "textId": "F7-CH2-I",
+      "text": "At Panchavati, beside the Godavari, the forest becomes a home. Its beauty and its sorrow remain inseparable in the remembered journey.",
+      "sha256": "3ea59c016492c12210137a579f52a7273e80f8c373d2243f7fb4c1c8bcbbbe91"
+    },
+    {
+      "registryChapterId": "chp:ramayana/jatayu-and-lepakshi",
+      "field": "title",
+      "textId": "F7-CH3-T",
+      "text": "Forest of Sacrifice",
+      "sha256": "a6d03aa8111a9217a147c33c2801dee47237fe51ac5e3bdf2c6f78b47fdc682d"
+    },
+    {
+      "registryChapterId": "chp:ramayana/jatayu-and-lepakshi",
+      "field": "hook",
+      "textId": "F7-CH3-H",
+      "text": "Courage that is not measured only by victory.",
+      "sha256": "1b6b2ec7cc0bcbed40fbb7b436f909be2ae81f72ab8941c2b1813cdf45434bb4"
+    },
+    {
+      "registryChapterId": "chp:ramayana/jatayu-and-lepakshi",
+      "field": "intro",
+      "textId": "F7-CH3-I",
+      "text": "At Lepakshi the story remembers Jatayu, the guardian bird who confronted Ravana to protect Sita.",
+      "sha256": "9478528a480a2f3af743fae3386827779b07a6d7a178717d15893d8505cf9369"
+    },
+    {
+      "registryChapterId": "chp:ramayana/shabari-and-kishkindha",
+      "field": "title",
+      "textId": "F7-CH4-T",
+      "text": "Forest of Search",
+      "sha256": "5f3812e6ce46706a0911a9bd6beac402331331847c4254ecfe2079e455e31a74"
+    },
+    {
+      "registryChapterId": "chp:ramayana/shabari-and-kishkindha",
+      "field": "hook",
+      "textId": "F7-CH4-H",
+      "text": "The search for Sita becomes a shared purpose.",
+      "sha256": "59ebdba63e6e723dff75cdefa4da38f99ba842b0662347df83fe8498b3c33d0b"
+    },
+    {
+      "registryChapterId": "chp:ramayana/shabari-and-kishkindha",
+      "field": "intro",
+      "textId": "F7-CH4-I",
+      "text": "Through Pampa, Rishyamukha and Kishkindha, the search brings new encounters, friendship and alliance.",
+      "sha256": "965f186363291068a00af44de825a7aaf4b45cf1bdd40516e78804fe034013fd"
+    },
+    {
+      "registryChapterId": "chp:ramayana/forest-meets-the-sea",
+      "field": "title",
+      "textId": "F7-CH5-T",
+      "text": "Forest Meets the Sea",
+      "sha256": "945ee7c312e928446d1aa7e395087186d5870b3777c5ee5d58a6662190d5e714"
+    },
+    {
+      "registryChapterId": "chp:ramayana/forest-meets-the-sea",
+      "field": "hook",
+      "textId": "F7-CH5-H",
+      "text": "Beyond the forests lies the ocean, and the work of crossing it.",
+      "sha256": "7250b78ccc00928a2ded96c881fd98a531f360b62711af899d970ae851566422"
+    },
+    {
+      "registryChapterId": "chp:ramayana/forest-meets-the-sea",
+      "field": "intro",
+      "textId": "F7-CH5-I",
+      "text": "At Setu Shore the journey reaches the sea, where determination and collective effort prepare the way forward.",
+      "sha256": "a58e4138daa8ca361113cfd2adf72acaf04ed3d3535805e3407a090fef259d56"
+    }
+  ],
+  "governance": {
+    "$comment": "Ignored by Face rendering. States are mirrored from the validated WorldK document, never raised.",
+    "contract": "worldk-governed-narrative-projection/1.0.0",
+    "documentVersion": "0.5.0",
+    "mode": "LOCAL_INTEGRATION_ONLY",
+    "publicNarrative": false,
+    "media": false,
+    "runtime": false,
+    "restriction": "RESTRICTED_LOCAL_FACE_QUALIFICATION: never served, never deployed",
+    "classification": {
+      "narrativeId": "nar:ramayana",
+      "kind": "TRADITIONAL",
+      "adaptation": {
+        "class": "CREATIVE_ADAPTATION",
+        "basis": "CC-AM-05 requires a separate adaptation classification. Value derived from owner-approved copy: F7-SC-R4 'Inspired by the Ramayana epic tradition, drawing on the Valmiki Ramayana and other traditions where specifically identified.' (sha256 f7250ec316074db7697f6b5f0996a8802f3aaefd36c6e006b2667adb3de6d795) and the W2 Atlas master's separation of 'In the Story' (epic tradition) from 'Our Reconstruction' (StudioK's artistic interpretation) (sha256 dea477ad0bb47a5920fa48133bec8efd862947d52e7919abb6dc406bbbed83ac)."
+      },
+      "ruledBy": "CC-PQ01-WS03",
+      "binding": "ID",
+      "adaptationValueStanding": "RULED",
+      "$comment": "mirror of worlds[].narratives[].adaptation (C-1); never a second source"
+    },
+    "adaptationTrace": [
+      {
+        "narrativeId": "nar:ramayana",
+        "kind": "TRADITIONAL",
+        "emitted": {
+          "class": "CREATIVE_ADAPTATION",
+          "basis": "CC-AM-05 requires a separate adaptation classification. Value derived from owner-approved copy: F7-SC-R4 'Inspired by the Ramayana epic tradition, drawing on the Valmiki Ramayana and other traditions where specifically identified.' (sha256 f7250ec316074db7697f6b5f0996a8802f3aaefd36c6e006b2667adb3de6d795) and the W2 Atlas master's separation of 'In the Story' (epic tradition) from 'Our Reconstruction' (StudioK's artistic interpretation) (sha256 dea477ad0bb47a5920fa48133bec8efd862947d52e7919abb6dc406bbbed83ac)."
+        },
+        "decisionId": "CC-PQ01-WS03",
+        "binding": "ID",
+        "adaptationValueStanding": "RULED"
+      }
+    ],
+    "implementation": {
+      "repository": "worldk-web",
+      "worktree": "worldk-web-projection-qual-01",
+      "branch": "feature/worldk-projection-qualification-01",
+      "producer": "lib/worldk/narrative/projection.ts emitGovernedProjection",
+      "producerCommit": "1ce68a761a48f348ef77318bab0e7301d49040f4",
+      "pushed": false
+    },
+    "supersedes": {
+      "document": "living-forest-governed-projection.local.0.4.0.json",
+      "sha256": "0c9e5608e30b136fc58232aad6a8b67ac3674eeb651ced11a56dc5568491d0a9",
+      "reason": "CC-PQ01-WS03 rules the adaptation class (RULED) and supersedes CC-AM-05 (DERIVED); the narrative record, adaptation basis and approved text are unchanged"
+    }
+  }
+}

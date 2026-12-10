@@ -8,7 +8,12 @@
 //     schema error; Face previously did not check kind at all);
 //   - for real payloads the pinned WorldK classification register is the only register (no caller substitution).
 // Synthetic payloads keep WorldK's rule that publication-time classification checks apply to real data only.
-import register from './receiving/worldk/narrative-classification-register.1.0.0.json' with { type: 'json' }
+// AVK-FACE-WORLDK-INTEGRATION-02 FI12 (OD-FI-02 → OD-PQ-03, PG01–PG05): the pinned register is 1.1.0, the exact register WorldK
+// binds to projection 0.5.0 (PROJECTION_VERSION_REGISTER, WorldK f4a32b9). 1.0.0 is kept byte-identical as the rollback register
+// bound to projection 0.4.0. The registers differ only in governance: CC-AM-05 SUPERSEDED, CC-PQ01-WS03 IN_FORCE with the same
+// kind, class and basis, so every narrative resolves identically under either.
+import register from './receiving/worldk/narrative-classification-register.1.1.0.json' with { type: 'json' }
+import rollbackRegister from './receiving/worldk/narrative-classification-register.1.0.0.json' with { type: 'json' }
 
 export const CLASSIFICATION_REGISTER_SCHEMA = 'worldk-narrative-classification-register/1.0.0'
 export const NARRATIVE_KINDS = ['TRADITIONAL', 'ORIGINAL_PRODUCTION', 'SCIENTIFIC', 'PARTICIPATORY', 'UNCLASSIFIED'] as const
@@ -16,13 +21,26 @@ export const ADAPTATION_CLASSES = ['SOURCE_RETELLING', 'CREATIVE_ADAPTATION', 'N
 export const CLASSIFICATION_STATUSES = ['IN_FORCE', 'SUPERSEDED', 'REVOKED'] as const
 export const CLASSIFICATION_REF = /^(?:CC|OD)-[A-Z0-9]+(?:-[A-Z0-9]+)*$/
 
-/** Byte identity of the received register (WorldK a833965 lib/worldk/narrative/classifications.data.json). */
+/** Byte identity of the pinned register (WorldK d0dbeb6/f4a32b9 lib/worldk/narrative/classifications.1.1.0.data.json, delivered in the
+ *  AVK-WORLDK-PROJECTION-QUALIFICATION-01 handoff). `rollback` is the previous pin, still bound to projection 0.4.0. */
 export const WORLDK_CLASSIFICATION_REGISTER_PIN = {
-  file: 'lib/face/v3/receiving/worldk/narrative-classification-register.1.0.0.json',
-  sha256: 'f7a31a67e6f4d315636d1ae4ebeb48c77e6a51d86794c20b51bd83e2827823e7',
-  source: 'worldk-web feature/worldk-narrative-qualification-01 @ a83396535390f2372a26df13f2bcfdf19ff7323b',
-  decision: 'CC-AM-05',
+  file: 'lib/face/v3/receiving/worldk/narrative-classification-register.1.1.0.json',
+  sha256: 'a1ea8edda97daa094ec5e80a1e8278020a4b7dc6a7090b3cf28e3df35d9371e6',
+  version: '1.1.0',
+  source: '_handoffs/shared/worldk-to-face/AVK-WORLDK-PROJECTION-QUALIFICATION-01/narrative-classification-register.1.1.0.json (worldk-web 1ce68a7; unchanged at f4a32b9)',
+  decision: 'CC-PQ01-WS03',
+  authority: 'OD-PQ-03 via OD-FI-02 (AVK-FACE-WORLDK-INTEGRATION-02)',
+  rollback: {
+    file: 'lib/face/v3/receiving/worldk/narrative-classification-register.1.0.0.json',
+    sha256: 'f7a31a67e6f4d315636d1ae4ebeb48c77e6a51d86794c20b51bd83e2827823e7',
+    version: '1.0.0',
+    source: 'worldk-web feature/worldk-narrative-qualification-01 @ a83396535390f2372a26df13f2bcfdf19ff7323b',
+    decision: 'CC-AM-05',
+  },
 } as const
+
+/** WorldK PG03 binding (projection.ts PROJECTION_VERSION_REGISTER @ f4a32b9): one register version per projection version. */
+export const PROJECTION_VERSION_REGISTER: Readonly<Record<string, string>> = Object.freeze({ '0.4.0': '1.0.0', '0.5.0': '1.1.0' })
 
 export type ClassificationCode =
   | 'KIND_INVALID'
@@ -78,6 +96,13 @@ export function classificationRegisterProblems(reg: unknown): string[] {
 }
 
 export const WORLDK_CLASSIFICATION_REGISTER: ClassificationRegister = register as ClassificationRegister
+/** FI12 rollback register (1.0.0, CC-AM-05 IN_FORCE). Used only with the rollback projection 0.4.0. */
+export const WORLDK_CLASSIFICATION_REGISTER_ROLLBACK: ClassificationRegister = rollbackRegister as ClassificationRegister
+/** The pinned register for a projection version (PG03 binding), or null when the version is bound to no pinned register. */
+export function classificationRegisterForVersion(version: string | null): ClassificationRegister | null {
+  const v = version === null ? undefined : PROJECTION_VERSION_REGISTER[version]
+  return [WORLDK_CLASSIFICATION_REGISTER, WORLDK_CLASSIFICATION_REGISTER_ROLLBACK].find((r) => r.version === v) ?? null
+}
 
 export interface ClassificationSubject {
   readonly id?: unknown
@@ -121,7 +146,7 @@ export function classificationCodes(s: ClassificationSubject, real: boolean, reg
   }
   if (!real) return codes
   const published = isRec(s.editorial) && s.editorial.state === 'PUBLISHED'
-  // Face reads the adaptation from the narrative record only (FI04: the pinned 0.4.0 emits it there). Projection 0.3.0 carried it in `governance`, which Face
+  // Face reads the adaptation from the narrative record only (FI04/FI12: 0.4.0 and the pinned 0.5.0 emit it there). Projection 0.3.0 carried it in `governance`, which Face
   // never reads for rendering, so a PUBLISHED TRADITIONAL narrative needs WorldK to emit `narrative.adaptation` (CI03 gap C-1).
   if (published && s.kind === 'TRADITIONAL' && (!isRec(s.adaptation) || s.adaptation.class === 'UNCLASSIFIED')) codes.push('ADAPTATION_UNCLASSIFIED_PUBLISHED')
   if (!reg || classificationRegisterProblems(reg).length) { codes.push('CLASSIFICATION_REGISTER_UNAVAILABLE'); return codes }

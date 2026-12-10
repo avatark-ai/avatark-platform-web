@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
-import { classificationCodes, classificationRegisterProblems, WORLDK_CLASSIFICATION_REGISTER, WORLDK_CLASSIFICATION_REGISTER_PIN, ADAPTATION_CLASSES, NARRATIVE_KINDS, CLASSIFICATION_REGISTER_SCHEMA } from './classificationResolution.ts'
+import { classificationCodes, classificationRegisterProblems, classificationRegisterForVersion, PROJECTION_VERSION_REGISTER, WORLDK_CLASSIFICATION_REGISTER, WORLDK_CLASSIFICATION_REGISTER_PIN, WORLDK_CLASSIFICATION_REGISTER_ROLLBACK, ADAPTATION_CLASSES, NARRATIVE_KINDS, CLASSIFICATION_REGISTER_SCHEMA } from './classificationResolution.ts'
 import { resolveApproval, WORLDK_APPROVAL_REGISTER, type ApprovalContext } from './approvalResolution.ts'
 import { explainProjectionApprovals, resolveWorldNarratives } from './worldNarratives.ts'
 import { LIVING_FOREST_GOVERNED_PROJECTION } from './livingForestChapters.ts'
@@ -29,13 +29,29 @@ function showable(mut: (n: any) => void = () => {}) {
   return resolveWorldNarratives(a.payload, { allowSynthetic: true, approvals: a.approvals }).get(FOREST)?.kind
 }
 
-test('CC-1 (CI03): the pinned classification register is the WorldK a833965 register, byte-identical and well formed', () => {
-  const raw = readFileSync(new URL('./receiving/worldk/narrative-classification-register.1.0.0.json', import.meta.url))
+test('CC-1 (CI03, FI12): the pinned classification register is WorldK register 1.1.0 (bound to projection 0.5.0), byte-identical and well formed; 1.0.0 kept as rollback', () => {
+  const raw = readFileSync(new URL('./receiving/worldk/narrative-classification-register.1.1.0.json', import.meta.url))
   assert.equal(createHash('sha256').update(raw).digest('hex'), WORLDK_CLASSIFICATION_REGISTER_PIN.sha256)
+  assert.equal(WORLDK_CLASSIFICATION_REGISTER_PIN.sha256, 'a1ea8edda97daa094ec5e80a1e8278020a4b7dc6a7090b3cf28e3df35d9371e6')
   assert.deepEqual(classificationRegisterProblems(WORLDK_CLASSIFICATION_REGISTER), [])
   const d = WORLDK_CLASSIFICATION_REGISTER.decisions
-  assert.deepEqual(d.map((x) => [x.id, x.status, x.rulings.map((r) => [r.narrativeId, r.kind, r.adaptation.class, r.adaptationValueStanding])]), [['CC-AM-05', 'IN_FORCE', [['nar:ramayana', 'TRADITIONAL', 'CREATIVE_ADAPTATION', 'DERIVED']]]])
+  assert.equal(WORLDK_CLASSIFICATION_REGISTER.version, '1.1.0')
+  assert.deepEqual(d.map((x) => [x.id, x.status, x.rulings.map((r) => [r.narrativeId, r.kind, r.adaptation.class, r.adaptationValueStanding])]), [
+    ['CC-AM-05', 'SUPERSEDED', [['nar:ramayana', 'TRADITIONAL', 'CREATIVE_ADAPTATION', 'DERIVED']]],
+    ['CC-PQ01-WS03', 'IN_FORCE', [['nar:ramayana', 'TRADITIONAL', 'CREATIVE_ADAPTATION', 'RULED']]],
+  ])
   assert.equal(d[0]!.text, 'Classify Ramayana as traditional narrative with a separate adaptation classification.')
+  // The ruling's kind, class and basis are unchanged from 1.0.0 (only standing and decision differ).
+  assert.deepEqual(d[1]!.rulings[0]!.adaptation, d[0]!.rulings[0]!.adaptation)
+  // Rollback register 1.0.0: byte-identical, well formed, CC-AM-05 IN_FORCE; bound to projection 0.4.0 (PG03).
+  const rb = readFileSync(new URL('./receiving/worldk/narrative-classification-register.1.0.0.json', import.meta.url))
+  assert.equal(createHash('sha256').update(rb).digest('hex'), WORLDK_CLASSIFICATION_REGISTER_PIN.rollback.sha256)
+  assert.deepEqual(classificationRegisterProblems(WORLDK_CLASSIFICATION_REGISTER_ROLLBACK), [])
+  assert.deepEqual(WORLDK_CLASSIFICATION_REGISTER_ROLLBACK.decisions.map((x) => [x.id, x.status]), [['CC-AM-05', 'IN_FORCE']])
+  assert.deepEqual(PROJECTION_VERSION_REGISTER, { '0.4.0': '1.0.0', '0.5.0': '1.1.0' })
+  assert.equal(classificationRegisterForVersion('0.5.0'), WORLDK_CLASSIFICATION_REGISTER)
+  assert.equal(classificationRegisterForVersion('0.4.0'), WORLDK_CLASSIFICATION_REGISTER_ROLLBACK)
+  for (const v of ['0.3.0', '0.6.0', null]) assert.equal(classificationRegisterForVersion(v), null, String(v))
 })
 
 test('CC-2 (CI03): register structure is checked; a malformed register is treated as absent and real payloads refuse', () => {
@@ -43,7 +59,7 @@ test('CC-2 (CI03): register structure is checked; a malformed register is treate
     ['schema', (r) => { r.schema = 'x' }], ['ref', (r) => { r.decisions[0].id = 'cc-am-05' }], ['status', (r) => { r.decisions[0].status = 'LIVE' }],
     ['kind', (r) => { r.decisions[0].rulings[0].kind = 'UNCLASSIFIED' }], ['adaptation', (r) => { r.decisions[0].rulings[0].adaptation.class = 'FREE' }],
     ['basis', (r) => { r.decisions[0].rulings[0].adaptation.basis = '' }], ['standing', (r) => { r.decisions[0].rulings[0].adaptationValueStanding = 'GUESSED' }],
-    ['no rulings', (r) => { r.decisions[0].rulings = [] }], ['conflict', (r) => { r.decisions.push({ ...clone(r.decisions[0]), id: 'OD-OTHER-01' }) }],
+    ['no rulings', (r) => { r.decisions[0].rulings = [] }], ['conflict', (r) => { r.decisions.push({ ...clone(r.decisions.find((x: any) => x.status === 'IN_FORCE')), id: 'OD-OTHER-01' }) }],
   ]
   for (const [name, m] of bad) {
     const r = clone(WORLDK_CLASSIFICATION_REGISTER); m(r)
@@ -157,7 +173,10 @@ test('CC-R1 (CI03): Face mirrors WorldK classification.ts (schema, classes, kind
   const types = readFileSync(join(String(WK), 'lib/worldk/narrative/types.ts'), 'utf8')
   assert.ok(types.includes('NARRATIVE_KINDS_V2 = ["TRADITIONAL", "ORIGINAL_PRODUCTION", "SCIENTIFIC", "PARTICIPATORY", "UNCLASSIFIED"] as const'))
   const reg = readFileSync(join(String(WK), 'lib/worldk/narrative/classifications.data.json'))
-  assert.equal(createHash('sha256').update(reg).digest('hex'), WORLDK_CLASSIFICATION_REGISTER_PIN.sha256)
+  // FI12: classifications.data.json is register 1.0.0, now Face's rollback register; 1.1.0 is a separate WorldK file.
+  assert.equal(createHash('sha256').update(reg).digest('hex'), WORLDK_CLASSIFICATION_REGISTER_PIN.rollback.sha256)
+  const reg11 = join(String(WK), 'lib/worldk/narrative/classifications.1.1.0.data.json')
+  if (existsSync(reg11)) assert.equal(createHash('sha256').update(readFileSync(reg11)).digest('hex'), WORLDK_CLASSIFICATION_REGISTER_PIN.sha256)
 })
 
 const WE = process.env.WORLDK_WE_REPORT
