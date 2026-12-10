@@ -1,0 +1,271 @@
+{
+ "schema": "avk-face-owner-decision-crosswalk/1.1.0",
+ "gate": "AVK-FACE-WORLDK-INTEGRATION-02",
+ "status": "RESTRICTED_ENGINEERING_GOVERNANCE",
+ "publicationAuthorized": false,
+ "supersedes": {
+  "file": "lib/face/v3/worldkIntegration/owner-decision-crosswalk.1.0.0.json",
+  "gate": "AVK-FACE-WORLDK-INTEGRATION-01",
+  "kept": "byte-identical, historical record of FI02"
+ },
+ "$comment": "FI13. Successor of crosswalk 1.0.0. The twelve CC-OD wordings are unchanged (verbatim from WorldK f4a32b9). This gate adds Central Command's owner authority reconciliation (OD-FI-01..03, verbatim from the AVK-FACE-WORLDK-INTEGRATION-02 directive), applies OD-PQ-02 and OD-PQ-03 to Face consumption, and records the PG01–PG05 checkpoint it relies on.",
+ "decisions": [
+  {
+   "id": "CC-OD01",
+   "citedByDirective": false,
+   "wording": "Accept the three engineering archives as restricted checkpoints.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "Archives FH/CI/CR held as restricted checkpoints; nothing deployed (FI01 verifies them)."
+  },
+  {
+   "id": "CC-OD02",
+   "citedByDirective": false,
+   "wording": "Adopt the seven Canon reconciliation registers as working references.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "Seven reconciliation registers used as working references; files unchanged (deterministic, status RESTRICTED_RECONCILIATION_CANDIDATE kept)."
+  },
+  {
+   "id": "CC-OD03",
+   "citedByDirective": false,
+   "wording": "Preserve both Living Spiral versions and use Wisdom in the contemporary Four Axes presentation.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "Both Living Spiral versions preserved; served /canon keeps Wisdom and the five-stage spiral (CR-N6, FS tests)."
+  },
+  {
+   "id": "CC-OD04",
+   "citedByDirective": true,
+   "wording": "Adopt the six intellectual anchors, seven capabilities and ten principles as the candidate Intellectual Register.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "FI13: Candidate Intellectual Register 1.1.0. The six anchor statements supplied verbatim under OD-FI-03 are CANDIDATE_LABEL entries; 7 capabilities and 10 principles keep their labels; all prose stays null (no extended prose supplied); nothing approved or published."
+  },
+  {
+   "id": "CC-OD05",
+   "citedByDirective": false,
+   "wording": "Authorize restricted Face integration with WorldK projection 0.4.0, subject to regression.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "FI04 (AVK-FACE-WORLDK-INTEGRATION-01): projection 0.4.0 re-pinned and regressed. FI12: 0.4.0 is now the tested rollback (register 1.0.0); the active pin is 0.5.0 under OD-PQ-02."
+  },
+  {
+   "id": "CC-OD06",
+   "citedByDirective": false,
+   "wording": "Confirm Ramayana creative-adaptation classification and separate traditional and contemporary Stories.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "FI14: Ramayana stays TRADITIONAL / CREATIVE_ADAPTATION with the byte-identical basis (now ruled by CC-PQ01-WS03, which WorldK binds to CC-OD06 without byte change); Traditional and Contemporary Stories sections stay separate and MISSING_CONTENT."
+  },
+  {
+   "id": "CC-OD07",
+   "citedByDirective": false,
+   "wording": "Confirm Living Stillness Level B target, Level A fallback and Mahashivratri 2027 target.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "Not a Face assignment in this gate."
+  },
+  {
+   "id": "CC-OD08",
+   "citedByDirective": false,
+   "wording": "Preserve the 240-second cinematic authority and T248 alternate.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "Not a Face assignment in this gate."
+  },
+  {
+   "id": "CC-OD09",
+   "citedByDirective": false,
+   "wording": "Adopt StudioK's guarded derivative architecture and candidate reference registry, subject to qualification.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "Not a Face assignment in this gate."
+  },
+  {
+   "id": "CC-OD10",
+   "citedByDirective": false,
+   "wording": "Prepare the restricted single-frame benchmark; execution remains separately gated.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "Not a Face assignment in this gate."
+  },
+  {
+   "id": "CC-OD11",
+   "citedByDirective": false,
+   "wording": "Adopt GBook's separate editorial candidate admission path and preserve the generic artifact gate.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "Not a Face assignment in this gate (G-BOOK lane)."
+  },
+  {
+   "id": "CC-OD12",
+   "citedByDirective": false,
+   "wording": "Preserve all protected previews, production deployments and public release restrictions.",
+   "wordingStatus": "VERBATIM_FROM_WORLDK_RECORD",
+   "faceApplication": "FI07: protected previews, production and release restrictions preserved; no push/deploy."
+  }
+ ],
+ "directiveCitations": {
+  "$comment": "Authority cited by the AVK-FACE-WORLDK-INTEGRATION-02 directive.",
+  "ids": [
+   "OD-PQ-02",
+   "OD-PQ-03",
+   "CC-OD04",
+   "PG01–PG05 checkpoint"
+  ]
+ },
+ "ownerAuthorityReconciliation": {
+  "source": "AVK-FACE-WORLDK-INTEGRATION-02 directive (AvatarK Central Command), Owner authority reconciliation, verbatim",
+  "decisions": [
+   {
+    "id": "OD-FI-01",
+    "wording": "OD-FI-01: Resolve through previously ratified OD-PQ-02 — restricted Face re-pin to projection 0.5.0, retaining 0.4.0 as rollback and requiring integrated regression.",
+    "state": "RESOLVED",
+    "faceApplication": "FI12: active pin projection 0.5.0 (sha 8969e3d7…), authority OD-PQ-02; 0.4.0 tested rollback; FI15 integrated regression."
+   },
+   {
+    "id": "OD-FI-02",
+    "wording": "OD-FI-02: Reconcile classification register 1.1.0 through OD-PQ-03 and the qualified WorldK PG01–PG05 checkpoint. Consume the exact register associated with projection 0.5.0. Do not modify WorldK source artifacts.",
+    "state": "RESOLVED",
+    "faceApplication": "FI11/FI12: Face pins register 1.1.0 (sha a1ea8edd…), the register WorldK binds to 0.5.0 (PROJECTION_VERSION_REGISTER @ f4a32b9); 1.0.0 kept as the rollback register bound to 0.4.0. Intake enforces the binding (REGISTER_BINDING_MISMATCH). WorldK files read with git show / sha256 only."
+   },
+   {
+    "id": "OD-FI-03",
+    "wording": "OD-FI-03: The six candidate intellectual anchors are:\n\n1. A measurement is not reality itself.\n2. A learned relationship is not necessarily a universal law.\n3. An optimized plan is not necessarily an executable future.\n4. A human life cannot be reduced to an optimization objective.\n5. The integrity of each discipline is not an obstacle to convergence. It is what makes meaningful convergence possible.\n6. Technology should not seek to become the entirety of human experience. It should help enrich the experience of being human.\n\nThese are supplied under the existing CC-OD04 candidate Intellectual Register ruling. Preserve candidate classification. Do not infer approval of missing extended prose or public publication.",
+    "state": "RESOLVED_CANDIDATE",
+    "faceApplication": "FI13: anchors IR-A1..IR-A6 carry the statements as CANDIDATE_LABEL; prose null; decisions and releases EMPTY; module inert."
+   }
+  ]
+ },
+ "supplementalWorldKDecisions": {
+  "$comment": "WorldK supplemental owner decisions (verbatim). FI13 records how each now stands for the Face lane.",
+  "decisions": [
+   {
+    "id": "OD-PQ-01",
+    "wording": "Bind the Ramayana creative-adaptation ruling to the ratified CC-OD06. Supply the exact twelve owner decisions."
+   },
+   {
+    "id": "OD-PQ-02",
+    "wording": "Authorize restricted Face re-pin to projection 0.5.0, retaining 0.4.0 as rollback and requiring integrated regression."
+   },
+   {
+    "id": "OD-PQ-03",
+    "wording": "Authorize preparation of classification register 1.1.0 as the repository default, subject to governance reconciliation and regression."
+   },
+   {
+    "id": "OD-PQ-04",
+    "wording": "Keep real Stories registry admission blocked until authoritative editorial content is recovered."
+   },
+   {
+    "id": "OD-PQ-05",
+    "wording": "Keep the WorldK successor branch local. No push, merge or deployment."
+   }
+  ],
+  "faceStanding": {
+   "OD-PQ-02": "APPLIED (FI12) through OD-FI-01: active pin 0.5.0, 0.4.0 rollback, integrated regression FI15.",
+   "OD-PQ-03": "APPLIED to Face consumption (FI12) through OD-FI-02: Face pins register 1.1.0. Adoption of 1.1.0 as the WorldK repository default remains WorldK OD-PG-04; Face does not decide it.",
+   "OD-PQ-04": "HONOURED (FI14): no real Stories admitted; Face real Stories projection stays null and both sections MISSING_CONTENT.",
+   "OD-PQ-05": "WorldK-only (branch locality); Face also keeps its branch local.",
+   "OD-PQ-01": "WorldK PG02: CC-PQ01-WS03 bound to CC-OD06 by binding record; register bytes unchanged."
+  }
+ },
+ "worldkCheckpoint": {
+  "gate": "AVK-WORLDK-PROJECTION-GOVERNANCE-01 PG01–PG05",
+  "archive": "_handoffs/worldk/AVK-WORLDK-PROJECTION-GOVERNANCE-01/AVK-WORLDK-PROJECTION-GOVERNANCE-01-PG01-PG05-v0.1.0.zip",
+  "archiveSha256": "f1c8674711e46b74c8b56c1f789c90fe3e8865325d9ab0e9d24b8afaa0dacf95",
+  "commit": "f4a32b9 (feature/worldk-projection-governance-01, local)",
+  "versionRegisterBinding": {
+   "0.4.0": "1.0.0",
+   "0.5.0": "1.1.0"
+  },
+  "openWorldKDecisions": [
+   "OD-PG-01",
+   "OD-PG-02",
+   "OD-PG-03",
+   "OD-PG-04",
+   "OD-PG-05"
+  ]
+ },
+ "operativeRestrictions": {
+  "$comment": "Engineering governance in force for this gate: the directive restriction text, verbatim.",
+  "source": "AVK-FACE-WORLDK-INTEGRATION-02 directive, Restrictions",
+  "rules": [
+   "Preserve Preview #4 and Preview #5 candidate.",
+   "Do not deploy a new preview.",
+   "Do not admit real Stories.",
+   "Do not push, merge or modify production.",
+   "Do not overwrite WorldK projections 0.4.0 or 0.5.0."
+  ]
+ },
+ "inheritedRestrictions": {
+  "$comment": "Engineering governance actually in force for this gate: the directive's own restriction text, verbatim.",
+  "source": "AVK-FACE-WORLDK-INTEGRATION-01 directive, Restrictions and Inter-lane coordination",
+  "rules": [
+   "No push, merge, deploy, publication or public route activation.",
+   "Do not modify protected Preview #4 or Preview #5.",
+   "Do not expose restricted Canon readers, axioms, Founder manuscripts or unapproved Living Forest material.",
+   "Do not invent missing Canon Books, Founder Journey manuscripts, Foundation manuscripts or Stories.",
+   "Preserve both Living Spiral versions and the ratified contemporary Wisdom presentation.",
+   "WorldK engineering is the projection authority.",
+   "Do not modify the WorldK repository.",
+   "If WorldK delivers a different version, report the additional authorization requirement rather than silently re-pin."
+  ]
+ },
+ "preservedOpenDecisions": {
+  "$comment": "Historical Canon and editorial decisions that stay OPEN. FI13: OD-WI-01 (Face adoption of 0.5.0) is closed by OD-FI-01; OD-CR-07 is closed for anchor identity only (OD-FI-03) — anchor prose is still missing, so it is listed under partiallyResolved.",
+  "ids": [
+   "OD-H-01",
+   "OD-CI-01",
+   "OD-CI-02",
+   "OD-CI-03",
+   "OD-CI-04",
+   "OD-CI-05",
+   "OD-CI-06",
+   "OD-CI-07",
+   "OD-CI-08",
+   "OD-CI-09",
+   "OD-CI-10",
+   "OD-CR-01",
+   "OD-CR-02",
+   "OD-CR-03",
+   "OD-CR-04",
+   "OD-CR-05",
+   "OD-CR-06",
+   "OD-CR-08",
+   "OD-FI-04"
+  ],
+  "partiallyResolved": [
+   {
+    "id": "OD-CR-07",
+    "resolvedPart": "anchor identities (OD-FI-03, candidate)",
+    "openPart": "extended anchor prose and any approval/publication"
+   }
+  ],
+  "closed": [
+   {
+    "id": "OD-WI-01",
+    "by": "OD-FI-01"
+   },
+   {
+    "id": "OD-FI-01",
+    "by": "directive"
+   },
+   {
+    "id": "OD-FI-02",
+    "by": "directive"
+   },
+   {
+    "id": "OD-FI-03",
+    "by": "directive (candidate)"
+   }
+  ]
+ },
+ "protectedBaselines": {
+  "preview4": "266df1776e168ed9d1f2f78a82306133a594e5a0",
+  "preview5Candidate": "c6806df18312b754e1cecad84f34a8c176a55484",
+  "preview5Tag": "avk-face-preview5-candidate-fh16",
+  "ciSuccessor": "ebcca7329e7ad8b11ae5a54d8339fc415a4aecec",
+  "crSuccessor": "f6787a30dc7c27c3f81ebbaa6acf7e05cb88288f",
+  "fiCheckpoint": "7cd38a3",
+  "fiArchiveSha256": "c69235936bc780d39e5e3615b2165fcdabb3ee237ce57d6e39336c40052445fa"
+ },
+ "wordingSource": {
+  "repository": "worldk-web",
+  "branch": "feature/worldk-projection-governance-01",
+  "commit": "f4a32b9",
+  "file": "lib/worldk/narrative/classification-authority-bindings.data.json",
+  "fileSha256": "9198047701bd9c471422d155701e7ef4a9aaf2bea38515c5e97047a9a4ac4f84",
+  "ratifiedBy": "Owner, via AvatarK Central Command",
+  "recordedAt": "2026-12-09"
+ }
+}

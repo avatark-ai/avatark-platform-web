@@ -12,7 +12,7 @@ import {
 } from './canonReconciliation.ts'
 import { sacredGeometryReader, sacredGeometryReaderIndex, SG_READER_SOURCE_DIR } from './sacredGeometryReader.ts'
 import { readingLevels } from './readingArchitecture.ts'
-import { INTELLECTUAL_REGISTER, intellectualRegisterProblems, receiveIntellectualRegister, INTELLECTUAL_REGISTER_CONTRACT } from './intellectualRegister.ts'
+import { INTELLECTUAL_REGISTER, INTELLECTUAL_REGISTER_PREVIOUS, CANDIDATE_INTELLECTUAL_ANCHORS, intellectualRegisterProblems, receiveIntellectualRegister, INTELLECTUAL_REGISTER_CONTRACT } from './intellectualRegister.ts'
 import { classificationCodes } from '../../v3/classificationResolution.ts'
 import { FOUNDER_LETTER } from '../../v3/founderJourney.ts'
 
@@ -123,8 +123,12 @@ test('CR-9 (CR15): three reading levels per work; only already-served or RELEASE
   assert.deepEqual(readingLevels('nope' as any), [])
 })
 
-test('CR-10 (CR16): Intellectual Register: 6 unlabelled anchors, 7 capabilities and 10 principles labelled verbatim from the intake, no prose', () => {
+test('CR-10 (CR16, FI13): Intellectual Register 1.1.0: 6 candidate anchors verbatim (CC-OD04), 7 capabilities and 10 principles labelled verbatim from the intake, no prose', () => {
   assert.deepEqual(intellectualRegisterProblems(), [])
+  assert.deepEqual(INTELLECTUAL_REGISTER.anchors.map((a) => [a.label, a.prose, a.state]), CANDIDATE_INTELLECTUAL_ANCHORS.map((l) => [l, null, 'CANDIDATE_LABEL']))
+  // 1.0.0 (CR16) is kept as lineage: its anchors stay unlabelled and it no longer satisfies the current invariants.
+  assert.ok(INTELLECTUAL_REGISTER_PREVIOUS.anchors.every((a) => a.label === null && a.state === 'MISSING_SOURCE'))
+  assert.ok(intellectualRegisterProblems(INTELLECTUAL_REGISTER_PREVIOUS).length > 0)
   assert.deepEqual(INTELLECTUAL_REGISTER.capabilities.map((c) => c.label), ['Observe', 'Represent', 'Investigate', 'Create', 'Participate', 'Remember', 'Adapt'])
   assert.equal(INTELLECTUAL_REGISTER.principles.length, 10); assert.equal(INTELLECTUAL_REGISTER.principles[9]!.label, 'Institutional Accountability')
   const r = receiveIntellectualRegister(); assert.deepEqual([r.accepted, r.codes, r.renderable], [false, ['PAYLOAD_ABSENT'], []]); assert.ok(r.entries.every((e) => e.state === 'MISSING'))
@@ -135,7 +139,10 @@ test('CR-10 (CR16): Intellectual Register: 6 unlabelled anchors, 7 capabilities 
   assert.deepEqual(go([ent('IR-C1', 'Observe')]).entries.find((e) => e.id === 'IR-C1')!.state, 'RECEIVED')
   assert.ok(go([ent('IR-C1', 'Observing')]).entries.find((e) => e.id === 'IR-C1')!.codes.includes('LABEL_MISMATCH'))
   assert.ok(go([ent('IR-C1', 'Observe', ['Observe'])]).entries.find((e) => e.id === 'IR-C1')!.codes.includes('PROSE_IS_LABEL'))
-  assert.ok(go([ent('IR-A1', 'Some Anchor')]).entries.find((e) => e.id === 'IR-A1')!.codes.includes('ANCHOR_LABEL_UNSOURCED'))
+  // FI13: an anchor label must now equal the candidate statement; even then it is flagged as candidate and held at RECEIVED.
+  assert.ok(go([ent('IR-A1', 'Some Anchor')]).entries.find((e) => e.id === 'IR-A1')!.codes.includes('LABEL_MISMATCH'))
+  const a1 = go([ent('IR-A1', CANDIDATE_INTELLECTUAL_ANCHORS[0]!)]).entries.find((e) => e.id === 'IR-A1')!
+  assert.deepEqual([a1.state, a1.codes], ['RECEIVED', ['ANCHOR_LABEL_CANDIDATE']])
   assert.ok(go([ent('IR-X9', 'x')]).codes.includes('ENTRY_UNKNOWN'))
   const i = mk([ent('IR-P1', 'Physical Reality')]); const e = JSON.parse(i.bytes).entries[0]
   assert.deepEqual(receiveIntellectualRegister(i, { pins: [i.sha256], decisions: [{ id: 'OD-SYNTH-1', entry: 'IR-P1', textSha256: e.textSha256 }], releases: [{ id: 'OD-SYNTH-R', payloadSha256: i.sha256, entries: ['IR-P1'] }] }).renderable, ['IR-P1'])

@@ -1,0 +1,234 @@
+{
+ "schema": "avk-face-intellectual-register/1.1.0",
+ "version": "1.1.0",
+ "status": "RECEIVING_SCHEMA_ONLY",
+ "publicationAuthorized": false,
+ "decisionStanding": "CANDIDATE_INTELLECTUAL_REGISTER (CC-OD04); no signed editorial decision, no release",
+ "$comment": "AVK-FACE-WORLDK-INTEGRATION-02 FI13. Successor of 1.0.0 (kept byte-identical). The six anchor labels are the candidate statements supplied verbatim by Central Command under OD-FI-03 and the CC-OD04 candidate Intellectual Register ruling. They are candidate classification only: no extended prose was supplied or authored (prose stays null), nothing is editorially approved and nothing is published. Capability and principle entries are unchanged from 1.0.0.",
+ "labelSource": {
+  "package": "AVK-FACE-INSTITUTIONAL-EDITORIAL-V32-v0.2.0.zip",
+  "packageSha256": "a012b0957bc9b35506ccede8b4de4345b5e1d087492f580c5408d91c7c328c73",
+  "member": "03-FOUNDATION.md",
+  "memberSha256": "1029381355aeae6ed6c6829d4b4c679efb50ea683a2e76bb159637fd0c5eb0bf",
+  "standing": "editorial synthesis, not verbatim manuscript (00-README)"
+ },
+ "anchorLabelSource": {
+  "directive": "AVK-FACE-WORLDK-INTEGRATION-02 (AvatarK Central Command), Owner authority reconciliation, OD-FI-03",
+  "ruling": "CC-OD04",
+  "rulingWording": "Adopt the six intellectual anchors, seven capabilities and ten principles as the candidate Intellectual Register.",
+  "instruction": "These are supplied under the existing CC-OD04 candidate Intellectual Register ruling. Preserve candidate classification. Do not infer approval of missing extended prose or public publication.",
+  "standing": "CANDIDATE",
+  "verbatim": true,
+  "resolves": "OD-CR-07 (anchor identities); OD-FI-03"
+ },
+ "anchors": [
+  {
+   "id": "IR-A1",
+   "order": 1,
+   "label": "A measurement is not reality itself.",
+   "prose": null,
+   "state": "CANDIDATE_LABEL"
+  },
+  {
+   "id": "IR-A2",
+   "order": 2,
+   "label": "A learned relationship is not necessarily a universal law.",
+   "prose": null,
+   "state": "CANDIDATE_LABEL"
+  },
+  {
+   "id": "IR-A3",
+   "order": 3,
+   "label": "An optimized plan is not necessarily an executable future.",
+   "prose": null,
+   "state": "CANDIDATE_LABEL"
+  },
+  {
+   "id": "IR-A4",
+   "order": 4,
+   "label": "A human life cannot be reduced to an optimization objective.",
+   "prose": null,
+   "state": "CANDIDATE_LABEL"
+  },
+  {
+   "id": "IR-A5",
+   "order": 5,
+   "label": "The integrity of each discipline is not an obstacle to convergence. It is what makes meaningful convergence possible.",
+   "prose": null,
+   "state": "CANDIDATE_LABEL"
+  },
+  {
+   "id": "IR-A6",
+   "order": 6,
+   "label": "Technology should not seek to become the entirety of human experience. It should help enrich the experience of being human.",
+   "prose": null,
+   "state": "CANDIDATE_LABEL"
+  }
+ ],
+ "anchorCandidates": {
+  "asserted": false,
+  "note": "Six-element sets present in sources, recorded in 1.0.0 so the owner could identify the intended anchors (OD-CR-07). FI13: the owner-supplied anchors (anchorLabelSource) are none of these sets; the sets are kept for lineage only.",
+  "sets": [
+   {
+    "name": "historical six-stage framework",
+    "items": [
+     "Experience",
+     "Reflection",
+     "Practice",
+     "Evidence",
+     "Contribution",
+     "Inheritance"
+    ],
+    "source": "03-FOUNDATION.md line \"Preserve historical six-stage framework\""
+   },
+   {
+    "name": "six Living-World principles",
+    "items": [
+     "Place",
+     "Memory",
+     "Change",
+     "Return",
+     "Discovery",
+     "Participation"
+    ],
+    "source": "C01-B §1.2 (AVK-U03-LW-12..23-R)"
+   },
+   {
+    "name": "six Founder Journey chapters",
+    "items": [
+     "FJ01",
+     "FJ02",
+     "FJ03",
+     "FJ04",
+     "FJ05",
+     "FJ06"
+    ],
+    "source": "02-FOUNDER-OUTLINE.md"
+   }
+  ],
+  "resolvedBy": "OD-FI-03"
+ },
+ "capabilities": [
+  {
+   "id": "IR-C1",
+   "order": 1,
+   "label": "Observe",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C2",
+   "order": 2,
+   "label": "Represent",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C3",
+   "order": 3,
+   "label": "Investigate",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C4",
+   "order": 4,
+   "label": "Create",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C5",
+   "order": 5,
+   "label": "Participate",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C6",
+   "order": 6,
+   "label": "Remember",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-C7",
+   "order": 7,
+   "label": "Adapt",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  }
+ ],
+ "principles": [
+  {
+   "id": "IR-P1",
+   "order": 1,
+   "label": "Physical Reality",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P2",
+   "order": 2,
+   "label": "Scientific Integrity",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P3",
+   "order": 3,
+   "label": "Computational Trust",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P4",
+   "order": 4,
+   "label": "Human Autonomy",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P5",
+   "order": 5,
+   "label": "Meaningful Continuity",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P6",
+   "order": 6,
+   "label": "Creative Integrity",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P7",
+   "order": 7,
+   "label": "Cultural Heritage",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P8",
+   "order": 8,
+   "label": "Engineering Discipline",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P9",
+   "order": 9,
+   "label": "Resource Stewardship",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  },
+  {
+   "id": "IR-P10",
+   "order": 10,
+   "label": "Institutional Accountability",
+   "prose": null,
+   "state": "LABEL_ONLY"
+  }
+ ]
+}
